@@ -9,6 +9,7 @@
 <style>
   body { font-family: system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif; background:#f0f7ff; color:#0f172a; }
   .tab-btn.active { background:linear-gradient(135deg,#001f8a,#0b3bb8); color:#fff; border:1px solid #facc15; box-shadow:0 4px 12px rgba(0,31,138,.25); }
+  .pill-active { background:#001f8a !important; color:#fff !important; border-color:#facc15 !important; }
   .perspective { perspective:1000px; }
   .flip-inner { position:relative; min-height:240px; transition:transform .55s; transform-style:preserve-3d; }
   .flip-inner.flipped { transform:rotateY(180deg); }
@@ -35,7 +36,11 @@
     </button>
     <div class="flex items-center gap-2">
       <select id="globalClass" class="rounded-xl border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-900">
-        <option value="all">सभी (6–12)</option><option value="6">कक्षा 6</option><option value="7">कक्षा 7</option><option value="8">कक्षा 8</option><option value="9">कक्षा 9</option><option value="10" selected>कक्षा 10</option><option value="11">कक्षा 11</option><option value="12">कक्षा 12</option>
+        <option value="all">सभी (6–12)</option>
+        <option value="6">कक्षा 6</option><option value="7">कक्षा 7</option>
+        <option value="8">कक्षा 8</option><option value="9">कक्षा 9</option>
+        <option value="10" selected>कक्षा 10</option>
+        <option value="11">कक्षा 11</option><option value="12">कक्षा 12</option>
       </select>
       <button id="soundBtn" class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-base">🔊</button>
     </div>
@@ -43,9 +48,10 @@
   <nav class="mx-auto max-w-5xl overflow-x-auto no-sb px-4 pb-2">
     <div class="flex min-w-max gap-1.5">
       <button data-tab="home" class="tab-btn active rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">🏠 होम</button>
+      <button data-tab="notes" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">📚 नोट्स</button>
+      <button data-tab="projects" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">🔬 प्रोजेक्ट</button>
       <button data-tab="quiz" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">📝 क्विज़</button>
       <button data-tab="flash" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">🗂️ फ्लैशकार्ड</button>
-      <button data-tab="notes" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">📚 नोट्स</button>
       <button data-tab="plan" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">⏰ प्लानर</button>
       <button data-tab="math" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">⚡ मैथ्स गेम</button>
     </div>
@@ -67,10 +73,10 @@
             <span class="rounded-full border border-yellow-400/50 bg-yellow-400/20 px-3 py-0.5 text-xs font-bold text-yellow-200">✨ BSEB कक्षा 6 से 12</span>
           </div>
           <h2 class="text-2xl font-extrabold sm:text-3xl">स्वागत है <span class="text-yellow-300">Shakeel Sir Classes</span> में!</h2>
-          <p class="text-sm text-blue-100">डेली क्विज़, 3D फ्लैशकार्ड, ज़रूरी फॉर्मूले, स्टडी प्लानर और मैथ्स स्पीड गेम — सब एक ही जगह।</p>
+          <p class="text-sm text-blue-100">हर कक्षा (6–12) के अलग-अलग नोट्स, प्रोजेक्ट, क्विज़, फ्लैशकार्ड, प्लानर और मैथ्स गेम।</p>
           <div class="flex flex-wrap justify-center gap-2 pt-1 sm:justify-start">
-            <button onclick="switchTab('quiz')" class="rounded-xl bg-yellow-400 px-4 py-2 text-sm font-extrabold text-blue-950 hover:bg-yellow-300">▶️ क्विज़ शुरू करें</button>
-            <button onclick="switchTab('notes')" class="rounded-xl border border-yellow-300/80 bg-red-600 px-4 py-2 text-sm font-extrabold text-white hover:bg-red-500">📖 फॉर्मूले देखें</button>
+            <button onclick="switchTab('notes')" class="rounded-xl bg-yellow-400 px-4 py-2 text-sm font-extrabold text-blue-950 hover:bg-yellow-300">📚 क्लास-वाइज़ नोट्स</button>
+            <button onclick="switchTab('projects')" class="rounded-xl border border-yellow-300/80 bg-red-600 px-4 py-2 text-sm font-extrabold text-white hover:bg-red-500">🔬 प्रोजेक्ट देखें</button>
           </div>
         </div>
       </div>
@@ -83,16 +89,40 @@
     </div>
 
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      <button onclick="switchTab('quiz')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-blue-400"><div class="text-2xl">📝</div><div class="mt-1 font-extrabold">डेली क्विज़ व टेस्ट</div><div class="text-xs text-slate-500">ऑब्जेक्टिव प्रश्न, टाइमर व तुरंत व्याख्या</div></button>
-      <button onclick="switchTab('flash')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-emerald-400"><div class="text-2xl">🗂️</div><div class="mt-1 font-extrabold">फ्लैशकार्ड रिवीज़न</div><div class="text-xs text-slate-500">फ्लिप कार्ड से सूत्र व परिभाषा याद करें</div></button>
-      <button onclick="switchTab('notes')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-yellow-400"><div class="text-2xl">📚</div><div class="mt-1 font-extrabold">फॉर्मूला व शॉर्ट नोट्स</div><div class="text-xs text-slate-500">खोजें, कॉपी करें और बुकमार्क रखें</div></button>
+      <button onclick="switchTab('notes')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-blue-400"><div class="text-2xl">📚</div><div class="mt-1 font-extrabold">कक्षावार नोट्स (6–12)</div><div class="text-xs text-slate-500">हर कक्षा और हर विषय के अलग नोट्स व सूत्र</div></button>
+      <button onclick="switchTab('projects')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-red-400"><div class="text-2xl">🔬</div><div class="mt-1 font-extrabold">प्रोजेक्ट व प्रैक्टिकल</div><div class="text-xs text-slate-500">कक्षा 6 से 12 तक अलग-अलग प्रोजेक्ट लिस्ट</div></button>
+      <button onclick="switchTab('quiz')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-emerald-400"><div class="text-2xl">📝</div><div class="mt-1 font-extrabold">डेली क्विज़ व मॉक टेस्ट</div><div class="text-xs text-slate-500">ऑब्जेक्टिव प्रश्न, टाइमर व तुरंत व्याख्या</div></button>
+      <button onclick="switchTab('flash')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-yellow-400"><div class="text-2xl">🗂️</div><div class="mt-1 font-extrabold">फ्लैशकार्ड रिवीज़न</div><div class="text-xs text-slate-500">फ्लिप कार्ड से सूत्र व परिभाषा याद करें</div></button>
       <button onclick="switchTab('plan')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-sky-400"><div class="text-2xl">⏰</div><div class="mt-1 font-extrabold">स्टडी प्लानर व टाइमर</div><div class="text-xs text-slate-500">टू-डू लिस्ट + 25 मिनट पोमोडोरो</div></button>
-      <button onclick="switchTab('math')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-red-400"><div class="text-2xl">⚡</div><div class="mt-1 font-extrabold">मैथ्स स्पीड गेम</div><div class="text-xs text-slate-500">60 सेकंड कैलकुलेशन चैलेंज</div></button>
-      <div class="flex flex-col justify-between rounded-2xl border border-dashed border-blue-300 bg-blue-50 p-4">
-        <div class="text-sm font-bold text-blue-950">BSEB टिप: रोज़ 10 प्रश्न और 5 सूत्र दोहराने से बोर्ड स्कोर तेज़ी से बढ़ता है।</div>
-        <button id="resetAllBtn" class="mt-2 w-fit text-xs font-bold text-red-700 underline">प्रोग्रेस रीसेट करें</button>
-      </div>
+      <button onclick="switchTab('math')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-purple-400"><div class="text-2xl">⚡</div><div class="mt-1 font-extrabold">मैथ्स स्पीड गेम</div><div class="text-xs text-slate-500">60 सेकंड कैलकुलेशन चैलेंज</div></button>
     </div>
+  </section>
+
+  <!-- NOTES (SEPARATED BY CLASS 6-12 & SUBJECT) -->
+  <section id="view-notes" class="hidden space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-xl font-extrabold">📚 कक्षावार व विषयवार नोट्स (6–12)</h2>
+      <button id="bmOnlyBtn" onclick="toggleBmOnly()" class="rounded-xl border border-yellow-400 bg-yellow-50 px-3 py-1.5 text-xs font-bold text-yellow-900">⭐ सेव किए नोट्स (<span id="bmCount">0</span>)</button>
+    </div>
+    <div id="noteClassBar" class="flex gap-1.5 overflow-x-auto no-sb pb-1"></div>
+    <div class="grid gap-2.5 sm:grid-cols-3">
+      <input id="nSearch" oninput="renderNotes()" type="text" placeholder="नोट्स या सूत्र खोजें..." class="sm:col-span-2 rounded-xl border bg-white px-4 py-2.5 text-sm">
+      <select id="nSub" onchange="renderNotes()" class="rounded-xl border bg-white px-3 py-2.5 text-sm font-semibold">
+        <option value="all">सभी विषय</option>
+        <option value="गणित">गणित</option><option value="विज्ञान">विज्ञान</option>
+        <option value="भौतिकी">भौतिकी (Physics)</option><option value="रसायन">रसायन (Chemistry)</option>
+        <option value="जीव विज्ञान">जीव विज्ञान (Biology)</option><option value="सामाजिक विज्ञान">सामाजिक विज्ञान</option>
+        <option value="हिंदी">हिंदी</option><option value="अंग्रेज़ी">अंग्रेज़ी</option>
+      </select>
+    </div>
+    <div id="nGrid" class="grid gap-3 md:grid-cols-2"></div>
+  </section>
+
+  <!-- PROJECTS (SEPARATED BY CLASS 6-12) -->
+  <section id="view-projects" class="hidden space-y-4">
+    <h2 class="text-xl font-extrabold">🔬 कक्षावार प्रोजेक्ट व प्रैक्टिकल (6–12)</h2>
+    <div id="projClassBar" class="flex gap-1.5 overflow-x-auto no-sb pb-1"></div>
+    <div id="pGrid" class="grid gap-3 md:grid-cols-2"></div>
   </section>
 
   <!-- QUIZ -->
@@ -128,7 +158,7 @@
   <section id="view-flash" class="hidden space-y-4">
     <h2 class="text-xl font-extrabold">🗂️ फ्लैशकार्ड (क्लिक करके पलटें)</h2>
     <div class="mx-auto max-w-xl space-y-3">
-      <div class="flex justify-between text-xs font-bold text-slate-500"><span id="fcCount">1 / 10</span><span id="fcDone" class="text-emerald-700">याद: 0</span></div>
+      <div class="flex justify-between text-xs font-bold text-slate-500"><span id="fcCount">1 / 8</span><span id="fcDone" class="text-emerald-700">याद: 0</span></div>
       <div class="perspective cursor-pointer" onclick="document.getElementById('fcInner').classList.toggle('flipped');beep(480)">
         <div id="fcInner" class="flip-inner shadow-lg">
           <div class="flip-face border border-blue-200 bg-white"><span id="fcTag" class="mb-3 rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-900"></span><p id="fcQ" class="text-lg font-extrabold"></p><span class="mt-4 text-xs text-slate-400">जवाब देखने के लिए दबाएं</span></div>
@@ -141,13 +171,6 @@
         <button onclick="moveFc(1)" class="rounded-xl bg-blue-900 px-4 py-2 text-sm font-bold text-white">अगला →</button>
       </div>
     </div>
-  </section>
-
-  <!-- NOTES -->
-  <section id="view-notes" class="hidden space-y-4">
-    <h2 class="text-xl font-extrabold">📚 फॉर्मूला व शॉर्ट नोट्स</h2>
-    <input id="nSearch" oninput="renderNotes()" type="text" placeholder="खोजें (जैसे: ओम का नियम, त्रिकोणमिति, समास)..." class="w-full rounded-xl border bg-white px-4 py-2.5 text-sm">
-    <div id="nGrid" class="grid gap-3 md:grid-cols-2"></div>
   </section>
 
   <!-- PLANNER & POMODORO -->
@@ -196,57 +219,144 @@
 </footer>
 
 <script>
-const KEY = 'ssc_abadpur_v2';
-let st = { quizzes:0, bestPct:0, mastered:[], bookmarks:[], mathBest:0, sound:true, tasks:[{id:1,text:'गणित के सूत्र दोहराएं',done:false},{id:2,text:'10 प्रश्नों का क्विज़ हल करें',done:false}] };
+const KEY = 'ssc_abadpur_v3';
+const CLASSES = ['all','6','7','8','9','10','11','12'];
+let st = { cls:'10', noteCls:'10', projCls:'10', quizzes:0, bestPct:0, mastered:[], bookmarks:[], mathBest:0, sound:true, tasks:[{id:1,text:'कक्षा 10 गणित सूत्र दोहराएं',done:false},{id:2,text:'10 प्रश्नों का क्विज़ हल करें',done:false}] };
 try { const r = localStorage.getItem(KEY); if(r) st = Object.assign(st, JSON.parse(r)); } catch(e){}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} updateStats(); }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.add('hidden'),2200); }
 function beep(f=600){ if(!st.sound) return; try { const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(),g=c.createGain(); o.frequency.value=f; g.gain.value=0.07; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.1); } catch(e){} }
 
+const NOTES = [
+  // Class 6
+  {id:'n6m',c:'6',s:'गणित',t:'संख्या पद्धति व भिन्न (Basic Math)',b:'• सबसे छोटी अभाज्य संख्या = 2\n• परिमाप (आयत) = 2 × (लंबाई + चौड़ाई)\n• क्षेत्रफल (वर्ग) = भुजा × भुजा'},
+  {id:'n6s',c:'6',s:'विज्ञान',t:'भोजन के घटक व पौधे',b:'• मुख्य पोषक तत्व: कार्बोहाइड्रेट, प्रोटीन, वसा, विटामिन, खनिज\n• प्रकाश संश्लेषण: पौधे सूर्य प्रकाश में भोजन बनाते हैं।'},
+  {id:'n6ss',c:'6',s:'सामाजिक विज्ञान',t:'बिहार सामान्य परिचय',b:'• राजधानी: पटना | बिहार दिवस: 22 मार्च\n• प्रमुख नदियाँ: गंगा, सोन, कोसी, गंडक\n• राजकीय पक्षी: गौरैया'},
+  {id:'n6h',c:'6',s:'हिंदी',t:'संज्ञा व उसके भेद',b:'• संज्ञा के 5 भेद: व्यक्तिवाचक, जातिवाचक, द्रव्यवाचक, समूहवाचक, भाववाचक।'},
+  // Class 7
+  {id:'n7m',c:'7',s:'गणित',t:'त्रिभुज, कोण व प्रतिशत',b:'• त्रिभुज के तीनों कोणों का योग = 180°\n• प्रतिशत = (मान / कुल) × 100\n• साधारण ब्याज = (P × R × T) / 100'},
+  {id:'n7s',c:'7',s:'विज्ञान',t:'ऊष्मा व तापमान',b:'• मानव शरीर का सामान्य तापमान = 37°C (98.6°F)\n• ऊष्मा का संचरण: चालन, संवहन, विकिरण।'},
+  {id:'n7ss',c:'7',s:'सामाजिक विज्ञान',t:'वायुमंडल की गैसें',b:'• नाइट्रोजन: 78% | ऑक्सीजन: 21%\n• कार्बन डाइऑक्साइड: 0.03%'},
+  // Class 8
+  {id:'n8m',c:'8',s:'गणित',t:'वर्ग, वर्गमूल व चक्रवृद्धि ब्याज',b:'• (a+b)² = a² + 2ab + b²\n• (a-b)² = a² - 2ab + b²\n• चक्रवृद्धि मिश्रधन A = P(1 + R/100)ⁿ'},
+  {id:'n8s',c:'8',s:'विज्ञान',t:'कोशिका व बल',b:'• कोशिका की खोज: रॉबर्ट हुक (1665)\n• दाब = बल / क्षेत्रफल (मात्रक: पास्कल)'},
+  {id:'n8e',c:'8',s:'अंग्रेज़ी',t:'Basic Tenses Chart',b:'• Present Indefinite: S + V1(s/es) + O\n• Past Indefinite: S + V2 + O\n• Future Indefinite: S + will/shall + V1 + O'},
+  // Class 9
+  {id:'n9m',c:'9',s:'गणित',t:'संख्या पद्धति व हीरोन का सूत्र',b:'• √2, √3, π अपरिमेय संख्याएँ हैं।\n• अर्धपरिमाप s = (a+b+c)/2\n• क्षेत्रफल = √[s(s-a)(s-b)(s-c)]'},
+  {id:'n9s',c:'9',s:'विज्ञान',t:'गति के नियम (Physics)',b:'• वेग v = u + at | दूरी s = ut + ½at²\n• v² = u² + 2as | बल F = m × a (मात्रक: न्यूटन)'},
+  {id:'n9h',c:'9',s:'हिंदी',t:'उपसर्ग व प्रत्यय',b:'• उपसर्ग: शब्द के पहले जुड़कर अर्थ बदले (प्र+हार=प्रहार)\n• प्रत्यय: शब्द के अंत में जुड़े (पढ़+आई=पढ़ाई)'},
+  // Class 10
+  {id:'n10m',c:'10',s:'गणित',t:'त्रिकोणमिति के सभी प्रमुख सूत्र',b:'• sin²θ + cos²θ = 1 | sec²θ - tan²θ = 1\n• sin 0°=0, 30°=1/2, 45°=1/√2, 60°=√3/2, 90°=1\n• tan θ = sin θ / cos θ'},
+  {id:'n10m2',c:'10',s:'गणित',t:'क्षेत्रमिति व द्विघात समीकरण',b:'• वृत्त क्षेत्रफल = πr² | परिधि = 2πr\n• गोला आयतन = (4/3)πr³ | बेलन = πr²h\n• विवेचक D = b² - 4ac'},
+  {id:'n10s',c:'10',s:'विज्ञान',t:'ओम का नियम व विद्युत धारा',b:'• V = I × R (प्रतिरोध मात्रक: ओम Ω)\n• शक्ति P = V × I = I²R\n• श्रेणीक्रम: R = R₁+R₂ | समांतरक्रम: 1/R = 1/R₁+1/R₂'},
+  {id:'n10s2',c:'10',s:'विज्ञान',t:'अम्ल, क्षार व लवण (Chemistry)',b:'• अम्ल: pH < 7 (नीले लिटमस को लाल)\n• क्षार: pH > 7 (लाल लिटमस को नीला)\n• शुद्ध जल: pH = 7 | बेकिंग सोडा: NaHCO₃'},
+  {id:'n10ss',c:'10',s:'सामाजिक विज्ञान',t:'इतिहास के मुख्य वर्ष (BSEB Matric)',b:'• 1857: प्रथम क्रांति (वीर कुंवर सिंह)\n• 1917: चंपारण सत्याग्रह | 1920: असहयोग\n• 1930: सविनय अवज्ञा | 1942: भारत छोड़ो'},
+  {id:'n10h',c:'10',s:'हिंदी',t:'समास के 6 भेद (Shortcut)',b:'• अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु (संख्या), द्वंद्व (और/योजक), बहुव्रीहि।'},
+  // Class 11
+  {id:'n11p',c:'11',s:'भौतिकी',t:'गुरुत्वाकर्षण व मात्रक',b:'• F = Gm₁m₂/r² (G मात्रक: N·m²/kg²)\n• पलायन वेग = √(2gR) ≈ 11.2 km/s'},
+  {id:'n11c',c:'11',s:'रसायन',t:'मोल अवधारणा (Mole Concept)',b:'• आवोगाद्रो संख्या Nₐ = 6.022 × 10²³\n• मोलों की संख्या = दिया गया द्रव्यमान / मोलर द्रव्यमान'},
+  {id:'n11m',c:'11',s:'गणित',t:'सीमा व अवकलन (Basics)',b:'• d/dx(xⁿ) = n·xⁿ⁻¹\n• d/dx(sin x) = cos x | d/dx(cos x) = -sin x'},
+  // Class 12
+  {id:'n12p',c:'12',s:'भौतिकी',t:'स्थिरवैद्युतिकी (Electrostatics)',b:'• आवेश मात्रक: कूलॉम (C) | Q = ±ne\n• कूलॉम नियम: F = (1/4πε₀)(q₁q₂/r²)\n• विद्युत विभव V = W/q | धारिता C = Q/V'},
+  {id:'n12b',c:'12',s:'जीव विज्ञान',t:'DNA एवं आनुवंशिकी',b:'• DNA डबल हेलिक्स मॉडल: वाटसन एवं क्रिक (1953)\n• आनुवंशिकी के जनक: ग्रेगर जॉन मेंडल'},
+  {id:'n12m',c:'12',s:'गणित',t:'समाकलन के ज़रूरी सूत्र (Integration)',b:'• ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C\n• ∫ sin x dx = -cos x + C\n• ∫ cos x dx = sin x + C | ∫ (1/x) dx = log|x| + C'}
+];
+
+const PROJECTS = [
+  {c:'6',s:'विज्ञान',t:'पौधे के विभिन्न भागों का चार्ट',d:'जड़, तना, पत्ती, फूल और फल का रंगीन नामित चित्र चार्ट पेपर पर बनाएं और हर भाग का एक काम लिखें।'},
+  {c:'6',s:'सामाजिक विज्ञान',t:'बिहार का मानचित्र व नदियाँ प्रोजेक्ट',d:'बिहार के मानचित्र पर पटना, गया, कटिहार और गंगा, कोसी, सोन नदियों को दर्शाएं।'},
+  {c:'7',s:'विज्ञान',t:'जल चक्र (Water Cycle) मॉडल',d:'वाष्पीकरण, संघनन और वर्षा की प्रक्रिया दिखाते हुए थर्मोकोल या चार्ट पर एक सुंदर मॉडल तैयार करें।'},
+  {c:'7',s:'गणित',t:'ज्यामितीय आकृतियों का संग्रह',d:'त्रिभुज, वर्ग, आयत, वृत्त और समांतर चतुर्भुज बनाकर उनके क्षेत्रफल और परिमाप के सूत्र लिखें।'},
+  {c:'8',s:'विज्ञान',t:'पादप एवं जंतु कोशिका मॉडल',d:'कार्डबोर्ड पर दोनों कोशिकाओं का चित्र बनाएं और मुख्य अंतर की तालिका लिखें।'},
+  {c:'8',s:'सामाजिक विज्ञान',t:'1857 की क्रांति व वीर कुंवर सिंह',d:'बिहार में 1857 के संग्राम पर 2–3 पन्नों का प्रोजेक्ट तैयार करें और चित्र चिपकाएं।'},
+  {c:'9',s:'विज्ञान',t:'न्यूटन के तीनों गति नियमों का चार्ट',d:'हर नियम को सरल उदाहरण और रंगीन चित्र के साथ समझाइए।'},
+  {c:'9',s:'गणित',t:'पाइथागोरस प्रमेय सत्यापन प्रोजेक्ट',d:'ग्राफ पेपर पर 3cm, 4cm, 5cm समकोण त्रिभुज बनाकर सिद्ध करें: 3² + 4² = 5²।'},
+  {c:'10',s:'विज्ञान',t:'मानव हृदय / पाचन तंत्र (Matric Practical)',d:'साफ-सुथरा नामांकित चित्र बनाएं और कार्यविधि को बिंदुओं में लिखें।'},
+  {c:'10',s:'विज्ञान',t:'विद्युत परिपथ (Ohm Law) प्रोजेक्ट',d:'बैटरी, बल्ब, स्विच व तार से श्रेणीक्रम व समांतरक्रम परिपथ का आरेख और प्रयोग विधि लिखें।'},
+  {c:'10',s:'सामाजिक विज्ञान',t:'आपदा प्रबंधन व सुरक्षा उपाय',d:'बाढ़, भूकंप और आग से बचाव के उपायों पर एक जागरूकता फाइल तैयार करें।'},
+  {c:'11',s:'भौतिकी',t:'सदिश (Vector) योग प्रोजेक्ट',d:'त्रिभुज और समांतर चतुर्भुज नियम के चित्र व उदाहरण सहित फाइल तैयार करें।'},
+  {c:'11',s:'रसायन',t:'आधुनिक आवर्त सारणी (Periodic Table)',d:'s, p, d, f ब्लॉक को अलग-अलग रंगों में दर्शाते हुए चार्ट तैयार करें।'},
+  {c:'12',s:'भौतिकी',t:'ओम का नियम व मीटर ब्रिज (Inter Practical)',d:'सिद्धांत, परिपथ चित्र, प्रेक्षण तालिका और सावधानियाँ पूरी फाइल में लिखें।'},
+  {c:'12',s:'रसायन',t:'विलयन की मोलरता व अनुमापन (Titration)',d:'प्रयोग सामग्री, रासायनिक समीकरण और गणना चरण-दर-चरण लिखें।'},
+  {c:'12',s:'जीव विज्ञान',t:'DNA द्विकुंडलित मॉडल (Double Helix)',d:'रंगीन तार या क्राफ्ट पेपर से DNA की संरचना बनाएं और A-T, G-C जोड़े दर्शाएं।'}
+];
+
 const QUIZ = [
   {c:'6',s:'गणित',q:'सबसे छोटी अभाज्य संख्या कौन-सी है?',o:['1','2','3','5'],a:1,e:'2 सबसे छोटी सम अभाज्य संख्या है।'},
   {c:'6',s:'विज्ञान',q:'पौधे भोजन किस क्रिया से बनाते हैं?',o:['श्वसन','प्रकाश संश्लेषण','पाचन','उत्सर्जन'],a:1,e:'सूर्य प्रकाश में प्रकाश संश्लेषण से।'},
-  {c:'6',s:'सामाजिक विज्ञान',q:'बिहार की राजधानी क्या है?',o:['गया','पटना','भागलपुर','मुज़फ्फरपुर'],a:1,e:'बिहार की राजधानी पटना है।'},
-  {c:'7',s:'गणित',q:'त्रिभुज के तीनों कोणों का योग कितना होता है?',o:['90°','180°','270°','360°'],a:1,e:'हमेशा 180° होता है।'},
+  {c:'7',s:'गणित',q:'त्रिभुज के तीनों कोणों का योग?',o:['90°','180°','270°','360°'],a:1,e:'हमेशा 180° होता है।'},
   {c:'8',s:'गणित',q:'25 का वर्ग कितना होता है?',o:['525','625','650','725'],a:1,e:'25 × 25 = 625।'},
-  {c:'8',s:'सामाजिक विज्ञान',q:'1857 की क्रांति के बिहार के प्रमुख नेता?',o:['वीर कुंवर सिंह','राजेंद्र प्रसाद','भगत सिंह','तिलक'],a:0,e:'जगदीशपुर के बाबू वीर कुंवर सिंह।'},
-  {c:'9',s:'विज्ञान',q:'बल (Force) का SI मात्रक क्या है?',o:['जूल','वाट','न्यूटन','पास्कल'],a:2,e:'F = m × a, मात्रक न्यूटन।'},
+  {c:'9',s:'विज्ञान',q:'बल (Force) का SI मात्रक क्या है?',o:['जूल','वाट','न्यूटन','पास्कल'],a:2,e:'मात्रक न्यूटन (N) है।'},
   {c:'10',s:'गणित',q:'sin²θ + cos²θ का मान कितना होता है?',o:['0','1','2','-1'],a:1,e:'त्रिकोणमिति सर्वसमिका से मान 1 है।'},
-  {c:'10',s:'गणित',q:'ax²+bx+c=0 का विवेचक (D) क्या है?',o:['b²+4ac','b²-4ac','4ac-b²','b-2ac'],a:1,e:'D = b² - 4ac।'},
-  {c:'10',s:'विज्ञान',q:'ओम के नियम का सूत्र क्या है?',o:['V=I/R','V=I×R','I=V×R','R=V×I'],a:1,e:'विभवांतर V = I × R।'},
-  {c:'10',s:'विज्ञान',q:'शुद्ध जल का pH मान कितना होता है?',o:['5','6','7','9'],a:2,e:'शुद्ध जल उदासीन (pH = 7) होता है।'},
+  {c:'10',s:'विज्ञान',q:'ओम के नियम का सूत्र क्या है?',o:['V=I/R','V=I×R','I=V×R','R=V×I'],a:1,e:'V = I × R।'},
+  {c:'10',s:'विज्ञान',q:'शुद्ध जल का pH मान कितना होता है?',o:['5','6','7','9'],a:2,e:'शुद्ध जल उदासीन (pH=7) होता है।'},
   {c:'10',s:'सामाजिक विज्ञान',q:'यंग इटली की स्थापना किसने की?',o:['गैरीबाल्डी','मेजिनी','बिस्मार्क','कावूर'],a:1,e:'1831 में जोसेफ मेजिनी ने।'},
-  {c:'10',s:'हिंदी',q:'"श्रम विभाजन और जाति प्रथा" के लेखक?',o:['भीमराव आंबेडकर','गांधीजी','प्रेमचंद','दिनकर'],a:0,e:'डॉ. भीमराव आंबेडकर।'},
-  {c:'12',s:'विज्ञान',q:'आवेश (Charge) का SI मात्रक क्या है?',o:['एम्पियर','कूलॉम','वोल्ट','ओम'],a:1,e:'आवेश का मात्रक कूलॉम (C) है।'},
-  {c:'12',s:'गणित',q:'∫ cos x dx का समाकलन क्या होगा?',o:['sin x + C','-sin x + C','tan x + C','-cos x + C'],a:0,e:'sin x + C।'},
-  {c:'12',s:'हिंदी',q:'"उसने कहा था" कहानी के लेखक?',o:['प्रेमचंद','गुलेरी','प्रसाद','रेणु'],a:1,e:'चंद्रधर शर्मा गुलेरी।'}
+  {c:'12',s:'विज्ञान',q:'आवेश (Charge) का SI मात्रक क्या है?',o:['एम्पियर','कूलॉम','वोल्ट','ओम'],a:1,e:'मात्रक कूलॉम (C) है।'},
+  {c:'12',s:'गणित',q:'∫ cos x dx का समाकलन क्या होगा?',o:['sin x + C','-sin x + C','tan x + C','-cos x + C'],a:0,e:'sin x + C।'}
 ];
 
 const CARDS = [
   {id:'c1',t:'कक्षा 10 • गणित',q:'पाइथागोरस प्रमेय क्या है?',a:'कर्ण² = लंब² + आधार² (H² = P² + B²)'},
   {id:'c2',t:'कक्षा 10 • विज्ञान',q:'दर्पण सूत्र लिखिए।',a:'1/v + 1/u = 1/f'},
   {id:'c3',t:'कक्षा 10 • विज्ञान',q:'लेंस सूत्र लिखिए।',a:'1/v - 1/u = 1/f'},
-  {id:'c4',t:'कक्षा 10 • गणित',q:'वृत्त का क्षेत्रफल व परिधि?',a:'क्षेत्रफल = πr², परिधि = 2πr'},
-  {id:'c5',t:'कक्षा 10 • SST',q:'चंपारण सत्याग्रह कब हुआ?',a:'1917 में महात्मा गांधी द्वारा'},
-  {id:'c6',t:'कक्षा 12 • भौतिकी',q:'कूलॉम का नियम क्या है?',a:'F = (1/4πε₀) × (q₁q₂ / r²)'},
-  {id:'c7',t:'कक्षा 12 • गणित',q:'d/dx (xⁿ) = ?',a:'n · xⁿ⁻¹'},
-  {id:'c8',t:'कक्षा 10 • हिंदी',q:'समास के कितने भेद हैं?',a:'6 भेद (तत्पुरुष, कर्मधारय, द्विगु, द्वंद्व, बहुव्रीहि, अव्ययीभाव)'}
+  {id:'c4',t:'कक्षा 10 • SST',q:'चंपारण सत्याग्रह कब हुआ?',a:'1917 में महात्मा गांधी द्वारा'},
+  {id:'c5',t:'कक्षा 12 • भौतिकी',q:'कूलॉम का नियम क्या है?',a:'F = (1/4πε₀) × (q₁q₂ / r²)'},
+  {id:'c6',t:'कक्षा 12 • गणित',q:'d/dx (xⁿ) = ?',a:'n · xⁿ⁻¹'}
 ];
 
-const NOTES = [
-  {t:'त्रिकोणमिति मान (Class 10)',b:'sin 0°=0 | sin 30°=1/2 | sin 45°=1/√2 | sin 60°=√3/2 | sin 90°=1\ntan θ = sin θ / cos θ'},
-  {t:'क्षेत्रमिति सूत्र (Class 10)',b:'गोले का आयतन = (4/3)πr³\nबेलन का आयतन = πr²h\nशंकु का आयतन = (1/3)πr²h'},
-  {t:'अम्ल, क्षार व लवण',b:'अम्ल: pH < 7 (खट्टा)\nक्षार: pH > 7 (कड़वा)\nउदासीन: pH = 7 (शुद्ध जल)'},
-  {t:'ओम का नियम व विद्युत',b:'V = I × R | P = V × I\nश्रेणीक्रम: R = R₁+R₂+R₃\nसमांतरक्रम: 1/R = 1/R₁+1/R₂'},
-  {t:'इतिहास के मुख्य वर्ष',b:'1857: प्रथम क्रांति\n1917: चंपारण सत्याग्रह\n1942: भारत छोड़ो आंदोलन'},
-  {t:'अवकलन व समाकलन (Class 12)',b:'d/dx(sin x) = cos x\nd/dx(cos x) = -sin x\n∫ xⁿ dx = xⁿ⁺¹/(n+1) + C'}
-];
+let bmOnly = false;
+
+function buildClassBar(elId, activeCls, onPick){
+  const el = document.getElementById(elId);
+  el.innerHTML = CLASSES.map(c => `<button data-c="${c}" class="shrink-0 rounded-xl border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-bold text-blue-900 ${c===activeCls?'pill-active':''}">${c==='all'?'सभी कक्षा':('कक्षा '+c)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>onPick(b.dataset.c));
+}
+
+function renderNotes(){
+  buildClassBar('noteClassBar', st.noteCls, c=>{ st.noteCls=c; save(); renderNotes(); });
+  const q = document.getElementById('nSearch').value.toLowerCase();
+  const sub = document.getElementById('nSub').value;
+  const list = NOTES.filter(n =>
+    (st.noteCls==='all'||n.c===st.noteCls) &&
+    (sub==='all'||n.s===sub) &&
+    (!bmOnly||st.bookmarks.includes(n.id)) &&
+    (!q||n.t.toLowerCase().includes(q)||n.b.toLowerCase().includes(q)||n.s.toLowerCase().includes(q))
+  );
+  const grid = document.getElementById('nGrid');
+  if(!list.length){ grid.innerHTML='<div class="md:col-span-2 rounded-2xl border border-dashed bg-white p-8 text-center text-sm text-slate-500">इस कक्षा/विषय के लिए अभी कोई नोट्स नहीं मिले। ऊपर से दूसरी कक्षा या "सभी कक्षा" चुनें।</div>'; return; }
+  grid.innerHTML = list.map(n=>{
+    const saved = st.bookmarks.includes(n.id);
+    return `<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="mb-2 flex items-center justify-between gap-2">
+        <div class="flex gap-1.5 text-[11px] font-bold"><span class="rounded bg-blue-100 px-2 py-0.5 text-blue-900">कक्षा ${n.c}</span><span class="rounded bg-red-50 px-2 py-0.5 text-red-700">${n.s}</span></div>
+        <div class="flex gap-2"><button onclick="toggleBm('${n.id}')" class="text-xs font-bold ${saved?'text-yellow-600':'text-slate-400'}">${saved?'⭐ सेव':'☆ सेव'}</button><button onclick="copyTxt('${n.b.replace(/\n/g,' ')}')" class="text-xs font-bold text-blue-700">कॉपी</button></div>
+      </div>
+      <h3 class="font-extrabold text-blue-950">${n.t}</h3>
+      <pre class="mt-2 whitespace-pre-wrap rounded-xl bg-slate-50 p-3 font-sans text-sm leading-relaxed">${n.b}</pre>
+    </div>`;
+  }).join('');
+}
+function toggleBm(id){ st.bookmarks=st.bookmarks.includes(id)?st.bookmarks.filter(x=>x!==id):[...st.bookmarks,id]; save(); renderNotes(); }
+function toggleBmOnly(){ bmOnly=!bmOnly; document.getElementById('bmOnlyBtn').classList.toggle('bg-yellow-400',bmOnly); renderNotes(); }
+
+function renderProjects(){
+  buildClassBar('projClassBar', st.projCls, c=>{ st.projCls=c; save(); renderProjects(); });
+  const list = PROJECTS.filter(p=>st.projCls==='all'||p.c===st.projCls);
+  document.getElementById('pGrid').innerHTML = list.map(p=>`<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div class="mb-2 flex gap-1.5 text-[11px] font-bold"><span class="rounded bg-blue-900 px-2 py-0.5 text-white">कक्षा ${p.c}</span><span class="rounded bg-yellow-100 px-2 py-0.5 text-yellow-900">${p.s}</span></div>
+    <h3 class="font-extrabold text-blue-950">🔬 ${p.t}</h3>
+    <p class="mt-1.5 text-sm leading-relaxed text-slate-600">${p.d}</p>
+  </div>`).join('');
+}
+
+function copyTxt(txt){ try{ navigator.clipboard.writeText(txt); }catch(e){} toast('कॉपी हो गया!'); }
 
 function switchTab(id){
   document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
   document.getElementById('view-'+id).classList.remove('hidden');
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
   if(id==='notes') renderNotes();
+  if(id==='projects') renderProjects();
   if(id==='plan') renderTasks();
   if(id==='flash') renderFc();
 }
@@ -257,13 +367,19 @@ function updateStats(){
   document.getElementById('stCard').textContent = st.mastered.length;
   document.getElementById('stTask').textContent = st.tasks.filter(x=>x.done).length;
   document.getElementById('stMath').textContent = st.mathBest;
+  document.getElementById('bmCount').textContent = st.bookmarks.length;
   document.getElementById('bestBadge').textContent = 'बेस्ट: '+st.bestPct+'%';
   document.getElementById('mBestBadge').textContent = 'हाई स्कोर: '+st.mathBest;
   document.getElementById('soundBtn').textContent = st.sound?'🔊':'🔇';
 }
 document.getElementById('soundBtn').onclick=()=>{ st.sound=!st.sound; save(); };
-document.getElementById('globalClass').onchange=e=>{ document.getElementById('qClass').value=e.target.value; toast('कक्षा चुनी गई'); };
-document.getElementById('resetAllBtn').onclick=()=>{ st.quizzes=0; st.bestPct=0; st.mastered=[]; st.mathBest=0; save(); toast('प्रोग्रेस रीसेट हो गई'); };
+document.getElementById('globalClass').onchange=e=>{
+  const c = e.target.value;
+  st.cls=c; st.noteCls=c; st.projCls=c;
+  document.getElementById('qClass').value=c;
+  save(); renderNotes(); renderProjects();
+  toast(c==='all'?'सभी कक्षाएं चुनी गईं':'कक्षा '+c+' चुनी गई');
+};
 
 // QUIZ
 let qList=[], qi=0, qScore=0, qInt=null, qDone=false;
@@ -339,14 +455,6 @@ function renderFc(){
 function moveFc(d){ fi=(fi+d+CARDS.length)%CARDS.length; renderFc(); }
 function toggleFcMaster(){ const id=CARDS[fi].id; st.mastered=st.mastered.includes(id)?st.mastered.filter(x=>x!==id):[...st.mastered,id]; beep(620); save(); renderFc(); }
 
-// NOTES
-function renderNotes(){
-  const q=document.getElementById('nSearch').value.toLowerCase();
-  const list=NOTES.filter(n=>!q||n.t.toLowerCase().includes(q)||n.b.toLowerCase().includes(q));
-  document.getElementById('nGrid').innerHTML=list.map(n=>`<div class="rounded-2xl border bg-white p-4 shadow-sm"><div class="flex justify-between"><h3 class="font-extrabold text-blue-950">${n.t}</h3><button onclick="copyNote('${n.b.replace(/\n/g,' ')}')" class="text-xs font-bold text-blue-700">कॉपी</button></div><pre class="mt-2 whitespace-pre-wrap rounded-xl bg-slate-50 p-3 font-sans text-sm">${n.b}</pre></div>`).join('');
-}
-function copyNote(txt){ try{ navigator.clipboard.writeText(txt); }catch(e){} toast('कॉपी हो गया!'); }
-
 // PLANNER
 let pomoMin=25, pomoSec=1500, pomoInt=null;
 function setPomo(m){ clearInterval(pomoInt); pomoInt=null; pomoMin=m; pomoSec=m*60; showPomo(); document.getElementById('pomoBtn').textContent='शुरू करें'; }
@@ -390,7 +498,9 @@ function nextMath(){
   });
 }
 
-updateStats(); renderNotes(); renderTasks(); renderFc();
+document.getElementById('globalClass').value = st.cls;
+document.getElementById('qClass').value = st.cls;
+updateStats(); renderNotes(); renderProjects(); renderTasks(); renderFc();
 </script>
 </body>
 </html>
