@@ -1,0 +1,22 @@
+{
+  "name": "Shakeel Sir Classes — Abadpur",
+  "short_name": "SSC Abadpur",
+  "description": "BSEB कक्षा 6 से 12 तक के विद्यार्थियों के लिए संपूर्ण स्टडी ऐप",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080f1e",
+  "theme_color": "#080f1e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
