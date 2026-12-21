@@ -2,505 +2,479 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shakeel Sir Classes — Abadpur (BSEB 6-12)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Shakeel Sir Classes — Abadpur (BSEB 6–12)</title>
 <link rel="icon" type="image/png" href="logo.png">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
-  body { font-family: system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif; background:#f0f7ff; color:#0f172a; }
-  .tab-btn.active { background:linear-gradient(135deg,#001f8a,#0b3bb8); color:#fff; border:1px solid #facc15; box-shadow:0 4px 12px rgba(0,31,138,.25); }
-  .pill-active { background:#001f8a !important; color:#fff !important; border-color:#facc15 !important; }
-  .perspective { perspective:1000px; }
-  .flip-inner { position:relative; min-height:240px; transition:transform .55s; transform-style:preserve-3d; }
-  .flip-inner.flipped { transform:rotateY(180deg); }
-  .flip-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:1.5rem; text-align:center; border-radius:1rem; }
-  .flip-back { transform:rotateY(180deg); }
-  .no-sb::-webkit-scrollbar { display:none; }
+  :root {
+    --bg: #080f1e; --card: #0f192d; --card2: #152238;
+    --text: #f8fafc; --muted: #94a3b8; --border: rgba(148,163,184,0.18);
+  }
+  body.light {
+    --bg: #f1f5f9; --card: #ffffff; --card2: #e2e8f0;
+    --text: #0f172a; --muted: #475569; --border: rgba(15,23,42,0.12);
+  }
+  body {
+    font-family: system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif;
+    background: var(--bg); color: var(--text);
+    padding-bottom: 92px; overflow-x: hidden;
+  }
+  .gold-card {
+    background: linear-gradient(135deg, #131d31 0%, #0b1322 65%, #2a210f 100%);
+    border: 2px solid #facc15;
+    box-shadow: 0 0 24px rgba(250,204,21,0.18);
+  }
+  body.light .gold-card {
+    background: linear-gradient(135deg, #fffdf2 0%, #ffffff 70%, #fef3c7 100%);
+    color: #0f172a;
+  }
+  .power-btn {
+    background: linear-gradient(145deg, #facc15 0%, #f97316 100%);
+    box-shadow: 0 0 20px rgba(249,115,22,0.65), 0 6px 14px rgba(0,0,0,0.45);
+    border: 3px solid #fef08a;
+  }
+  .sub-chip {
+    background: linear-gradient(135deg, #fde047, #eab308);
+    box-shadow: inset 0 0 0 1px rgba(120,53,15,0.4);
+  }
+  .no-sb::-webkit-scrollbar { display: none; }
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen">
 
-<div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-xl"></div>
+<div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden rounded-full bg-emerald-600 px-4 py-2 text-xs font-extrabold text-white shadow-2xl"></div>
 
-<header class="sticky top-0 z-40 border-b-2 border-yellow-400 bg-white shadow-sm">
-  <div class="h-1 bg-gradient-to-r from-red-600 via-yellow-400 to-blue-900"></div>
-  <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5">
-    <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left">
-      <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-yellow-400 bg-blue-900 text-xs font-extrabold text-yellow-300 shadow">
+<div class="mx-auto max-w-md px-3.5 pt-3">
+
+  <!-- TOP HEADER -->
+  <header class="flex items-center justify-between gap-2 pb-2">
+    <div class="flex items-center gap-2.5">
+      <div class="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-emerald-400 bg-blue-950 flex items-center justify-center font-extrabold text-yellow-300 text-xs shadow">
         <img src="logo.png" alt="SSC" class="h-full w-full object-cover" onerror="this.style.display='none';this.parentElement.textContent='SSC';">
       </div>
       <div>
-        <div class="text-sm font-extrabold text-blue-950 sm:text-base">Shakeel Sir Classes <span class="hidden rounded bg-red-600 px-1.5 py-0.5 text-[10px] text-white sm:inline">SSC</span></div>
-        <div class="text-[11px] font-semibold text-blue-800/80">अबादपुर (Abadpur) • BSEB 6–12</div>
+        <div class="text-base font-extrabold leading-tight text-emerald-400">Shakeel Sir Classes</div>
+        <div id="hdrSub" class="text-[11px] font-medium" style="color:var(--muted)">Class 10 • Bihar Board (Abadpur)</div>
       </div>
-    </button>
+    </div>
     <div class="flex items-center gap-2">
-      <select id="globalClass" class="rounded-xl border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-900">
-        <option value="all">सभी (6–12)</option>
-        <option value="6">कक्षा 6</option><option value="7">कक्षा 7</option>
-        <option value="8">कक्षा 8</option><option value="9">कक्षा 9</option>
-        <option value="10" selected>कक्षा 10</option>
-        <option value="11">कक्षा 11</option><option value="12">कक्षा 12</option>
-      </select>
-      <button id="soundBtn" class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-base">🔊</button>
+      <button onclick="location.reload()" title="Refresh" class="flex h-9 w-9 items-center justify-center rounded-full border text-sm font-bold" style="background:var(--card);border-color:var(--border)">↻</button>
+      <button onclick="openModal('profileModal')" title="Profile" class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-blue-400 bg-indigo-100 text-lg shadow">👨‍🎓</button>
+    </div>
+  </header>
+
+  <!-- STATUS BAR -->
+  <div class="flex items-center justify-between py-2">
+    <button onclick="openModal('classModal')" class="flex h-9 w-9 items-center justify-center rounded-xl border text-lg" style="background:var(--card);border-color:var(--border)">☰</button>
+    <div class="flex items-center gap-2">
+      <button id="themeBtn" onclick="toggleTheme()" class="flex h-9 w-9 items-center justify-center rounded-full border text-sm" style="background:var(--card);border-color:var(--border)">☀️</button>
+      <div class="flex items-center gap-1 rounded-full border border-orange-500/40 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-400">🔥 <span id="streakNum">1</span></div>
+      <div class="flex items-center gap-1 rounded-full border border-yellow-500/40 bg-yellow-500/15 px-2.5 py-1 text-xs font-extrabold text-yellow-400">🪙 <span id="coinNum">0</span></div>
+      <button onclick="toast('नया अपडेट: सभी कक्षाओं (6–12) के नोट्स और प्रोजेक्ट तैयार हैं!')" class="flex h-9 w-9 items-center justify-center rounded-full border text-sm text-yellow-400" style="background:var(--card);border-color:var(--border)">🔔</button>
     </div>
   </div>
-  <nav class="mx-auto max-w-5xl overflow-x-auto no-sb px-4 pb-2">
-    <div class="flex min-w-max gap-1.5">
-      <button data-tab="home" class="tab-btn active rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">🏠 होम</button>
-      <button data-tab="notes" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">📚 नोट्स</button>
-      <button data-tab="projects" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">🔬 प्रोजेक्ट</button>
-      <button data-tab="quiz" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">📝 क्विज़</button>
-      <button data-tab="flash" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">🗂️ फ्लैशकार्ड</button>
-      <button data-tab="plan" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">⏰ प्लानर</button>
-      <button data-tab="math" class="tab-btn rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 sm:text-sm">⚡ मैथ्स गेम</button>
+
+  <!-- ==================== HOME TAB ==================== -->
+  <main id="tab-home" class="space-y-3.5 pt-1">
+
+    <!-- STUDENT + XP ROW -->
+    <div class="flex items-center justify-between rounded-2xl border px-3.5 py-2.5" style="background:var(--card);border-color:var(--border)">
+      <div class="text-xs sm:text-sm"><span style="color:var(--muted)">Student: </span><b id="barName">Student</b> <span id="barCls" style="color:var(--muted)">(10th BSEB)</span></div>
+      <div class="rounded-full border border-yellow-400/50 bg-yellow-500/15 px-3 py-1 text-xs font-extrabold text-yellow-400">⚡ <span id="xpNum">200</span> XP 🏆</div>
     </div>
-  </nav>
-</header>
 
-<main class="mx-auto w-full max-w-5xl flex-1 px-4 py-5">
-
-  <!-- HOME -->
-  <section id="view-home" class="space-y-5">
-    <div class="rounded-3xl border-2 border-yellow-400 bg-gradient-to-br from-[#00176b] via-[#00289e] to-[#02124f] p-6 text-white shadow-xl">
-      <div class="flex flex-col items-center gap-5 sm:flex-row">
-        <div class="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-yellow-400 bg-white text-2xl font-extrabold text-blue-900 shadow-2xl ring-4 ring-red-600/80">
-          <img src="logo.png" alt="Shakeel Sir Classes Logo" class="h-full w-full object-cover" onerror="this.style.display='none';this.parentElement.textContent='SSC';">
-        </div>
-        <div class="space-y-2.5 text-center sm:text-left">
-          <div class="flex flex-wrap justify-center gap-2 sm:justify-start">
-            <span class="rounded-full border border-yellow-300 bg-red-600 px-3 py-0.5 text-xs font-extrabold">⭐ SSC • ABADPUR</span>
-            <span class="rounded-full border border-yellow-400/50 bg-yellow-400/20 px-3 py-0.5 text-xs font-bold text-yellow-200">✨ BSEB कक्षा 6 से 12</span>
-          </div>
-          <h2 class="text-2xl font-extrabold sm:text-3xl">स्वागत है <span class="text-yellow-300">Shakeel Sir Classes</span> में!</h2>
-          <p class="text-sm text-blue-100">हर कक्षा (6–12) के अलग-अलग नोट्स, प्रोजेक्ट, क्विज़, फ्लैशकार्ड, प्लानर और मैथ्स गेम।</p>
-          <div class="flex flex-wrap justify-center gap-2 pt-1 sm:justify-start">
-            <button onclick="switchTab('notes')" class="rounded-xl bg-yellow-400 px-4 py-2 text-sm font-extrabold text-blue-950 hover:bg-yellow-300">📚 क्लास-वाइज़ नोट्स</button>
-            <button onclick="switchTab('projects')" class="rounded-xl border border-yellow-300/80 bg-red-600 px-4 py-2 text-sm font-extrabold text-white hover:bg-red-500">🔬 प्रोजेक्ट देखें</button>
+    <!-- GOLD STUDENT PASS CARD -->
+    <div class="gold-card relative rounded-3xl p-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-xl shadow">🏅</div>
+          <div>
+            <div class="text-sm font-extrabold text-yellow-300">SSC Student Pass</div>
+            <div class="text-[11px]" style="color:var(--muted)">Official Student Identity Card</div>
           </div>
         </div>
+        <span class="rounded-full border border-emerald-400/60 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-400">Verified ✓</span>
       </div>
-      <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <div class="rounded-2xl bg-white/10 p-3 text-center"><div class="text-[11px] text-blue-200">हल क्विज़</div><div id="stQuiz" class="text-xl font-extrabold">0</div></div>
-        <div class="rounded-2xl bg-white/10 p-3 text-center"><div class="text-[11px] text-blue-200">याद कार्ड</div><div id="stCard" class="text-xl font-extrabold text-emerald-300">0</div></div>
-        <div class="rounded-2xl bg-white/10 p-3 text-center"><div class="text-[11px] text-blue-200">पूर्ण टास्क</div><div id="stTask" class="text-xl font-extrabold text-yellow-300">0</div></div>
-        <div class="rounded-2xl bg-white/10 p-3 text-center"><div class="text-[11px] text-blue-200">मैथ्स बेस्ट</div><div id="stMath" class="text-xl font-extrabold text-sky-300">0</div></div>
+      <div class="mt-4">
+        <div class="text-[10px] font-extrabold tracking-wider text-yellow-400">STUDENT NAME</div>
+        <div id="passName" class="text-2xl font-extrabold tracking-tight">Student</div>
       </div>
-    </div>
-
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      <button onclick="switchTab('notes')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-blue-400"><div class="text-2xl">📚</div><div class="mt-1 font-extrabold">कक्षावार नोट्स (6–12)</div><div class="text-xs text-slate-500">हर कक्षा और हर विषय के अलग नोट्स व सूत्र</div></button>
-      <button onclick="switchTab('projects')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-red-400"><div class="text-2xl">🔬</div><div class="mt-1 font-extrabold">प्रोजेक्ट व प्रैक्टिकल</div><div class="text-xs text-slate-500">कक्षा 6 से 12 तक अलग-अलग प्रोजेक्ट लिस्ट</div></button>
-      <button onclick="switchTab('quiz')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-emerald-400"><div class="text-2xl">📝</div><div class="mt-1 font-extrabold">डेली क्विज़ व मॉक टेस्ट</div><div class="text-xs text-slate-500">ऑब्जेक्टिव प्रश्न, टाइमर व तुरंत व्याख्या</div></button>
-      <button onclick="switchTab('flash')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-yellow-400"><div class="text-2xl">🗂️</div><div class="mt-1 font-extrabold">फ्लैशकार्ड रिवीज़न</div><div class="text-xs text-slate-500">फ्लिप कार्ड से सूत्र व परिभाषा याद करें</div></button>
-      <button onclick="switchTab('plan')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-sky-400"><div class="text-2xl">⏰</div><div class="mt-1 font-extrabold">स्टडी प्लानर व टाइमर</div><div class="text-xs text-slate-500">टू-डू लिस्ट + 25 मिनट पोमोडोरो</div></button>
-      <button onclick="switchTab('math')" class="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-purple-400"><div class="text-2xl">⚡</div><div class="mt-1 font-extrabold">मैथ्स स्पीड गेम</div><div class="text-xs text-slate-500">60 सेकंड कैलकुलेशन चैलेंज</div></button>
-    </div>
-  </section>
-
-  <!-- NOTES (SEPARATED BY CLASS 6-12 & SUBJECT) -->
-  <section id="view-notes" class="hidden space-y-4">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="text-xl font-extrabold">📚 कक्षावार व विषयवार नोट्स (6–12)</h2>
-      <button id="bmOnlyBtn" onclick="toggleBmOnly()" class="rounded-xl border border-yellow-400 bg-yellow-50 px-3 py-1.5 text-xs font-bold text-yellow-900">⭐ सेव किए नोट्स (<span id="bmCount">0</span>)</button>
-    </div>
-    <div id="noteClassBar" class="flex gap-1.5 overflow-x-auto no-sb pb-1"></div>
-    <div class="grid gap-2.5 sm:grid-cols-3">
-      <input id="nSearch" oninput="renderNotes()" type="text" placeholder="नोट्स या सूत्र खोजें..." class="sm:col-span-2 rounded-xl border bg-white px-4 py-2.5 text-sm">
-      <select id="nSub" onchange="renderNotes()" class="rounded-xl border bg-white px-3 py-2.5 text-sm font-semibold">
-        <option value="all">सभी विषय</option>
-        <option value="गणित">गणित</option><option value="विज्ञान">विज्ञान</option>
-        <option value="भौतिकी">भौतिकी (Physics)</option><option value="रसायन">रसायन (Chemistry)</option>
-        <option value="जीव विज्ञान">जीव विज्ञान (Biology)</option><option value="सामाजिक विज्ञान">सामाजिक विज्ञान</option>
-        <option value="हिंदी">हिंदी</option><option value="अंग्रेज़ी">अंग्रेज़ी</option>
-      </select>
-    </div>
-    <div id="nGrid" class="grid gap-3 md:grid-cols-2"></div>
-  </section>
-
-  <!-- PROJECTS (SEPARATED BY CLASS 6-12) -->
-  <section id="view-projects" class="hidden space-y-4">
-    <h2 class="text-xl font-extrabold">🔬 कक्षावार प्रोजेक्ट व प्रैक्टिकल (6–12)</h2>
-    <div id="projClassBar" class="flex gap-1.5 overflow-x-auto no-sb pb-1"></div>
-    <div id="pGrid" class="grid gap-3 md:grid-cols-2"></div>
-  </section>
-
-  <!-- QUIZ -->
-  <section id="view-quiz" class="hidden space-y-4">
-    <div class="flex items-center justify-between"><h2 class="text-xl font-extrabold">📝 डेली क्विज़ व मॉक टेस्ट</h2><span id="bestBadge" class="rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">बेस्ट: 0%</span></div>
-    <div id="qSetup" class="rounded-2xl border bg-white p-5 shadow-sm">
-      <div class="grid gap-3 sm:grid-cols-3">
-        <select id="qClass" class="rounded-xl border p-2.5 text-sm font-semibold"><option value="all">सभी कक्षाएं (6–12)</option><option value="6">कक्षा 6</option><option value="7">कक्षा 7</option><option value="8">कक्षा 8</option><option value="9">कक्षा 9</option><option value="10">कक्षा 10</option><option value="11">कक्षा 11</option><option value="12">कक्षा 12</option></select>
-        <select id="qSub" class="rounded-xl border p-2.5 text-sm font-semibold"><option value="all">सभी विषय</option><option value="गणित">गणित</option><option value="विज्ञान">विज्ञान</option><option value="सामाजिक विज्ञान">सामाजिक विज्ञान</option><option value="हिंदी">हिंदी</option><option value="अंग्रेज़ी">अंग्रेज़ी</option></select>
-        <select id="qCount" class="rounded-xl border p-2.5 text-sm font-semibold"><option value="5">5 प्रश्न</option><option value="10" selected>10 प्रश्न</option><option value="15">15 प्रश्न</option></select>
-      </div>
-      <button onclick="startQuiz()" class="mt-4 w-full rounded-xl bg-blue-900 py-2.5 text-sm font-extrabold text-white hover:bg-blue-800">टेस्ट शुरू करें ▶️</button>
-    </div>
-    <div id="qPlay" class="hidden rounded-2xl border bg-white p-5 shadow-sm">
-      <div class="mb-3 flex justify-between text-xs font-bold"><span id="qMeta" class="rounded bg-blue-100 px-2.5 py-1 text-blue-900">1/10</span><span id="qTimer" class="rounded bg-yellow-100 px-2.5 py-1 text-yellow-900">⏱ 30s</span></div>
-      <div class="mb-4 h-2 rounded-full bg-slate-100"><div id="qBar" class="h-full rounded-full bg-blue-700" style="width:10%"></div></div>
-      <h3 id="qText" class="mb-4 text-base font-bold sm:text-lg"></h3>
-      <div id="qOpts" class="grid gap-2.5 sm:grid-cols-2"></div>
-      <div id="qExp" class="mt-4 hidden rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm"></div>
-      <div class="mt-4 flex justify-between">
-        <button onclick="quitQuiz()" class="rounded-xl border px-3.5 py-2 text-xs font-bold text-slate-600">बाहर निकलें</button>
-        <button id="qNext" onclick="nextQuiz()" class="hidden rounded-xl bg-blue-900 px-4 py-2 text-sm font-bold text-white">अगला →</button>
-      </div>
-    </div>
-    <div id="qRes" class="hidden rounded-2xl border bg-white p-6 text-center shadow-sm">
-      <h3 class="text-2xl font-extrabold text-blue-950">टेस्ट पूरा हुआ!</h3>
-      <div id="resText" class="my-4 text-lg font-bold text-emerald-700"></div>
-      <button onclick="quitQuiz()" class="rounded-xl bg-blue-900 px-5 py-2.5 text-sm font-bold text-white">फिर से खेलें</button>
-    </div>
-  </section>
-
-  <!-- FLASHCARDS -->
-  <section id="view-flash" class="hidden space-y-4">
-    <h2 class="text-xl font-extrabold">🗂️ फ्लैशकार्ड (क्लिक करके पलटें)</h2>
-    <div class="mx-auto max-w-xl space-y-3">
-      <div class="flex justify-between text-xs font-bold text-slate-500"><span id="fcCount">1 / 8</span><span id="fcDone" class="text-emerald-700">याद: 0</span></div>
-      <div class="perspective cursor-pointer" onclick="document.getElementById('fcInner').classList.toggle('flipped');beep(480)">
-        <div id="fcInner" class="flip-inner shadow-lg">
-          <div class="flip-face border border-blue-200 bg-white"><span id="fcTag" class="mb-3 rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-900"></span><p id="fcQ" class="text-lg font-extrabold"></p><span class="mt-4 text-xs text-slate-400">जवाब देखने के लिए दबाएं</span></div>
-          <div class="flip-face flip-back bg-gradient-to-br from-blue-950 to-indigo-900 text-white"><span class="mb-2 rounded-full bg-yellow-400/20 px-3 py-0.5 text-xs font-bold text-yellow-300">उत्तर</span><p id="fcA" class="text-base font-bold sm:text-lg"></p></div>
+      <div class="mt-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="sub-chip h-7 w-10 rounded-md"></div>
+          <div id="passId" class="text-xs font-bold tracking-wide" style="color:var(--muted)">10th BSEB • SSC-10-159-424</div>
         </div>
-      </div>
-      <div class="flex justify-between gap-2 pt-2">
-        <button onclick="moveFc(-1)" class="rounded-xl border bg-white px-4 py-2 text-sm font-bold">← पिछला</button>
-        <button id="fcMark" onclick="toggleFcMaster()" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white">✅ याद हो गया</button>
-        <button onclick="moveFc(1)" class="rounded-xl bg-blue-900 px-4 py-2 text-sm font-bold text-white">अगला →</button>
+        <button onclick="openModal('profileModal')" title="Edit Name" class="flex h-8 w-8 items-center justify-center rounded-full border border-yellow-400/70 text-xs text-yellow-400">✎</button>
       </div>
     </div>
-  </section>
 
-  <!-- PLANNER & POMODORO -->
-  <section id="view-plan" class="hidden space-y-5">
-    <h2 class="text-xl font-extrabold">⏰ स्टडी प्लानर व फोकस टाइमर</h2>
-    <div class="grid gap-4 md:grid-cols-2">
-      <div class="rounded-2xl bg-gradient-to-b from-blue-950 to-slate-900 p-6 text-center text-white shadow">
-        <div class="mb-4 flex justify-center gap-2 text-xs font-bold">
-          <button onclick="setPomo(25)" class="rounded-lg bg-yellow-400 px-3 py-1.5 text-blue-950">25 मिनट</button>
-          <button onclick="setPomo(5)" class="rounded-lg bg-white/15 px-3 py-1.5">5 मिनट ब्रेक</button>
-        </div>
-        <div id="pomoTime" class="my-5 text-5xl font-extrabold tabular-nums">25:00</div>
-        <div class="flex justify-center gap-2">
-          <button id="pomoBtn" onclick="togglePomo()" class="rounded-xl bg-yellow-400 px-5 py-2 text-sm font-extrabold text-blue-950">शुरू करें</button>
-          <button onclick="setPomo(pomoMin)" class="rounded-xl bg-white/15 px-4 py-2 text-sm font-bold">रीसेट</button>
-        </div>
+    <!-- TARGET + LIVE COUNTDOWN BAR -->
+    <div class="flex items-center justify-between gap-2 rounded-2xl border border-yellow-500/40 px-3 py-2.5 text-[11px] sm:text-xs" style="background:var(--card)">
+      <button onclick="openModal('profileModal')" class="font-extrabold text-left">🎯 लक्ष्य: <span id="goalText" class="text-yellow-400">450/500 (90%)</span></button>
+      <div id="countdownBox" class="shrink-0 rounded-full border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 font-extrabold text-sky-300 tabular-nums">⏳ --d : --h : --m : --s</div>
+    </div>
+
+    <!-- SUBJECTS GRID -->
+    <div class="pt-1">
+      <div class="mb-2.5 text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted)">APNA SUBJECT CHUNEIN</div>
+      <div id="subjectGrid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- ACTION BANNERS -->
+    <button onclick="openModal('doubtModal')" class="flex w-full items-center justify-center gap-2 rounded-2xl border border-sky-400/40 bg-gradient-to-r from-blue-900 to-sky-800 py-3.5 text-sm font-extrabold text-white shadow-lg">
+      💬 Ask a Doubt (Live Forum)
+    </button>
+    <button onclick="openModal('perfModal')" class="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-400/40 bg-gradient-to-r from-emerald-900 to-teal-800 py-3.5 text-sm font-extrabold text-white shadow-lg">
+      📊 My Performance
+    </button>
+  </main>
+
+  <!-- ==================== STUDY TAB (NOTES + PROJECTS) ==================== -->
+  <main id="tab-study" class="hidden space-y-3 pt-1">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-extrabold text-yellow-300">📚 Study Zone (Notes & Projects)</h2>
+      <div class="flex gap-1 rounded-xl border p-1 text-xs font-bold" style="background:var(--card);border-color:var(--border)">
+        <button id="subTabNotes" onclick="setStudyMode('notes')" class="rounded-lg bg-blue-600 px-2.5 py-1 text-white">नोट्स</button>
+        <button id="subTabProj" onclick="setStudyMode('projects')" class="rounded-lg px-2.5 py-1" style="color:var(--muted)">प्रोजेक्ट</button>
       </div>
-      <div class="rounded-2xl border bg-white p-5 shadow-sm">
-        <form onsubmit="addTask(event)" class="mb-3 flex gap-2">
-          <input id="tInput" type="text" placeholder="आज क्या पढ़ना है?" class="flex-1 rounded-xl border px-3 py-2 text-sm">
-          <button class="rounded-xl bg-blue-900 px-4 py-2 text-sm font-bold text-white">जोड़ें</button>
-        </form>
-        <div id="tList" class="space-y-2 max-h-64 overflow-y-auto"></div>
-      </div>
     </div>
-  </section>
+    <input id="studySearch" oninput="renderStudy()" placeholder="खोजें (जैसे: ओम का नियम, इतिहास, त्रिकोणमिति)..." class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background:var(--card);border-color:var(--border);color:var(--text)">
+    <div id="studyList" class="space-y-3"></div>
+  </main>
 
-  <!-- MATH GAME -->
-  <section id="view-math" class="hidden space-y-4">
-    <div class="flex items-center justify-between"><h2 class="text-xl font-extrabold">⚡ मैथ्स स्पीड गेम</h2><span id="mBestBadge" class="rounded-lg bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-900">हाई स्कोर: 0</span></div>
-    <div id="mSetup" class="mx-auto max-w-md rounded-2xl border bg-white p-6 text-center shadow-sm">
-      <p class="mb-4 text-sm text-slate-600">60 सेकंड में जितने ज़्यादा सही जवाब दें!</p>
-      <button onclick="startMath()" class="w-full rounded-xl bg-red-600 py-3 text-sm font-extrabold text-white hover:bg-red-500">चैलेंज शुरू करें ⚡</button>
+  <!-- ==================== DOWNLOADS / SAVED TAB ==================== -->
+  <main id="tab-downloads" class="hidden space-y-3 pt-1">
+    <h2 class="text-lg font-extrabold text-sky-300">⬇️ Saved Notes & Downloads</h2>
+    <div id="savedList" class="space-y-3"></div>
+  </main>
+
+  <!-- ==================== XP RANK TAB ==================== -->
+  <main id="tab-rank" class="hidden space-y-3 pt-1">
+    <h2 class="text-lg font-extrabold text-yellow-400">🏆 XP Leaderboard (SSC Abadpur)</h2>
+    <div class="gold-card rounded-2xl p-4 text-center">
+      <div class="text-xs font-bold text-yellow-300">आपकी वर्तमान रैंक</div>
+      <div class="mt-1 text-3xl font-extrabold" id="myRankTitle">#4</div>
+      <div class="text-xs" style="color:var(--muted)">कुल XP: <b class="text-yellow-400" id="rankXp">200 XP</b> • और क्विज़ खेलकर #1 बनें!</div>
     </div>
-    <div id="mPlay" class="hidden mx-auto max-w-md rounded-2xl border bg-white p-6 text-center shadow-sm">
-      <div class="mb-3 flex justify-between text-xs font-bold"><span id="mScore">स्कोर: 0</span><span id="mTime">⏱ 60s</span></div>
-      <div id="mQ" class="my-5 rounded-xl bg-slate-50 py-6 text-4xl font-extrabold text-blue-950"></div>
-      <div id="mOpts" class="grid grid-cols-2 gap-3"></div>
+    <div id="rankBoard" class="space-y-2"></div>
+  </main>
+
+</div>
+
+<!-- ==================== FLOATING BOTTOM NAV ==================== -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 border-t px-2 pb-2 pt-1.5 backdrop-blur-md" style="background:rgba(9,16,32,0.95);border-color:rgba(250,204,21,0.22)">
+  <div class="mx-auto flex max-w-md items-end justify-between">
+    <button onclick="showTab('home')" data-bnav="home" class="bnav flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-bold text-sky-400"><span class="text-xl">🏠</span>Home</button>
+    <button onclick="showTab('study')" data-bnav="study" class="bnav flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-bold text-slate-400"><span class="text-xl">📚</span>Study</button>
+    <button onclick="openModal('powerModal')" class="power-btn -mt-7 flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full text-white font-extrabold">
+      <span class="text-lg leading-none">⚡</span><span class="text-[10px]">Power</span>
+    </button>
+    <button onclick="showTab('downloads')" data-bnav="downloads" class="bnav flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-bold text-slate-400"><span class="text-xl">⬇️</span>Downloads</button>
+    <button onclick="showTab('rank')" data-bnav="rank" class="bnav flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-bold text-slate-400"><span class="text-xl">🏆</span>XP Rank</button>
+  </div>
+</nav>
+
+<!-- ==================== MODALS ==================== -->
+<!-- Profile Edit Modal -->
+<div id="profileModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 p-4">
+  <div class="w-full max-w-sm rounded-3xl border border-yellow-400/50 p-5 space-y-3" style="background:var(--card)">
+    <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-yellow-400">Student Profile</h3><button onclick="closeModal('profileModal')" class="text-xl">✕</button></div>
+    <div><label class="text-xs font-bold" style="color:var(--muted)">आपका नाम</label><input id="inpName" class="mt-1 w-full rounded-xl border px-3 py-2 text-sm" style="background:var(--card2);border-color:var(--border);color:var(--text)"></div>
+    <div><label class="text-xs font-bold" style="color:var(--muted)">कक्षा चुनें</label><select id="inpCls" class="mt-1 w-full rounded-xl border px-3 py-2 text-sm" style="background:var(--card2);border-color:var(--border);color:var(--text)"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
+    <div><label class="text-xs font-bold" style="color:var(--muted)">लक्ष्य अंक (500 में से)</label><input id="inpGoal" type="number" max="500" min="100" class="mt-1 w-full rounded-xl border px-3 py-2 text-sm" style="background:var(--card2);border-color:var(--border);color:var(--text)"></div>
+    <button onclick="saveProfile()" class="w-full rounded-xl bg-yellow-400 py-2.5 text-sm font-extrabold text-blue-950">सेव करें</button>
+  </div>
+</div>
+
+<!-- Class Drawer Modal -->
+<div id="classModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 p-4">
+  <div class="w-full max-w-sm rounded-3xl border border-blue-400/40 p-5 space-y-3" style="background:var(--card)">
+    <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-emerald-400">अपनी कक्षा चुनें (BSEB)</h3><button onclick="closeModal('classModal')" class="text-xl">✕</button></div>
+    <div class="grid grid-cols-2 gap-2.5">
+      <button onclick="pickClass('6')" class="rounded-xl border py-2.5 text-sm font-bold" style="background:var(--card2);border-color:var(--border)">Class 6</button>
+      <button onclick="pickClass('7')" class="rounded-xl border py-2.5 text-sm font-bold" style="background:var(--card2);border-color:var(--border)">Class 7</button>
+      <button onclick="pickClass('8')" class="rounded-xl border py-2.5 text-sm font-bold" style="background:var(--card2);border-color:var(--border)">Class 8</button>
+      <button onclick="pickClass('9')" class="rounded-xl border py-2.5 text-sm font-bold" style="background:var(--card2);border-color:var(--border)">Class 9</button>
+      <button onclick="pickClass('10')" class="rounded-xl border border-yellow-400 py-2.5 text-sm font-bold text-yellow-400" style="background:var(--card2)">Class 10 (Matric)</button>
+      <button onclick="pickClass('11')" class="rounded-xl border py-2.5 text-sm font-bold" style="background:var(--card2);border-color:var(--border)">Class 11 (Inter)</button>
+      <button onclick="pickClass('12')" class="col-span-2 rounded-xl border border-emerald-400 py-2.5 text-sm font-bold text-emerald-400" style="background:var(--card2)">Class 12 (Inter Board)</button>
     </div>
-  </section>
+  </div>
+</div>
 
-</main>
+<!-- Power Menu Modal (Quiz + Math Game + Pomodoro) -->
+<div id="powerModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4">
+  <div class="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl border-2 border-yellow-400 p-5 space-y-4" style="background:var(--card)">
+    <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-yellow-400">⚡ SSC Power Zone</h3><button onclick="closeModal('powerModal');stopTimers()" class="text-xl">✕</button></div>
+    <div class="grid grid-cols-3 gap-2 text-xs font-extrabold">
+      <button onclick="openPowerTool('quiz')" class="rounded-xl bg-blue-600 py-2 text-white">📝 क्विज़</button>
+      <button onclick="openPowerTool('math')" class="rounded-xl bg-rose-600 py-2 text-white">⚡ मैथ्स</button>
+      <button onclick="openPowerTool('pomo')" class="rounded-xl bg-emerald-600 py-2 text-white">⏰ टाइमर</button>
+    </div>
+    <div id="powerBody"></div>
+  </div>
+</div>
 
-<footer class="mt-auto border-t-2 border-yellow-400 bg-[#00176b] py-4 text-center text-xs text-blue-100">
-  <div class="flex items-center justify-center gap-2"><img src="logo.png" alt="SSC" class="h-7 w-7 rounded-full border border-yellow-400 object-cover" onerror="this.style.display='none'"><span><b class="text-yellow-300">Shakeel Sir Classes (SSC)</b> • Abadpur • BSEB 6–12</span></div>
-</footer>
+<!-- Subject Detail Modal -->
+<div id="subModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4">
+  <div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl border border-blue-400/40 p-5 space-y-3" style="background:var(--card)">
+    <div class="flex items-center justify-between"><h3 id="subModalTitle" class="text-base font-extrabold text-yellow-300"></h3><button onclick="closeModal('subModal')" class="text-xl">✕</button></div>
+    <div id="subModalBody" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- Ask a Doubt Modal -->
+<div id="doubtModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4">
+  <div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl border border-sky-400/40 p-5 space-y-3" style="background:var(--card)">
+    <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-sky-300">💬 Ask a Doubt (Live Forum)</h3><button onclick="closeModal('doubtModal')" class="text-xl">✕</button></div>
+    <form onsubmit="postDoubt(event)" class="flex gap-2">
+      <input id="doubtInp" placeholder="अपना सवाल यहाँ लिखें..." class="flex-1 rounded-xl border px-3 py-2 text-sm" style="background:var(--card2);border-color:var(--border);color:var(--text)">
+      <button class="rounded-xl bg-sky-500 px-4 py-2 text-xs font-extrabold text-slate-950">भेजें</button>
+    </form>
+    <div id="doubtList" class="space-y-2"></div>
+  </div>
+</div>
+
+<!-- Performance Modal -->
+<div id="perfModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4">
+  <div class="w-full max-w-sm rounded-3xl border border-emerald-400/40 p-5 space-y-4" style="background:var(--card)">
+    <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-emerald-400">📊 My Performance</h3><button onclick="closeModal('perfModal')" class="text-xl">✕</button></div>
+    <div class="grid grid-cols-2 gap-3 text-center">
+      <div class="rounded-2xl p-3" style="background:var(--card2)"><div class="text-[11px]" style="color:var(--muted)">कुल XP</div><div id="pfXp" class="text-2xl font-extrabold text-yellow-400">200</div></div>
+      <div class="rounded-2xl p-3" style="background:var(--card2)"><div class="text-[11px]" style="color:var(--muted)">हल क्विज़</div><div id="pfQuiz" class="text-2xl font-extrabold text-sky-400">0</div></div>
+      <div class="rounded-2xl p-3" style="background:var(--card2)"><div class="text-[11px]" style="color:var(--muted)">सेव नोट्स</div><div id="pfSaved" class="text-2xl font-extrabold text-pink-400">0</div></div>
+      <div class="rounded-2xl p-3" style="background:var(--card2)"><div class="text-[11px]" style="color:var(--muted)">मैथ्स बेस्ट</div><div id="pfMath" class="text-2xl font-extrabold text-emerald-400">0</div></div>
+    </div>
+  </div>
+</div>
 
 <script>
-const KEY = 'ssc_abadpur_v3';
-const CLASSES = ['all','6','7','8','9','10','11','12'];
-let st = { cls:'10', noteCls:'10', projCls:'10', quizzes:0, bestPct:0, mastered:[], bookmarks:[], mathBest:0, sound:true, tasks:[{id:1,text:'कक्षा 10 गणित सूत्र दोहराएं',done:false},{id:2,text:'10 प्रश्नों का क्विज़ हल करें',done:false}] };
-try { const r = localStorage.getItem(KEY); if(r) st = Object.assign(st, JSON.parse(r)); } catch(e){}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} updateStats(); }
-function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.add('hidden'),2200); }
-function beep(f=600){ if(!st.sound) return; try { const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(),g=c.createGain(); o.frequency.value=f; g.gain.value=0.07; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.1); } catch(e){} }
+const KEY = 'ssc_focus_v1';
+let st = {
+  name:'Student', cls:'10', goal:450, xp:200, coins:0, streak:1, quizzes:0, mathBest:0,
+  light:false, saved:[], doubts:[{q:'ओम का नियम क्या होता है?',a:'Shakeel Sir: नियत ताप पर V = I × R होता है।'}]
+};
+try { const r=localStorage.getItem(KEY); if(r) st=Object.assign(st,JSON.parse(r)); } catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} renderUI(); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.add('hidden'),2400); }
+function openModal(id){ const e=document.getElementById(id); e.classList.remove('hidden'); e.classList.add('flex'); if(id==='profileModal'){ document.getElementById('inpName').value=st.name; document.getElementById('inpCls').value=st.cls; document.getElementById('inpGoal').value=st.goal; } if(id==='doubtModal') renderDoubts(); if(id==='perfModal'){ document.getElementById('pfXp').textContent=st.xp; document.getElementById('pfQuiz').textContent=st.quizzes; document.getElementById('pfSaved').textContent=st.saved.length; document.getElementById('pfMath').textContent=st.mathBest; } if(id==='powerModal') openPowerTool('quiz'); }
+function closeModal(id){ const e=document.getElementById(id); e.classList.add('hidden'); e.classList.remove('flex'); }
+
+const SUBJECTS = [
+  {name:'History', hi:'इतिहास', icon:'🏛️', grad:'from-indigo-500 to-violet-700'},
+  {name:'Geography', hi:'भूगोल', icon:'🌍', grad:'from-emerald-500 to-green-600'},
+  {name:'Science', hi:'विज्ञान', icon:'🔬', grad:'from-orange-500 to-amber-700'},
+  {name:'Hindi', hi:'हिंदी', icon:'📖', grad:'from-pink-500 to-rose-600'},
+  {name:'English', hi:'अंग्रेज़ी', icon:'📝', grad:'from-sky-400 to-cyan-600'},
+  {name:'Math', hi:'गणित', icon:'📐', grad:'from-purple-500 to-indigo-600'}
+];
 
 const NOTES = [
-  // Class 6
-  {id:'n6m',c:'6',s:'गणित',t:'संख्या पद्धति व भिन्न (Basic Math)',b:'• सबसे छोटी अभाज्य संख्या = 2\n• परिमाप (आयत) = 2 × (लंबाई + चौड़ाई)\n• क्षेत्रफल (वर्ग) = भुजा × भुजा'},
-  {id:'n6s',c:'6',s:'विज्ञान',t:'भोजन के घटक व पौधे',b:'• मुख्य पोषक तत्व: कार्बोहाइड्रेट, प्रोटीन, वसा, विटामिन, खनिज\n• प्रकाश संश्लेषण: पौधे सूर्य प्रकाश में भोजन बनाते हैं।'},
-  {id:'n6ss',c:'6',s:'सामाजिक विज्ञान',t:'बिहार सामान्य परिचय',b:'• राजधानी: पटना | बिहार दिवस: 22 मार्च\n• प्रमुख नदियाँ: गंगा, सोन, कोसी, गंडक\n• राजकीय पक्षी: गौरैया'},
-  {id:'n6h',c:'6',s:'हिंदी',t:'संज्ञा व उसके भेद',b:'• संज्ञा के 5 भेद: व्यक्तिवाचक, जातिवाचक, द्रव्यवाचक, समूहवाचक, भाववाचक।'},
-  // Class 7
-  {id:'n7m',c:'7',s:'गणित',t:'त्रिभुज, कोण व प्रतिशत',b:'• त्रिभुज के तीनों कोणों का योग = 180°\n• प्रतिशत = (मान / कुल) × 100\n• साधारण ब्याज = (P × R × T) / 100'},
-  {id:'n7s',c:'7',s:'विज्ञान',t:'ऊष्मा व तापमान',b:'• मानव शरीर का सामान्य तापमान = 37°C (98.6°F)\n• ऊष्मा का संचरण: चालन, संवहन, विकिरण।'},
-  {id:'n7ss',c:'7',s:'सामाजिक विज्ञान',t:'वायुमंडल की गैसें',b:'• नाइट्रोजन: 78% | ऑक्सीजन: 21%\n• कार्बन डाइऑक्साइड: 0.03%'},
-  // Class 8
-  {id:'n8m',c:'8',s:'गणित',t:'वर्ग, वर्गमूल व चक्रवृद्धि ब्याज',b:'• (a+b)² = a² + 2ab + b²\n• (a-b)² = a² - 2ab + b²\n• चक्रवृद्धि मिश्रधन A = P(1 + R/100)ⁿ'},
-  {id:'n8s',c:'8',s:'विज्ञान',t:'कोशिका व बल',b:'• कोशिका की खोज: रॉबर्ट हुक (1665)\n• दाब = बल / क्षेत्रफल (मात्रक: पास्कल)'},
-  {id:'n8e',c:'8',s:'अंग्रेज़ी',t:'Basic Tenses Chart',b:'• Present Indefinite: S + V1(s/es) + O\n• Past Indefinite: S + V2 + O\n• Future Indefinite: S + will/shall + V1 + O'},
-  // Class 9
-  {id:'n9m',c:'9',s:'गणित',t:'संख्या पद्धति व हीरोन का सूत्र',b:'• √2, √3, π अपरिमेय संख्याएँ हैं।\n• अर्धपरिमाप s = (a+b+c)/2\n• क्षेत्रफल = √[s(s-a)(s-b)(s-c)]'},
-  {id:'n9s',c:'9',s:'विज्ञान',t:'गति के नियम (Physics)',b:'• वेग v = u + at | दूरी s = ut + ½at²\n• v² = u² + 2as | बल F = m × a (मात्रक: न्यूटन)'},
-  {id:'n9h',c:'9',s:'हिंदी',t:'उपसर्ग व प्रत्यय',b:'• उपसर्ग: शब्द के पहले जुड़कर अर्थ बदले (प्र+हार=प्रहार)\n• प्रत्यय: शब्द के अंत में जुड़े (पढ़+आई=पढ़ाई)'},
-  // Class 10
-  {id:'n10m',c:'10',s:'गणित',t:'त्रिकोणमिति के सभी प्रमुख सूत्र',b:'• sin²θ + cos²θ = 1 | sec²θ - tan²θ = 1\n• sin 0°=0, 30°=1/2, 45°=1/√2, 60°=√3/2, 90°=1\n• tan θ = sin θ / cos θ'},
-  {id:'n10m2',c:'10',s:'गणित',t:'क्षेत्रमिति व द्विघात समीकरण',b:'• वृत्त क्षेत्रफल = πr² | परिधि = 2πr\n• गोला आयतन = (4/3)πr³ | बेलन = πr²h\n• विवेचक D = b² - 4ac'},
-  {id:'n10s',c:'10',s:'विज्ञान',t:'ओम का नियम व विद्युत धारा',b:'• V = I × R (प्रतिरोध मात्रक: ओम Ω)\n• शक्ति P = V × I = I²R\n• श्रेणीक्रम: R = R₁+R₂ | समांतरक्रम: 1/R = 1/R₁+1/R₂'},
-  {id:'n10s2',c:'10',s:'विज्ञान',t:'अम्ल, क्षार व लवण (Chemistry)',b:'• अम्ल: pH < 7 (नीले लिटमस को लाल)\n• क्षार: pH > 7 (लाल लिटमस को नीला)\n• शुद्ध जल: pH = 7 | बेकिंग सोडा: NaHCO₃'},
-  {id:'n10ss',c:'10',s:'सामाजिक विज्ञान',t:'इतिहास के मुख्य वर्ष (BSEB Matric)',b:'• 1857: प्रथम क्रांति (वीर कुंवर सिंह)\n• 1917: चंपारण सत्याग्रह | 1920: असहयोग\n• 1930: सविनय अवज्ञा | 1942: भारत छोड़ो'},
-  {id:'n10h',c:'10',s:'हिंदी',t:'समास के 6 भेद (Shortcut)',b:'• अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु (संख्या), द्वंद्व (और/योजक), बहुव्रीहि।'},
-  // Class 11
-  {id:'n11p',c:'11',s:'भौतिकी',t:'गुरुत्वाकर्षण व मात्रक',b:'• F = Gm₁m₂/r² (G मात्रक: N·m²/kg²)\n• पलायन वेग = √(2gR) ≈ 11.2 km/s'},
-  {id:'n11c',c:'11',s:'रसायन',t:'मोल अवधारणा (Mole Concept)',b:'• आवोगाद्रो संख्या Nₐ = 6.022 × 10²³\n• मोलों की संख्या = दिया गया द्रव्यमान / मोलर द्रव्यमान'},
-  {id:'n11m',c:'11',s:'गणित',t:'सीमा व अवकलन (Basics)',b:'• d/dx(xⁿ) = n·xⁿ⁻¹\n• d/dx(sin x) = cos x | d/dx(cos x) = -sin x'},
-  // Class 12
-  {id:'n12p',c:'12',s:'भौतिकी',t:'स्थिरवैद्युतिकी (Electrostatics)',b:'• आवेश मात्रक: कूलॉम (C) | Q = ±ne\n• कूलॉम नियम: F = (1/4πε₀)(q₁q₂/r²)\n• विद्युत विभव V = W/q | धारिता C = Q/V'},
-  {id:'n12b',c:'12',s:'जीव विज्ञान',t:'DNA एवं आनुवंशिकी',b:'• DNA डबल हेलिक्स मॉडल: वाटसन एवं क्रिक (1953)\n• आनुवंशिकी के जनक: ग्रेगर जॉन मेंडल'},
-  {id:'n12m',c:'12',s:'गणित',t:'समाकलन के ज़रूरी सूत्र (Integration)',b:'• ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C\n• ∫ sin x dx = -cos x + C\n• ∫ cos x dx = sin x + C | ∫ (1/x) dx = log|x| + C'}
+  {id:'n1',c:'10',s:'Math',t:'त्रिकोणमिति के सभी सूत्र',b:'sin²θ + cos²θ = 1\nsec²θ - tan²θ = 1\nsin 30°=1/2 | sin 45°=1/√2 | sin 60°=√3/2'},
+  {id:'n2',c:'10',s:'Science',t:'ओम का नियम व विद्युत धारा',b:'V = I × R (प्रतिरोध मात्रक: ओम Ω)\nP = V × I = I²R\nश्रेणीक्रम: R = R₁+R₂'},
+  {id:'n3',c:'10',s:'History',t:'इतिहास के मुख्य वर्ष (BSEB)',b:'1857: प्रथम क्रांति | 1917: चंपारण सत्याग्रह\n1920: असहयोग आंदोलन | 1942: भारत छोड़ो'},
+  {id:'n4',c:'10',s:'Geography',t:'भारत के प्रमुख संसाधन',b:'काली मिट्टी: कपास के लिए सर्वोत्तम\nजलोढ़ मिट्टी: सबसे अधिक उपजाऊ (बिहार)'},
+  {id:'n5',c:'10',s:'Hindi',t:'समास के 6 भेद',b:'अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु (संख्या), द्वंद्व (और), बहुव्रीहि।'},
+  {id:'n6',c:'10',s:'English',t:'Basic Tenses Chart',b:'Present Indefinite: S + V1(s/es) + O\nPast Indefinite: S + V2 + O\nFuture: S + will + V1 + O'},
+  {id:'n7',c:'12',s:'Science',t:'स्थिरवैद्युतिकी (Class 12)',b:'Q = ±ne | कूलॉम बल: F = k·q₁q₂/r²\nविभव V = W/q | धारिता C = Q/V'},
+  {id:'n8',c:'12',s:'Math',t:'अवकलन व समाकलन सूत्र',b:'d/dx(xⁿ) = n·xⁿ⁻¹ | d/dx(sin x) = cos x\n∫ cos x dx = sin x + C'},
+  {id:'n9',c:'9',s:'Science',t:'गति के तीनों समीकरण',b:'v = u + at | s = ut + ½at²\nv² = u² + 2as | F = m × a'},
+  {id:'n10',c:'8',s:'Math',t:'बीजगणित के मुख्य सूत्र',b:'(a+b)² = a² + 2ab + b²\n(a-b)² = a² - 2ab + b²'},
+  {id:'n11',c:'7',s:'Geography',t:'वायुमंडल की गैसें',b:'नाइट्रोजन: 78% | ऑक्सीजन: 21%\nCO₂: 0.03%'},
+  {id:'n12',c:'6',s:'History',t:'बिहार सामान्य ज्ञान',b:'राजधानी: पटना | बिहार दिवस: 22 मार्च\nराजकीय पक्षी: गौरैया'}
 ];
 
 const PROJECTS = [
-  {c:'6',s:'विज्ञान',t:'पौधे के विभिन्न भागों का चार्ट',d:'जड़, तना, पत्ती, फूल और फल का रंगीन नामित चित्र चार्ट पेपर पर बनाएं और हर भाग का एक काम लिखें।'},
-  {c:'6',s:'सामाजिक विज्ञान',t:'बिहार का मानचित्र व नदियाँ प्रोजेक्ट',d:'बिहार के मानचित्र पर पटना, गया, कटिहार और गंगा, कोसी, सोन नदियों को दर्शाएं।'},
-  {c:'7',s:'विज्ञान',t:'जल चक्र (Water Cycle) मॉडल',d:'वाष्पीकरण, संघनन और वर्षा की प्रक्रिया दिखाते हुए थर्मोकोल या चार्ट पर एक सुंदर मॉडल तैयार करें।'},
-  {c:'7',s:'गणित',t:'ज्यामितीय आकृतियों का संग्रह',d:'त्रिभुज, वर्ग, आयत, वृत्त और समांतर चतुर्भुज बनाकर उनके क्षेत्रफल और परिमाप के सूत्र लिखें।'},
-  {c:'8',s:'विज्ञान',t:'पादप एवं जंतु कोशिका मॉडल',d:'कार्डबोर्ड पर दोनों कोशिकाओं का चित्र बनाएं और मुख्य अंतर की तालिका लिखें।'},
-  {c:'8',s:'सामाजिक विज्ञान',t:'1857 की क्रांति व वीर कुंवर सिंह',d:'बिहार में 1857 के संग्राम पर 2–3 पन्नों का प्रोजेक्ट तैयार करें और चित्र चिपकाएं।'},
-  {c:'9',s:'विज्ञान',t:'न्यूटन के तीनों गति नियमों का चार्ट',d:'हर नियम को सरल उदाहरण और रंगीन चित्र के साथ समझाइए।'},
-  {c:'9',s:'गणित',t:'पाइथागोरस प्रमेय सत्यापन प्रोजेक्ट',d:'ग्राफ पेपर पर 3cm, 4cm, 5cm समकोण त्रिभुज बनाकर सिद्ध करें: 3² + 4² = 5²।'},
-  {c:'10',s:'विज्ञान',t:'मानव हृदय / पाचन तंत्र (Matric Practical)',d:'साफ-सुथरा नामांकित चित्र बनाएं और कार्यविधि को बिंदुओं में लिखें।'},
-  {c:'10',s:'विज्ञान',t:'विद्युत परिपथ (Ohm Law) प्रोजेक्ट',d:'बैटरी, बल्ब, स्विच व तार से श्रेणीक्रम व समांतरक्रम परिपथ का आरेख और प्रयोग विधि लिखें।'},
-  {c:'10',s:'सामाजिक विज्ञान',t:'आपदा प्रबंधन व सुरक्षा उपाय',d:'बाढ़, भूकंप और आग से बचाव के उपायों पर एक जागरूकता फाइल तैयार करें।'},
-  {c:'11',s:'भौतिकी',t:'सदिश (Vector) योग प्रोजेक्ट',d:'त्रिभुज और समांतर चतुर्भुज नियम के चित्र व उदाहरण सहित फाइल तैयार करें।'},
-  {c:'11',s:'रसायन',t:'आधुनिक आवर्त सारणी (Periodic Table)',d:'s, p, d, f ब्लॉक को अलग-अलग रंगों में दर्शाते हुए चार्ट तैयार करें।'},
-  {c:'12',s:'भौतिकी',t:'ओम का नियम व मीटर ब्रिज (Inter Practical)',d:'सिद्धांत, परिपथ चित्र, प्रेक्षण तालिका और सावधानियाँ पूरी फाइल में लिखें।'},
-  {c:'12',s:'रसायन',t:'विलयन की मोलरता व अनुमापन (Titration)',d:'प्रयोग सामग्री, रासायनिक समीकरण और गणना चरण-दर-चरण लिखें।'},
-  {c:'12',s:'जीव विज्ञान',t:'DNA द्विकुंडलित मॉडल (Double Helix)',d:'रंगीन तार या क्राफ्ट पेपर से DNA की संरचना बनाएं और A-T, G-C जोड़े दर्शाएं।'}
+  {id:'p1',c:'10',s:'Science',t:'मानव हृदय / पाचन तंत्र (Matric Practical)',b:'रंगीन नामांकित चित्र बनाएं और कार्यविधि बिंदुओं में लिखें।'},
+  {id:'p2',c:'10',s:'Science',t:'विद्युत परिपथ (Ohm Law) प्रोजेक्ट',b:'बैटरी, बल्ब व स्विच से श्रेणीक्रम/समांतरक्रम परिपथ आरेख बनाएं।'},
+  {id:'p3',c:'12',s:'Science',t:'मीटर ब्रिज / DNA डबल हेलिक्स मॉडल',b:'सिद्धांत, चित्र, प्रेक्षण तालिका व सावधानियाँ लिखें।'},
+  {id:'p4',c:'9',s:'Math',t:'पाइथागोरस प्रमेय सत्यापन',b:'ग्राफ पेपर पर 3cm, 4cm, 5cm समकोण त्रिभुज बनाकर 3²+4²=5² सिद्ध करें।'},
+  {id:'p5',c:'8',s:'History',t:'1857 क्रांति व बाबू वीर कुंवर सिंह',b:'बिहार के योगदान पर 2 पन्नों की चित्र सहित प्रोजेक्ट फाइल।'},
+  {id:'p6',c:'6',s:'Geography',t:'बिहार का मानचित्र व नदियाँ',b:'गंगा, कोसी, सोन व प्रमुख जिलों को मानचित्र में दर्शाएं।'}
 ];
 
 const QUIZ = [
-  {c:'6',s:'गणित',q:'सबसे छोटी अभाज्य संख्या कौन-सी है?',o:['1','2','3','5'],a:1,e:'2 सबसे छोटी सम अभाज्य संख्या है।'},
-  {c:'6',s:'विज्ञान',q:'पौधे भोजन किस क्रिया से बनाते हैं?',o:['श्वसन','प्रकाश संश्लेषण','पाचन','उत्सर्जन'],a:1,e:'सूर्य प्रकाश में प्रकाश संश्लेषण से।'},
-  {c:'7',s:'गणित',q:'त्रिभुज के तीनों कोणों का योग?',o:['90°','180°','270°','360°'],a:1,e:'हमेशा 180° होता है।'},
-  {c:'8',s:'गणित',q:'25 का वर्ग कितना होता है?',o:['525','625','650','725'],a:1,e:'25 × 25 = 625।'},
-  {c:'9',s:'विज्ञान',q:'बल (Force) का SI मात्रक क्या है?',o:['जूल','वाट','न्यूटन','पास्कल'],a:2,e:'मात्रक न्यूटन (N) है।'},
-  {c:'10',s:'गणित',q:'sin²θ + cos²θ का मान कितना होता है?',o:['0','1','2','-1'],a:1,e:'त्रिकोणमिति सर्वसमिका से मान 1 है।'},
-  {c:'10',s:'विज्ञान',q:'ओम के नियम का सूत्र क्या है?',o:['V=I/R','V=I×R','I=V×R','R=V×I'],a:1,e:'V = I × R।'},
-  {c:'10',s:'विज्ञान',q:'शुद्ध जल का pH मान कितना होता है?',o:['5','6','7','9'],a:2,e:'शुद्ध जल उदासीन (pH=7) होता है।'},
-  {c:'10',s:'सामाजिक विज्ञान',q:'यंग इटली की स्थापना किसने की?',o:['गैरीबाल्डी','मेजिनी','बिस्मार्क','कावूर'],a:1,e:'1831 में जोसेफ मेजिनी ने।'},
-  {c:'12',s:'विज्ञान',q:'आवेश (Charge) का SI मात्रक क्या है?',o:['एम्पियर','कूलॉम','वोल्ट','ओम'],a:1,e:'मात्रक कूलॉम (C) है।'},
-  {c:'12',s:'गणित',q:'∫ cos x dx का समाकलन क्या होगा?',o:['sin x + C','-sin x + C','tan x + C','-cos x + C'],a:0,e:'sin x + C।'}
+  {q:'sin²θ + cos²θ का मान कितना होता है?',o:['0','1','2','-1'],a:1},
+  {q:'ओम के नियम का सूत्र क्या है?',o:['V=I/R','V=I×R','I=V×R','R=V×I'],a:1},
+  {q:'शुद्ध जल का pH मान क्या होता है?',o:['5','6','7','9'],a:2},
+  {q:'चंपारण सत्याग्रह किस वर्ष हुआ?',o:['1915','1917','1920','1942'],a:1},
+  {q:'आवेश (Charge) का SI मात्रक?',o:['एम्पियर','कूलॉम','वोल्ट','ओम'],a:1},
+  {q:'सबसे छोटी अभाज्य संख्या कौन-सी है?',o:['1','2','3','5'],a:1}
 ];
 
-const CARDS = [
-  {id:'c1',t:'कक्षा 10 • गणित',q:'पाइथागोरस प्रमेय क्या है?',a:'कर्ण² = लंब² + आधार² (H² = P² + B²)'},
-  {id:'c2',t:'कक्षा 10 • विज्ञान',q:'दर्पण सूत्र लिखिए।',a:'1/v + 1/u = 1/f'},
-  {id:'c3',t:'कक्षा 10 • विज्ञान',q:'लेंस सूत्र लिखिए।',a:'1/v - 1/u = 1/f'},
-  {id:'c4',t:'कक्षा 10 • SST',q:'चंपारण सत्याग्रह कब हुआ?',a:'1917 में महात्मा गांधी द्वारा'},
-  {id:'c5',t:'कक्षा 12 • भौतिकी',q:'कूलॉम का नियम क्या है?',a:'F = (1/4πε₀) × (q₁q₂ / r²)'},
-  {id:'c6',t:'कक्षा 12 • गणित',q:'d/dx (xⁿ) = ?',a:'n · xⁿ⁻¹'}
-];
-
-let bmOnly = false;
-
-function buildClassBar(elId, activeCls, onPick){
-  const el = document.getElementById(elId);
-  el.innerHTML = CLASSES.map(c => `<button data-c="${c}" class="shrink-0 rounded-xl border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-bold text-blue-900 ${c===activeCls?'pill-active':''}">${c==='all'?'सभी कक्षा':('कक्षा '+c)}</button>`).join('');
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>onPick(b.dataset.c));
+let studyMode = 'notes';
+function setStudyMode(m){
+  studyMode = m;
+  document.getElementById('subTabNotes').className = m==='notes'?'rounded-lg bg-blue-600 px-2.5 py-1 text-white':'rounded-lg px-2.5 py-1';
+  document.getElementById('subTabProj').className = m==='projects'?'rounded-lg bg-blue-600 px-2.5 py-1 text-white':'rounded-lg px-2.5 py-1';
+  renderStudy();
 }
 
-function renderNotes(){
-  buildClassBar('noteClassBar', st.noteCls, c=>{ st.noteCls=c; save(); renderNotes(); });
-  const q = document.getElementById('nSearch').value.toLowerCase();
-  const sub = document.getElementById('nSub').value;
-  const list = NOTES.filter(n =>
-    (st.noteCls==='all'||n.c===st.noteCls) &&
-    (sub==='all'||n.s===sub) &&
-    (!bmOnly||st.bookmarks.includes(n.id)) &&
-    (!q||n.t.toLowerCase().includes(q)||n.b.toLowerCase().includes(q)||n.s.toLowerCase().includes(q))
-  );
-  const grid = document.getElementById('nGrid');
-  if(!list.length){ grid.innerHTML='<div class="md:col-span-2 rounded-2xl border border-dashed bg-white p-8 text-center text-sm text-slate-500">इस कक्षा/विषय के लिए अभी कोई नोट्स नहीं मिले। ऊपर से दूसरी कक्षा या "सभी कक्षा" चुनें।</div>'; return; }
-  grid.innerHTML = list.map(n=>{
-    const saved = st.bookmarks.includes(n.id);
-    return `<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div class="mb-2 flex items-center justify-between gap-2">
-        <div class="flex gap-1.5 text-[11px] font-bold"><span class="rounded bg-blue-100 px-2 py-0.5 text-blue-900">कक्षा ${n.c}</span><span class="rounded bg-red-50 px-2 py-0.5 text-red-700">${n.s}</span></div>
-        <div class="flex gap-2"><button onclick="toggleBm('${n.id}')" class="text-xs font-bold ${saved?'text-yellow-600':'text-slate-400'}">${saved?'⭐ सेव':'☆ सेव'}</button><button onclick="copyTxt('${n.b.replace(/\n/g,' ')}')" class="text-xs font-bold text-blue-700">कॉपी</button></div>
+function renderUI(){
+  document.body.classList.toggle('light', st.light);
+  document.getElementById('themeBtn').textContent = st.light?'🌙':'☀️';
+  document.getElementById('hdrSub').textContent = `Class ${st.cls} • Bihar Board (Abadpur)`;
+  document.getElementById('barName').textContent = st.name;
+  document.getElementById('barCls').textContent = `(${st.cls}th BSEB)`;
+  document.getElementById('passName').textContent = st.name;
+  document.getElementById('passId').textContent = `${st.cls}th BSEB • SSC-${st.cls}-159-424`;
+  document.getElementById('xpNum').textContent = st.xp;
+  document.getElementById('rankXp').textContent = st.xp+' XP';
+  document.getElementById('coinNum').textContent = st.coins;
+  document.getElementById('streakNum').textContent = st.streak;
+  document.getElementById('goalText').textContent = `${st.goal}/500 (${Math.round(st.goal/5)}%)`;
+
+  document.getElementById('subjectGrid').innerHTML = SUBJECTS.map(s=>`
+    <button onclick="openSubject('${s.name}','${s.hi}')" class="flex items-center gap-2.5 rounded-2xl bg-gradient-to-r ${s.grad} px-3 py-3.5 text-left text-white shadow-lg active:scale-95 transition">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 text-lg">${s.icon}</span>
+      <div><div class="text-sm font-extrabold leading-tight">${s.name}</div><div class="text-[10px] opacity-85">${s.hi}</div></div>
+    </button>
+  `).join('');
+
+  renderStudy();
+  renderSaved();
+  renderRank();
+}
+
+function renderStudy(){
+  const q = document.getElementById('studySearch').value.toLowerCase();
+  const src = studyMode==='notes'?NOTES:PROJECTS;
+  const list = src.filter(x => (!q||x.t.toLowerCase().includes(q)||x.b.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)));
+  document.getElementById('studyList').innerHTML = list.map(x=>{
+    const isS = st.saved.includes(x.id);
+    return `<div class="rounded-2xl border p-4" style="background:var(--card);border-color:var(--border)">
+      <div class="mb-1.5 flex items-center justify-between text-[11px] font-bold">
+        <div class="flex gap-1.5"><span class="rounded bg-blue-600/25 px-2 py-0.5 text-sky-300">Class ${x.c}</span><span class="rounded bg-yellow-500/20 px-2 py-0.5 text-yellow-300">${x.s}</span></div>
+        <button onclick="toggleSave('${x.id}')" class="text-xs font-extrabold ${isS?'text-emerald-400':'text-sky-400'}">${isS?'✓ Saved':'⬇ Save'}</button>
       </div>
-      <h3 class="font-extrabold text-blue-950">${n.t}</h3>
-      <pre class="mt-2 whitespace-pre-wrap rounded-xl bg-slate-50 p-3 font-sans text-sm leading-relaxed">${n.b}</pre>
+      <div class="font-extrabold">${x.t}</div>
+      <pre class="mt-1.5 whitespace-pre-wrap font-sans text-xs leading-relaxed" style="color:var(--muted)">${x.b}</pre>
     </div>`;
   }).join('');
 }
-function toggleBm(id){ st.bookmarks=st.bookmarks.includes(id)?st.bookmarks.filter(x=>x!==id):[...st.bookmarks,id]; save(); renderNotes(); }
-function toggleBmOnly(){ bmOnly=!bmOnly; document.getElementById('bmOnlyBtn').classList.toggle('bg-yellow-400',bmOnly); renderNotes(); }
 
-function renderProjects(){
-  buildClassBar('projClassBar', st.projCls, c=>{ st.projCls=c; save(); renderProjects(); });
-  const list = PROJECTS.filter(p=>st.projCls==='all'||p.c===st.projCls);
-  document.getElementById('pGrid').innerHTML = list.map(p=>`<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-    <div class="mb-2 flex gap-1.5 text-[11px] font-bold"><span class="rounded bg-blue-900 px-2 py-0.5 text-white">कक्षा ${p.c}</span><span class="rounded bg-yellow-100 px-2 py-0.5 text-yellow-900">${p.s}</span></div>
-    <h3 class="font-extrabold text-blue-950">🔬 ${p.t}</h3>
-    <p class="mt-1.5 text-sm leading-relaxed text-slate-600">${p.d}</p>
-  </div>`).join('');
+function openSubject(en, hi){
+  document.getElementById('subModalTitle').textContent = `${en} (${hi}) — Class ${st.cls}`;
+  const items = [...NOTES, ...PROJECTS].filter(x=>x.s===en);
+  document.getElementById('subModalBody').innerHTML = items.length ? items.map(x=>`
+    <div class="rounded-2xl border p-3.5" style="background:var(--card2);border-color:var(--border)">
+      <div class="mb-1 flex justify-between text-[11px] font-bold"><span class="text-yellow-300">Class ${x.c}</span><button onclick="toggleSave('${x.id}')" class="text-sky-400">${st.saved.includes(x.id)?'✓ Saved':'⬇ Save'}</button></div>
+      <div class="text-sm font-extrabold">${x.t}</div>
+      <pre class="mt-1 whitespace-pre-wrap font-sans text-xs" style="color:var(--muted)">${x.b}</pre>
+    </div>
+  `).join('') : '<p class="text-xs text-slate-400">इस विषय के लिए सभी नोट्स Study टैब में उपलब्ध हैं।</p>';
+  openModal('subModal');
 }
 
-function copyTxt(txt){ try{ navigator.clipboard.writeText(txt); }catch(e){} toast('कॉपी हो गया!'); }
+function toggleSave(id){
+  st.saved = st.saved.includes(id)?st.saved.filter(x=>x!==id):[...st.saved,id];
+  if(st.saved.includes(id)){ st.xp+=5; toast('सेव हो गया! +5 XP'); }
+  save();
+}
 
-function switchTab(id){
-  document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
-  document.getElementById('view-'+id).classList.remove('hidden');
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
-  if(id==='notes') renderNotes();
-  if(id==='projects') renderProjects();
-  if(id==='plan') renderTasks();
-  if(id==='flash') renderFc();
+function renderSaved(){
+  const all = [...NOTES,...PROJECTS].filter(x=>st.saved.includes(x.id));
+  document.getElementById('savedList').innerHTML = all.length ? all.map(x=>`
+    <div class="rounded-2xl border p-4" style="background:var(--card);border-color:var(--border)">
+      <div class="flex justify-between text-xs font-bold"><span class="text-yellow-300">${x.t}</span><button onclick="toggleSave('${x.id}')" class="text-rose-400">हटाएं</button></div>
+      <pre class="mt-1.5 whitespace-pre-wrap font-sans text-xs" style="color:var(--muted)">${x.b}</pre>
+    </div>
+  `).join('') : '<div class="rounded-2xl border border-dashed p-6 text-center text-xs" style="border-color:var(--border);color:var(--muted)">अभी कोई नोट्स सेव नहीं है। Study टैब में ⬇ Save दबाएं।</div>';
 }
-document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 
-function updateStats(){
-  document.getElementById('stQuiz').textContent = st.quizzes;
-  document.getElementById('stCard').textContent = st.mastered.length;
-  document.getElementById('stTask').textContent = st.tasks.filter(x=>x.done).length;
-  document.getElementById('stMath').textContent = st.mathBest;
-  document.getElementById('bmCount').textContent = st.bookmarks.length;
-  document.getElementById('bestBadge').textContent = 'बेस्ट: '+st.bestPct+'%';
-  document.getElementById('mBestBadge').textContent = 'हाई स्कोर: '+st.mathBest;
-  document.getElementById('soundBtn').textContent = st.sound?'🔊':'🔇';
+function renderRank(){
+  const rows = [
+    {n:'Anjum Topper (12th)', xp:520}, {n:'Rahul Kumar (10th)', xp:410},
+    {n:'Priya Kumari (10th)', xp:330}, {n:st.name+' ('+st.cls+'th)', xp:st.xp, me:true},
+    {n:'Aman Raj (9th)', xp:150}
+  ].sort((a,b)=>b.xp-a.xp);
+  const myIdx = rows.findIndex(r=>r.me)+1;
+  document.getElementById('myRankTitle').textContent = '#'+myIdx;
+  document.getElementById('rankBoard').innerHTML = rows.map((r,i)=>`
+    <div class="flex items-center justify-between rounded-2xl border px-4 py-3 text-sm ${r.me?'border-yellow-400 bg-yellow-500/10':''}" style="background:${r.me?'':'var(--card)'};border-color:${r.me?'#facc15':'var(--border)'}">
+      <div class="font-bold"><span class="mr-2 text-yellow-400">#${i+1}</span>${r.n}</div>
+      <div class="font-extrabold text-emerald-400">${r.xp} XP</div>
+    </div>
+  `).join('');
 }
-document.getElementById('soundBtn').onclick=()=>{ st.sound=!st.sound; save(); };
-document.getElementById('globalClass').onchange=e=>{
-  const c = e.target.value;
-  st.cls=c; st.noteCls=c; st.projCls=c;
-  document.getElementById('qClass').value=c;
-  save(); renderNotes(); renderProjects();
-  toast(c==='all'?'सभी कक्षाएं चुनी गईं':'कक्षा '+c+' चुनी गई');
-};
 
-// QUIZ
-let qList=[], qi=0, qScore=0, qInt=null, qDone=false;
-function startQuiz(){
-  const c=document.getElementById('qClass').value, s=document.getElementById('qSub').value, n=+document.getElementById('qCount').value;
-  let pool = QUIZ.filter(x=>(c==='all'||x.c===c)&&(s==='all'||x.s===s));
-  if(pool.length<3) pool = QUIZ.slice();
-  qList = pool.sort(()=>Math.random()-0.5).slice(0, Math.min(n, pool.length));
-  qi=0; qScore=0;
-  document.getElementById('qSetup').classList.add('hidden');
-  document.getElementById('qRes').classList.add('hidden');
-  document.getElementById('qPlay').classList.remove('hidden');
-  showQ();
+function showTab(id){
+  ['home','study','downloads','rank'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==id));
+  document.querySelectorAll('.bnav').forEach(b=>b.className = b.dataset.bnav===id?'bnav flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-bold text-sky-400':'bnav flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-bold text-slate-400');
 }
-function showQ(){
-  clearInterval(qInt); qDone=false;
-  const x=qList[qi];
-  document.getElementById('qMeta').textContent=`प्रश्न ${qi+1}/${qList.length} • कक्षा ${x.c} • ${x.s}`;
-  document.getElementById('qBar').style.width=((qi+1)/qList.length*100)+'%';
-  document.getElementById('qText').textContent=x.q;
-  document.getElementById('qExp').classList.add('hidden');
-  document.getElementById('qNext').classList.add('hidden');
-  const box=document.getElementById('qOpts'); box.innerHTML='';
-  x.o.forEach((opt,i)=>{
-    const b=document.createElement('button');
-    b.className='rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left text-sm font-semibold hover:bg-blue-50';
-    b.textContent=String.fromCharCode(65+i)+'. '+opt;
-    b.onclick=()=>ansQ(i);
-    box.appendChild(b);
-  });
-  let sec=30; document.getElementById('qTimer').textContent='⏱ '+sec+'s';
-  qInt=setInterval(()=>{ sec--; document.getElementById('qTimer').textContent='⏱ '+sec+'s'; if(sec<=0) ansQ(-1); },1000);
+
+function toggleTheme(){ st.light=!st.light; save(); }
+function saveProfile(){
+  st.name = document.getElementById('inpName').value.trim()||'Student';
+  st.cls = document.getElementById('inpCls').value;
+  st.goal = Math.min(500, Math.max(100, +document.getElementById('inpGoal').value||450));
+  save(); closeModal('profileModal'); toast('प्रोफाइल अपडेट हो गया!');
 }
-function ansQ(pick){
-  if(qDone) return; qDone=true; clearInterval(qInt);
-  const x=qList[qi], ok=pick===x.a;
-  if(ok){ qScore++; beep(700); } else beep(240);
-  [...document.getElementById('qOpts').children].forEach((b,i)=>{
-    b.disabled=true;
-    if(i===x.a) b.className='rounded-xl border-2 border-emerald-500 bg-emerald-50 px-4 py-3 text-left text-sm font-bold text-emerald-900';
-    else if(i===pick) b.className='rounded-xl border-2 border-red-500 bg-red-50 px-4 py-3 text-left text-sm font-bold text-red-900';
-  });
-  const e=document.getElementById('qExp');
-  e.textContent=(ok?'✅ सही! ':'❌ गलत! ')+x.e;
-  e.classList.remove('hidden');
-  document.getElementById('qNext').classList.remove('hidden');
+function pickClass(c){ st.cls=c; save(); closeModal('classModal'); toast(`Class ${c} चुन ली गई!`); }
+
+function postDoubt(e){
+  e.preventDefault();
+  const v = document.getElementById('doubtInp').value.trim();
+  if(!v) return;
+  st.doubts.unshift({q:v, a:'जल्द ही Shakeel Sir द्वारा जवाब दिया जाएगा।'});
+  document.getElementById('doubtInp').value=''; st.xp+=5; save(); renderDoubts(); toast('सवाल पोस्ट हो गया! +5 XP');
 }
-function nextQuiz(){
-  if(qi<qList.length-1){ qi++; showQ(); }
-  else {
-    clearInterval(qInt);
-    const pct=Math.round(qScore/qList.length*100);
-    st.quizzes++; if(pct>st.bestPct) st.bestPct=pct; save();
-    document.getElementById('qPlay').classList.add('hidden');
-    document.getElementById('qRes').classList.remove('hidden');
-    document.getElementById('resText').textContent=`स्कोर: ${qScore}/${qList.length} (${pct}%)`;
+function renderDoubts(){
+  document.getElementById('doubtList').innerHTML = st.doubts.map(d=>`
+    <div class="rounded-2xl border p-3 text-xs" style="background:var(--card2);border-color:var(--border)">
+      <div class="font-bold">❓ ${d.q}</div>
+      <div class="mt-1 text-emerald-400">💡 ${d.a}</div>
+    </div>
+  `).join('');
+}
+
+// POWER ZONE (Quiz, Math, Pomodoro)
+let pTimer=null, mTimer=null;
+function stopTimers(){ clearInterval(pTimer); clearInterval(mTimer); }
+function openPowerTool(tool){
+  stopTimers();
+  const body = document.getElementById('powerBody');
+  if(tool==='quiz'){
+    let qi=0, sc=0;
+    const draw=()=>{
+      if(qi>=QUIZ.length){ st.quizzes++; st.xp+=sc*15; st.coins+=sc*5; save(); body.innerHTML=`<div class="text-center py-4 space-y-2"><div class="text-2xl font-extrabold text-emerald-400">स्कोर: ${sc}/${QUIZ.length}</div><div class="text-xs">+${sc*15} XP मिले!</div><button onclick="openPowerTool('quiz')" class="rounded-xl bg-yellow-400 px-4 py-2 text-xs font-extrabold text-blue-950">फिर खेलें</button></div>`; return; }
+      const q=QUIZ[qi];
+      body.innerHTML=`<div class="text-xs text-yellow-300 font-bold mb-1">प्रश्न ${qi+1}/${QUIZ.length}</div><div class="font-bold mb-3">${q.q}</div><div class="grid gap-2">${q.o.map((o,i)=>`<button onclick="window._ans(${i})" class="rounded-xl border px-3 py-2.5 text-left text-sm font-semibold" style="background:var(--card2);border-color:var(--border)">${o}</button>`).join('')}</div>`;
+      window._ans=(i)=>{ if(i===q.a){ sc++; toast('सही जवाब! +15 XP'); } else toast('गलत जवाब!'); qi++; draw(); };
+    };
+    draw();
+  } else if(tool==='math'){
+    let sec=30, sc=0, ans=0;
+    const next=()=>{
+      const a=Math.floor(Math.random()*20)+2, b=Math.floor(Math.random()*15)+2; ans=a+b;
+      const set=new Set([ans]); while(set.size<4){ const v=ans+Math.floor(Math.random()*10)-5; if(v>=0) set.add(v); }
+      body.innerHTML=`<div class="flex justify-between text-xs font-bold mb-2"><span>स्कोर: ${sc}</span><span id="ms">⏱ ${sec}s</span></div><div class="text-3xl font-extrabold text-center py-4 rounded-2xl mb-3" style="background:var(--card2)">${a} + ${b} = ?</div><div class="grid grid-cols-2 gap-2">${[...set].sort(()=>Math.random()-.5).map(v=>`<button onclick="window._m(${v})" class="rounded-xl bg-blue-600 py-3 font-extrabold text-white">${v}</button>`).join('')}</div>`;
+      window._m=(v)=>{ if(v===ans) sc+=10; next(); };
+    };
+    next();
+    mTimer=setInterval(()=>{ sec--; const el=document.getElementById('ms'); if(el) el.textContent='⏱ '+sec+'s'; if(sec<=0){ stopTimers(); if(sc>st.mathBest) st.mathBest=sc; st.xp+=Math.floor(sc/2); save(); body.innerHTML=`<div class="text-center py-5 space-y-2"><div class="text-2xl font-extrabold text-yellow-400">स्कोर: ${sc}</div><button onclick="openPowerTool('math')" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold text-white">दोबारा खेलें</button></div>`; } },1000);
+  } else {
+    let sec=25*60;
+    body.innerHTML=`<div class="text-center space-y-3 py-3"><div id="pm" class="text-5xl font-extrabold text-emerald-400 tabular-nums">25:00</div><button id="pmBtn" onclick="window._pm()" class="rounded-xl bg-yellow-400 px-6 py-2.5 text-sm font-extrabold text-blue-950">शुरू करें</button></div>`;
+    let run=false;
+    window._pm=()=>{
+      if(run){ stopTimers(); run=false; document.getElementById('pmBtn').textContent='जारी रखें'; }
+      else { run=true; document.getElementById('pmBtn').textContent='रोकें'; pTimer=setInterval(()=>{ sec--; const m=Math.floor(sec/60),s=sec%60; const el=document.getElementById('pm'); if(el) el.textContent=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`; if(sec<=0){ stopTimers(); st.xp+=50; save(); toast('फोकस पूरा! +50 XP'); } },1000); }
+    };
   }
 }
-function quitQuiz(){ clearInterval(qInt); document.getElementById('qPlay').classList.add('hidden'); document.getElementById('qRes').classList.add('hidden'); document.getElementById('qSetup').classList.remove('hidden'); }
 
-// FLASHCARDS
-let fi=0;
-function renderFc(){
-  document.getElementById('fcInner').classList.remove('flipped');
-  const c=CARDS[fi];
-  document.getElementById('fcCount').textContent=`${fi+1} / ${CARDS.length}`;
-  document.getElementById('fcDone').textContent='याद: '+st.mastered.length;
-  document.getElementById('fcTag').textContent=c.t;
-  document.getElementById('fcQ').textContent=c.q;
-  document.getElementById('fcA').textContent=c.a;
-  document.getElementById('fcMark').textContent=st.mastered.includes(c.id)?'✅ याद हो चुका':'✅ याद हो गया';
+// Live Countdown to Bihar Board Exam (Feb 1, 2027)
+function updateCountdown(){
+  const target = new Date('2027-02-01T09:30:00+05:30').getTime();
+  const diff = Math.max(0, target - Date.now());
+  const d=Math.floor(diff/864e5), h=Math.floor((diff%864e5)/36e5), m=Math.floor((diff%36e5)/6e4), s=Math.floor((diff%6e4)/1000);
+  document.getElementById('countdownBox').textContent = `⏳ ${d}d : ${h}h : ${m}m : ${s}s`;
 }
-function moveFc(d){ fi=(fi+d+CARDS.length)%CARDS.length; renderFc(); }
-function toggleFcMaster(){ const id=CARDS[fi].id; st.mastered=st.mastered.includes(id)?st.mastered.filter(x=>x!==id):[...st.mastered,id]; beep(620); save(); renderFc(); }
-
-// PLANNER
-let pomoMin=25, pomoSec=1500, pomoInt=null;
-function setPomo(m){ clearInterval(pomoInt); pomoInt=null; pomoMin=m; pomoSec=m*60; showPomo(); document.getElementById('pomoBtn').textContent='शुरू करें'; }
-function showPomo(){ const m=Math.floor(pomoSec/60),s=pomoSec%60; document.getElementById('pomoTime').textContent=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`; }
-function togglePomo(){
-  if(pomoInt){ clearInterval(pomoInt); pomoInt=null; document.getElementById('pomoBtn').textContent='जारी रखें'; }
-  else { document.getElementById('pomoBtn').textContent='रोकें'; pomoInt=setInterval(()=>{ pomoSec--; showPomo(); if(pomoSec<=0){ clearInterval(pomoInt); pomoInt=null; beep(750); toast('समय पूरा हुआ!'); } },1000); }
-}
-function renderTasks(){
-  document.getElementById('tList').innerHTML=st.tasks.map(t=>`<div class="flex items-center justify-between rounded-xl border px-3 py-2 text-sm"><label class="flex items-center gap-2"><input type="checkbox" ${t.done?'checked':''} onchange="togTask(${t.id})"><span class="${t.done?'line-through text-slate-400':''}">${t.text}</span></label><button onclick="delTask(${t.id})" class="text-xs font-bold text-red-600">हटाएं</button></div>`).join('');
-}
-function addTask(e){ e.preventDefault(); const i=document.getElementById('tInput'),v=i.value.trim(); if(!v) return; st.tasks.unshift({id:Date.now(),text:v,done:false}); i.value=''; save(); renderTasks(); }
-function togTask(id){ const t=st.tasks.find(x=>x.id===id); if(t) t.done=!t.done; save(); renderTasks(); }
-function delTask(id){ st.tasks=st.tasks.filter(x=>x.id!==id); save(); renderTasks(); }
-
-// MATH GAME
-let mInt=null, mTime=60, mScore=0, mAns=0;
-function startMath(){
-  mScore=0; mTime=60;
-  document.getElementById('mSetup').classList.add('hidden');
-  document.getElementById('mPlay').classList.remove('hidden');
-  nextMath();
-  clearInterval(mInt);
-  mInt=setInterval(()=>{ mTime--; document.getElementById('mTime').textContent='⏱ '+mTime+'s'; if(mTime<=0){ clearInterval(mInt); if(mScore>st.mathBest){ st.mathBest=mScore; save(); toast('नया हाई स्कोर: '+mScore); } document.getElementById('mPlay').classList.add('hidden'); document.getElementById('mSetup').classList.remove('hidden'); } },1000);
-}
-function nextMath(){
-  const a=Math.floor(Math.random()*20)+2, b=Math.floor(Math.random()*15)+2, op=Math.floor(Math.random()*3);
-  if(op===0){ mAns=a+b; document.getElementById('mQ').textContent=`${a} + ${b} = ?`; }
-  else if(op===1){ const x=Math.max(a,b),y=Math.min(a,b); mAns=x-y; document.getElementById('mQ').textContent=`${x} − ${y} = ?`; }
-  else { const x=Math.floor(Math.random()*12)+2; mAns=x*x; document.getElementById('mQ').textContent=`${x}² = ?`; }
-  document.getElementById('mScore').textContent='स्कोर: '+mScore;
-  const set=new Set([mAns]);
-  while(set.size<4){ const v=mAns+Math.floor(Math.random()*10)-5; if(v>=0) set.add(v); }
-  const box=document.getElementById('mOpts'); box.innerHTML='';
-  [...set].sort(()=>Math.random()-0.5).forEach(v=>{
-    const btn=document.createElement('button');
-    btn.className='rounded-xl border-2 bg-slate-50 py-3 text-lg font-extrabold text-blue-950 hover:bg-blue-50';
-    btn.textContent=v;
-    btn.onclick=()=>{ if(v===mAns){ mScore+=10; beep(700); } else beep(220); nextMath(); };
-    box.appendChild(btn);
-  });
-}
-
-document.getElementById('globalClass').value = st.cls;
-document.getElementById('qClass').value = st.cls;
-updateStats(); renderNotes(); renderProjects(); renderTasks(); renderFc();
+setInterval(updateCountdown, 1000);
+updateCountdown();
+renderUI();
 </script>
 </body>
 </html>
