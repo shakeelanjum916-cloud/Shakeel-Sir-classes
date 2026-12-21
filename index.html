@@ -28,7 +28,6 @@
       --shadow: 0 2px 10px rgba(4, 16, 56, 0.06);
       --radius: 16px;
     }
-
     body.dark {
       --bg: #07122b;
       --surface: #0f1f44;
@@ -47,17 +46,13 @@
       --border: rgba(148, 163, 184, 0.22);
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     html, body {
       margin: 0; padding: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       background: var(--bg); color: var(--text); min-height: 100vh;
     }
-
     .app { max-width: 500px; margin: 0 auto; padding-bottom: 84px; min-height: 100vh; }
-
     .header {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -80,9 +75,7 @@
       background: var(--surface-soft); color: var(--text); font-size: 15px;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-
     .wrap { padding: 16px; }
-
     .hero {
       background: linear-gradient(135deg, #001f8a 0%, #0a2db5 100%);
       color: #ffffff; border-radius: 18px; padding: 18px;
@@ -105,12 +98,10 @@
       background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.55);
       color: #fef08a; font-weight: 700; padding: 4px 10px; border-radius: 999px;
     }
-
     .sec-row { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
     .sec-title { font-size: 15px; font-weight: 800; color: var(--text); }
     .sec-link { background: none; border: none; color: var(--royal); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 4px; }
     body.dark .sec-link { color: var(--gold); }
-
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .menu-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -128,7 +119,6 @@
     .ico-box.green { background: var(--green-soft); }
     .mc-title { font-size: 14px; font-weight: 800; line-height: 1.25; }
     .mc-sub { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
-
     .install-bar {
       margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 12px 14px;
@@ -136,7 +126,6 @@
     }
     .install-bar strong { display: block; font-size: 13px; }
     .install-bar span { font-size: 11.5px; color: var(--muted); }
-
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 11px 16px; border-radius: 12px; border: none; background: var(--royal);
@@ -146,7 +135,6 @@
     .btn.soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
     .btn.sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
     .btn.full { width: 100%; }
-
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
@@ -161,7 +149,6 @@
       padding: 5px 10px; border-radius: 999px;
     }
     body.dark .tag { color: var(--gold); background: var(--gold-soft); }
-
     .seg {
       display: flex; background: var(--surface-soft); border: 1px solid var(--border);
       border-radius: 12px; padding: 4px; margin-bottom: 14px; gap: 4px;
@@ -172,7 +159,6 @@
     }
     .seg button.active { background: var(--surface); color: var(--royal); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
     body.dark .seg button.active { color: var(--gold); }
-
     .list-row {
       display: flex; align-items: center; gap: 12px; background: var(--surface);
       border: 1px solid var(--border); border-radius: 14px; padding: 13px;
@@ -186,10 +172,7 @@
     body.dark .num { color: var(--gold); }
     .row-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
     .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none;
-    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
       flex-shrink: 0; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border);
@@ -197,7 +180,6 @@
       cursor: pointer; white-space: nowrap;
     }
     .tab.active { background: var(--royal); color: #ffffff; border-color: var(--royal); }
-
     .q-opt {
       display: block; width: 100%; text-align: left; padding: 12px 13px; margin-top: 8px;
       border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft);
@@ -205,30 +187,25 @@
     }
     .q-opt.correct { background: var(--green-soft); border-color: var(--green); }
     .q-opt.wrong { background: var(--red-soft); border-color: var(--red); }
-
     input, textarea {
       width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--surface-soft); color: var(--text); font-family: inherit;
       font-size: 13.5px; margin-top: 6px;
     }
-
     .bar-bg { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; margin-top: 8px; }
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--royal), var(--sky)); }
-
     .rank-row {
       display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;
       border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
       margin-bottom: 8px; font-size: 13.5px; font-weight: 700;
     }
     .rank-row.me { border-color: var(--royal); background: var(--sky-soft); }
-
     .pyp-row {
       display: flex; justify-content: space-between; align-items: center; padding: 13px 14px;
       border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
       color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 700;
       margin-bottom: 10px; box-shadow: var(--shadow);
     }
-
     .bnav {
       position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
       width: 100%; max-width: 500px; background: var(--surface); border-top: 1px solid var(--border);
@@ -241,7 +218,6 @@
     .nb .ico { font-size: 20px; line-height: 1; }
     .nb.active { color: var(--royal); }
     body.dark .nb.active { color: var(--gold); }
-
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       display: none; align-items: flex-end; justify-content: center; z-index: 90;
@@ -251,428 +227,6 @@
       width: 100%; max-width: 500px; background: var(--surface);
       border-radius: 22px 22px 0 0; padding: 20px 16px 26px; max-height: 85vh; overflow-y: auto;
     }
-
-    .toast {
-      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 700; display: none; z-index: 120; white-space: nowrap;
-    }
-    .toast.show { display: block; }
-    .ans-box {
-      font-size: 13px; color: var(--muted); margin-top: 6px; padding-left: 10px;
-      border-left: 3px solid var(--royal); line-height: 1.55;
-    }
-    .note-box {
-      font-size: 14px; line-height: 1.75; color: var(--text); margin: 8px 0 0; white-space: pre-line;
-    }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <header class="header">
-      <div class="brand" onclick="go('home')">
-        <img src="logo.png" alt="SSC Logo" onerror="this.style.display='none'" />
-        <div style="min-width:0">
-          <div class="brand-name">Shakeel Sir Classes</div>
-          <div class="brand-sub">Abadpur • Bihar Board (BSEB)</div>
-        </div>
-      </div>
-      <div class="h-actions">
-        <button class="h-btn" title="Dark/Light Mode" id="themeBtn" onclick="toggleTheme()">🌙</button>
-        <button class="h-btn" title="Share / Refer" onclick="referApp()">🔗</button>
-        <button class="h-btn" title="Profile" onclick="openProfile()">👤</button>
-      </div>
-    </header>
-
-    <main class="wrap" id="view"></main>
-  </div>
-
-  <nav class="bnav">
-    <button class="nb active" id="nav-home" onclick="go('home')"><span class="ico">🏠</span>होम</button>
-    <button class="nb" id="nav-study" onclick="openStudy()"><span class="ico">📚</span>पढ़ाई</button>
-    <button class="nb" id="nav-test" onclick="go('test')"><span class="ico">📝</span>टेस्ट</button>
-    <button class="nb" id="nav-progress" onclick="go('progress')"><span class="ico">📊</span>तैयारी</button>
-  </nav>
-
-  <div class="modal-bg" id="classModal" onclick="if(event.target===this)closeModal('classModal')">
-    <div class="modal">
-      <div class="sec-row">
-        <div class="sec-title">अपनी कक्षा चुनें (BSEB)</div>
-        <button class="sec-link" onclick="closeModal('classModal')">बंद करें</button>
-      </div>
-      <div class="grid" id="classModalGrid"></div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="facultyModal" onclick="if(event.target===this)closeModal('facultyModal')">
-    <div class="modal">
-      <div class="sec-row">
-        <div class="sec-title" id="facModalTitle">संकाय (Faculty) चुनें</div>
-        <button class="sec-link" onclick="closeModal('facultyModal')">बंद करें</button>
-      </div>
-      <div class="grid">
-        <button class="menu-card" onclick="pickFaculty('Science')">
-          <div class="ico-box sky">🔬</div>
-          <div class="mc-title">Science (विज्ञान)</div>
-          <div class="mc-sub">भौतिकी, रसायन, जीव विज्ञान, गणित</div>
-        </button>
-        <button class="menu-card" onclick="pickFaculty('Arts')">
-          <div class="ico-box gold">🎨</div>
-          <div class="mc-title">Arts (कला)</div>
-          <div class="mc-sub">इतिहास, भूगोल, राजनीति, अर्थशास्त्र</div>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')">
-    <div class="modal">
-      <div class="sec-row">
-        <div class="sec-title">छात्र प्रोफ़ाइल</div>
-        <button class="sec-link" onclick="closeModal('profileModal')">बंद करें</button>
-      </div>
-      <label style="font-size:12.5px;font-weight:700">आपका नाम</label>
-      <input type="text" id="nameInput" placeholder="अपना नाम लिखें" />
-      <label style="font-size:12.5px;font-weight:700;display:block;margin-top:12px">आपका लक्ष्य (Target)</label>
-      <input type="text" id="goalInput" placeholder="जैसे: 450/500 (90%)" />
-      <button class="btn full" style="margin-top:16px" onclick="saveProfile()">सेव करें</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const STORE_KEY = "ssc_clean_bseb10_v1";
-    let deferredPrompt = null;
-
-    const CLASSES = [6, 7, 8, 9, 10, 11, 12];
-
-    const SUBJECTS_6_10 = [
-      { id: "math", name: "गणित", eng: "Mathematics", ico: "📐", tone: "sky" },
-      { id: "science", name: "विज्ञान", eng: "Science", ico: "🔬", tone: "green" },
-      { id: "sst", name: "सामाजिक विज्ञान", eng: "Social Science", ico: "🌍", tone: "gold" },
-      { id: "hindi", name: "हिंदी", eng: "गोधूलि भाग-2", ico: "📖", tone: "red" },
-      { id: "english", name: "अंग्रेजी", eng: "Panorama Part-2", ico: "📝", tone: "sky" },
-      { id: "urdu", name: "उर्दू", eng: "درخشاں حصہ دوم", ico: "🕌", tone: "green" },
-      { id: "sanskrit", name: "संस्कृत", eng: "पीयूषम् भाग-2", ico: "📜", tone: "gold" }
-    ];
-
-    const SUBJECTS_11_12_SCIENCE = [
-      { id: "physics", name: "भौतिकी", eng: "Physics", ico: "⚛️", tone: "sky" },
-      { id: "chemistry", name: "रसायन", eng: "Chemistry", ico: "🧪", tone: "green" },
-      { id: "biology", name: "जीव विज्ञान", eng: "Biology", ico: "🧬", tone: "red" },
-      { id: "math", name: "गणित", eng: "Mathematics", ico: "📐", tone: "gold" },
-      { id: "hindi", name: "हिंदी", eng: "Hindi", ico: "📖", tone: "red" },
-      { id: "english", name: "अंग्रेजी", eng: "English", ico: "📝", tone: "sky" },
-      { id: "urdu", name: "उर्दू", eng: "Urdu", ico: "🕌", tone: "green" }
-    ];
-
-    const SUBJECTS_11_12_ARTS = [
-      { id: "history", name: "इतिहास", eng: "History", ico: "🏛️", tone: "gold" },
-      { id: "geography", name: "भूगोल", eng: "Geography", ico: "🗺️", tone: "green" },
-      { id: "polsci", name: "राजनीति विज्ञान", eng: "Political Science", ico: "⚖️", tone: "sky" },
-      { id: "economics", name: "अर्थशास्त्र", eng: "Economics", ico: "💹", tone: "red" },
-      { id: "sociology", name: "समाजशास्त्र", eng: "Sociology", ico: "👥", tone: "sky" },
-      { id: "psychology", name: "मनोविज्ञान", eng: "Psychology", ico: "🧠", tone: "gold" },
-      { id: "hindi", name: "हिंदी", eng: "Hindi", ico: "📖", tone: "red" },
-      { id: "english", name: "अंग्रेजी", eng: "English", ico: "📝", tone: "sky" },
-      { id: "urdu", name: "उर्दू", eng: "Urdu", ico: "🕌", tone: "green" }
-    ];
-
-    /* Bihar Board Class 10 REAL Chapter Lists */
-    const BSEB_10_CHAPTERS = {
-      math: [
-        "वास्तविक संख्याएँ",
-        "बहुपद",
-        "दो चरों वाले रैखिक समीकरण युग्म",
-        "द्विघात समीकरण",
-        "समांतर श्रेढ़ियाँ (A.P.)",
-        "त्रिभुज",
-        "निर्देशांक ज्यामिति",
-        "त्रिकोणमिति का परिचय",
-        "त्रिकोणमिति के कुछ अनुप्रयोग",
-        "वृत्त",
-        "रचनाएँ",
-        "वृत्तों से संबंधित क्षेत्रफल",
-        "पृष्ठीय क्षेत्रफल और आयतन",
-        "सांख्यिकी",
-        "प्रायिकता"
-      ],
-      science: [
-        "रासायनिक अभिक्रियाएँ एवं समीकरण",
-        "अम्ल, क्षारक एवं लवण",
-        "धातु एवं अधातु",
-        "कार्बन एवं उसके यौगिक",
-        "तत्वों का आवर्त वर्गीकरण",
-        "जैव प्रक्रम",
-        "नियंत्रण एवं समन्वय",
-        "जीव जनन कैसे करते हैं?",
-        "आनुवंशिकता एवं जैव विकास",
-        "प्रकाश - परावर्तन तथा अपवर्तन",
-        "मानव नेत्र तथा रंगबिरंगा
-
-यह रहा पूरा, साफ़ और अपडेटेड **`index.html`** कोड। इसमें **Class 10 (बिहार बोर्ड)** के **सभी 7 विषयों** के अध्याय और टॉपिक **बिल्कुल सरल हिंदी भाषा** में जोड़ दिए गए हैं, ताकि हर छात्र आसानी से समझ सके और परीक्षा की पूरी तैयारी एक ही जगह कर सके।
-
-हर अध्याय खोलने पर ये **7 सेक्शन** मिलेंगे:
-`पूरा Chapter` • `परिभाषाएँ` • `Objective` • `लघु उत्तरीय` • `दीर्घ उत्तरीय` • `VVI प्रश्न` • `Online Test`
-
-साथ ही **Class 11–12 के Science और Arts दोनों संकाय** और पहले वाली सभी सुविधाएँ इसमें सुरक्षित हैं। इसे कॉपी करके GitHub की `index.html` फ़ाइल में पेस्ट करके **Commit (Save)** कर दें:
-
-```html
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#001f8a" />
-  <title>Shakeel Sir Classes • SSC Abadpur</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
-  <style>
-    :root {
-      --bg: #f4f7fc;
-      --surface: #ffffff;
-      --surface-soft: #eef3fb;
-      --royal: #001f8a;
-      --gold: #f59e0b;
-      --gold-soft: #fef3c7;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
-      --sky: #0284c7;
-      --sky-soft: #e0f2fe;
-      --green: #16a34a;
-      --green-soft: #dcfce7;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --shadow: 0 2px 10px rgba(4, 16, 56, 0.06);
-      --radius: 16px;
-    }
-
-    body.dark {
-      --bg: #07122b;
-      --surface: #0f1f44;
-      --surface-soft: #172b59;
-      --royal: #3b82f6;
-      --gold: #facc15;
-      --gold-soft: rgba(250, 204, 21, 0.14);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
-      --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.15);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.16);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --border: rgba(148, 163, 184, 0.22);
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    html, body {
-      margin: 0; padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh;
-    }
-
-    .app { max-width: 500px; margin: 0 auto; padding-bottom: 84px; min-height: 100vh; }
-
-    .header {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
-    .brand img {
-      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--royal); background: #fff; flex-shrink: 0;
-    }
-    .brand-name {
-      font-size: 15px; font-weight: 800; color: var(--royal); line-height: 1.2;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    body.dark .brand-name { color: #ffffff; }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .h-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .h-btn {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-soft); color: var(--text); font-size: 15px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-
-    .wrap { padding: 16px; }
-
-    .hero {
-      background: linear-gradient(135deg, #001f8a 0%, #0a2db5 100%);
-      color: #ffffff; border-radius: 18px; padding: 18px;
-      box-shadow: 0 8px 22px rgba(0, 31, 138, 0.22); margin-bottom: 18px;
-    }
-    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .hero-hello { font-size: 12px; opacity: 0.88; margin-bottom: 2px; }
-    .hero-name { font-size: 19px; font-weight: 800; margin: 0; }
-    .hero-change {
-      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff; font-size: 12px; font-weight: 700; padding: 6px 11px;
-      border-radius: 999px; cursor: pointer; white-space: nowrap;
-    }
-    .hero-meta {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 12px; flex-wrap: wrap;
-    }
-    .hero-chip {
-      background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.55);
-      color: #fef08a; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    }
-
-    .sec-row { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
-    .sec-title { font-size: 15px; font-weight: 800; color: var(--text); }
-    .sec-link { background: none; border: none; color: var(--royal); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 4px; }
-    body.dark .sec-link { color: var(--gold); }
-
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .menu-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 15px 13px; text-align: left; cursor: pointer; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 8px; color: var(--text);
-    }
-    .menu-card:active { transform: scale(0.98); }
-    .ico-box {
-      width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center;
-      justify-content: center; font-size: 20px; background: var(--surface-soft); flex-shrink: 0;
-    }
-    .ico-box.sky { background: var(--sky-soft); }
-    .ico-box.gold { background: var(--gold-soft); }
-    .ico-box.red { background: var(--red-soft); }
-    .ico-box.green { background: var(--green-soft); }
-    .mc-title { font-size: 14px; font-weight: 800; line-height: 1.25; }
-    .mc-sub { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
-
-    .install-bar {
-      margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow);
-    }
-    .install-bar strong { display: block; font-size: 13px; }
-    .install-bar span { font-size: 11.5px; color: var(--muted); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 11px 16px; border-radius: 12px; border: none; background: var(--royal);
-      color: #ffffff; font-size: 13.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn.red { background: var(--red); }
-    .btn.soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
-    .btn.sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
-    .btn.full { width: 100%; }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
-    }
-    .top-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
-    .back {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 10px; cursor: pointer;
-    }
-    .tag {
-      font-size: 11.5px; font-weight: 700; color: var(--royal); background: var(--sky-soft);
-      padding: 5px 10px; border-radius: 999px;
-    }
-    body.dark .tag { color: var(--gold); background: var(--gold-soft); }
-
-    .seg {
-      display: flex; background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 12px; padding: 4px; margin-bottom: 14px; gap: 4px;
-    }
-    .seg button {
-      flex: 1; border: none; background: transparent; color: var(--muted);
-      font-size: 13px; font-weight: 700; padding: 9px 10px; border-radius: 9px; cursor: pointer;
-    }
-    .seg button.active { background: var(--surface); color: var(--royal); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
-    body.dark .seg button.active { color: var(--gold); }
-
-    .list-row {
-      display: flex; align-items: center; gap: 12px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 14px; padding: 13px;
-      margin-bottom: 10px; cursor: pointer; box-shadow: var(--shadow);
-    }
-    .num {
-      width: 34px; height: 34px; border-radius: 10px; background: var(--surface-soft);
-      color: var(--royal); font-weight: 800; font-size: 13.5px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    body.dark .num { color: var(--gold); }
-    .row-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
-    .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      flex-shrink: 0; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700;
-      cursor: pointer; white-space: nowrap;
-    }
-    .tab.active { background: var(--royal); color: #ffffff; border-color: var(--royal); }
-
-    .q-opt {
-      display: block; width: 100%; text-align: left; padding: 12px 13px; margin-top: 8px;
-      border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft);
-      color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer;
-    }
-    .q-opt.correct { background: var(--green-soft); border-color: var(--green); }
-    .q-opt.wrong { background: var(--red-soft); border-color: var(--red); }
-
-    input, textarea {
-      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-soft); color: var(--text); font-family: inherit;
-      font-size: 13.5px; margin-top: 6px;
-    }
-
-    .bar-bg { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; margin-top: 8px; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--royal), var(--sky)); }
-
-    .rank-row {
-      display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;
-      border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
-      margin-bottom: 8px; font-size: 13.5px; font-weight: 700;
-    }
-    .rank-row.me { border-color: var(--royal); background: var(--sky-soft); }
-
-    .pyp-row {
-      display: flex; justify-content: space-between; align-items: center; padding: 13px 14px;
-      border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
-      color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 700;
-      margin-bottom: 10px; box-shadow: var(--shadow);
-    }
-
-    .bnav {
-      position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
-      width: 100%; max-width: 500px; background: var(--surface); border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 8px 6px 10px; z-index: 50;
-    }
-    .nb {
-      flex: 1; background: none; border: none; color: var(--muted); font-size: 11px;
-      font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-    }
-    .nb .ico { font-size: 20px; line-height: 1; }
-    .nb.active { color: var(--royal); }
-    body.dark .nb.active { color: var(--gold); }
-
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      display: none; align-items: flex-end; justify-content: center; z-index: 90;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 500px; background: var(--surface);
-      border-radius: 22px 22px 0 0; padding: 20px 16px 26px; max-height: 85vh; overflow-y: auto;
-    }
-
     .toast {
       position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
@@ -702,7 +256,6 @@
         <button class="h-btn" title="Profile" onclick="openProfile()">👤</button>
       </div>
     </header>
-
     <main class="wrap" id="view"></main>
   </div>
 
@@ -761,9 +314,8 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORE_KEY = "ssc_clean_bseb10_v2";
+    const STORE_KEY = "ssc_clean_bseb10_v3";
     let deferredPrompt = null;
-
     const CLASSES = [6, 7, 8, 9, 10, 11, 12];
 
     const SUBJECTS_6_10 = [
@@ -798,262 +350,132 @@
       { id: "urdu", name: "उर्दू", eng: "Urdu", ico: "🕌", tone: "green" }
     ];
 
-    /* Class 10 Bihar Board - Simple Topic-wise Modules for ALL 7 Subjects */
     const CLASS_10_MODULES = {
       math: [
         { t: "संख्या पद्धति (Number System)", sub: "HCF, LCM, परिमेय और अपरिमेय संख्याएँ",
-          summary: "इस अध्याय में हम संख्याओं का आसान वर्गीकरण सीखते हैं। दो संख्याओं का HCF × LCM उनके गुणनफल के बराबर होता है। √2, √3 जैसी संख्याएँ अपरिमेय होती हैं।",
-          defs: ["HCF (महत्तम समापवर्तक): सबसे बड़ी संख्या जो दोनों संख्याओं को पूरा भाग दे।", "LCM (लघुत्तम समापवर्त्य): सबसे छोटी संख्या जो दोनों से पूरी तरह कटे।", "परिमेय संख्या: जिसे p/q (q ≠ 0) के रूप में लिखा जा सके।"],
+          summary: "दो संख्याओं का HCF × LCM उनके गुणनफल के बराबर होता है। √2, √3 जैसी संख्याएँ अपरिमेय होती हैं।",
+          defs: ["HCF: सबसे बड़ी संख्या जो दोनों को पूरा भाग दे।", "LCM: सबसे छोटी संख्या जो दोनों से पूरी तरह कटे।"],
           obj: [
-            { q: "दो संख्याओं का HCF × LCM किसके बराबर होता है?", opts: ["उनके योग के", "उनके अंतर के", "उनके गुणनफल के", "शून्य के"], ans: 2 },
-            { q: "निम्न में से कौन अपरिमेय संख्या है?", opts: ["√4", "√9", "√5", "2/3"], ans: 2 },
+            { q: "दो संख्याओं का HCF × LCM किसके बराबर होता है?", opts: ["योग के", "अंतर के", "गुणनफल के", "शून्य के"], ans: 2 },
             { q: "सबसे छोटी अभाज्य संख्या कौन सी है?", opts: ["0", "1", "2", "3"], ans: 2 }
           ],
-          short: ["1. 12 और 18 का HCF तथा LCM ज्ञात करें। (उत्तर: HCF = 6, LCM = 36)", "2. शांत और अशांत दशमलव में एक मुख्य अंतर लिखें।"],
-          long: ["1. उदाहरण के साथ समझाएँ कि दो संख्याओं के HCF और LCM में क्या संबंध होता है।"],
-          vvi: ["VVI: सूत्र याद रखें → HCF(a,b) × LCM(a,b) = a × b", "VVI: √2 और √3 अपरिमेय संख्याओं का अभ्यास हर साल पूछा जाता है।"]
+          short: ["1. 12 और 18 का HCF तथा LCM ज्ञात करें। (उत्तर: HCF = 6, LCM = 36)"],
+          long: ["1. दो संख्याओं के HCF और LCM का संबंध उदाहरण सहित समझाएँ।"],
+          vvi: ["VVI: सूत्र याद रखें → HCF(a,b) × LCM(a,b) = a × b"]
         },
-        { t: "बहुपद (Polynomials)", sub: "रैखिक, द्विघात, शून्यक और गुणांक",
-          summary: "जिस व्यंजक में चर की घात पूर्ण संख्या हो, वह बहुपद कहलाता है। द्विघात बहुपद ax² + bx + c के अधिक से अधिक 2 शून्यक होते हैं।",
-          defs: ["शून्यक: x का वह मान जिसे रखने पर बहुपद का मान शून्य हो जाए।", "शून्यकों का योग: α + β = -b/a", "शून्यकों का गुणनफल: αβ = c/a"],
-          obj: [
-            { q: "रैखिक बहुपद की घात कितनी होती है?", opts: ["0", "1", "2", "3"], ans: 1 },
-            { q: "द्विघात बहुपद के अधिकतम कितने शून्यक होते हैं?", opts: ["1", "2", "3", "4"], ans: 1 }
-          ],
-          short: ["1. x² - 5x + 6 के शून्यकों का योग और गुणनफल निकालें। (उत्तर: योग=5, गुणनफल=6)"],
-          long: ["1. द्विघात बहुपद के शून्यकों और गुणांकों के बीच संबंध उदाहरण सहित सिद्ध करें।"],
-          vvi: ["VVI: α + β = -b/a और αβ = c/a से हर साल 2–3 Objective प्रश्न आते हैं।"]
+        { t: "बहुपद और समीकरण", sub: "शून्यक, विलोपन विधि और विविक्तकर D",
+          summary: "द्विघात बहुपद ax² + bx + c के अधिकतम 2 शून्यक होते हैं। विविक्तकर D = b² - 4ac से मूलों की प्रकृति पता चलती है।",
+          defs: ["α + β = -b/a", "αβ = c/a", "D = 0 होने पर दोनों मूल बराबर होते हैं।"],
+          obj: [{ q: "विविक्तकर (D) का सही सूत्र क्या है?", opts: ["b² + 4ac", "b² - 4ac", "4ac - b²", "b - 2ac"], ans: 1 }],
+          short: ["1. x² - 5x + 6 के शून्यकों का योग और गुणनफल निकालें। (उत्तर: 5, 6)"],
+          long: ["1. द्विघात सूत्र x = (-b ± √D) / 2a से समीकरण हल करने के चरण लिखें।"],
+          vvi: ["VVI: D = b² - 4ac हर साल पूछा जाता है।"]
         },
-        { t: "रैखिक और द्विघात समीकरण", sub: "हल करने की आसान विधियाँ व विविक्तकर",
-          summary: "दो चरों वाले समीकरणों को प्रतिस्थापन या विलोपन विधि से हल करते हैं। द्विघात समीकरण ax² + bx + c = 0 में विविक्तकर D = b² - 4ac से मूलों की प्रकृति पता चलती है।",
-          defs: ["D > 0: दो अलग-अलग वास्तविक मूल।", "D = 0: दो बराबर वास्तविक मूल।", "D < 0: कोई वास्तविक मूल नहीं।"],
-          obj: [
-            { q: "विविक्तकर (D) का सही सूत्र क्या है?", opts: ["b² + 4ac", "b² - 4ac", "4ac - b²", "b - 2ac"], ans: 1 },
-            { q: "जब D = 0 हो तो मूल कैसे होते हैं?", opts: ["असमान", "काल्पनिक", "समान एवं वास्तविक", "शून्य"], ans: 2 }
-          ],
-          short: ["1. विलोपन विधि से समीकरण x + y = 7 और x - y = 3 हल करें। (उत्तर: x=5, y=2)"],
-          long: ["1. द्विघात सूत्र x = (-b ± √D) / 2a का उपयोग करके समीकरण हल करने के चरण लिखें।"],
-          vvi: ["VVI: D = b² - 4ac और मूलों की शर्तें ज़रूर याद करें।"]
-        },
-        { t: "समांतर श्रेढ़ी (A.P.)", sub: "प्रथम पद, सार्व अंतर और योगफल",
-          summary: "जिस सूची में हर दो लगातार पदों का अंतर बराबर हो, उसे समांतर श्रेढ़ी (A.P.) कहते हैं। इसे आसानी से a और d की मदद से हल किया जाता है।",
-          defs: ["सार्व अंतर (d) = दूसरा पद - पहला पद", "n-वाँ पद: an = a + (n - 1)d", "योगफल: Sn = n/2 [2a + (n - 1)d]"],
-          obj: [
-            { q: "A.P. 2, 5, 8, 11... का सार्व अंतर (d) क्या है?", opts: ["2", "3", "4", "5"], ans: 1 }
-          ],
+        { t: "समांतर श्रेढ़ी और त्रिकोणमिति", sub: "A.P. के सूत्र, sin, cos, tan मान",
+          summary: "A.P. में हर दो लगातार पदों का अंतर बराबर होता है। समकोण त्रिभुज की भुजाओं और कोणों का संबंध त्रिकोणमिति कहलाता है।",
+          defs: ["an = a + (n - 1)d", "sin²θ + cos²θ = 1", "tan 45° = 1"],
+          obj: [{ q: "sin²θ + cos²θ का मान हमेशा कितना होता है?", opts: ["0", "1", "2", "-1"], ans: 1 }],
           short: ["1. A.P. 3, 7, 11... का 10वाँ पद निकालें। (उत्तर: 39)"],
-          long: ["1. प्रथम n प्राकृतिक संख्याओं के योगफल का सूत्र उदाहरण सहित समझाएँ।"],
-          vvi: ["VVI: an और Sn के दोनों सूत्र सीधे 2 और 5 अंकों के प्रश्नों में आते हैं।"]
+          long: ["1. 0°, 30°, 45°, 60°, 90° की त्रिकोणमितीय सारणी बनाकर उपयोग लिखें।"],
+          vvi: ["VVI: त्रिकोणमिति से बोर्ड में सबसे अधिक अंक के प्रश्न आते हैं।"]
         },
-        { t: "त्रिकोणमिति (Trigonometry)", sub: "sin, cos, tan के मान और सर्वसमिकाएँ",
-          summary: "समकोण त्रिभुज की भुजाओं और कोणों का संबंध त्रिकोणमिति कहलाता है। आसान ट्रिक 'लाल/कका' से सभी 6 अनुपात तुरंत याद हो जाते हैं।",
-          defs: ["sin θ = लंब / कर्ण", "cos θ = आधार / कर्ण", "tan θ = लंब / आधार = sin θ / cos θ"],
-          obj: [
-            { q: "sin²θ + cos²θ का मान हमेशा कितना होता है?", opts: ["0", "1", "2", "-1"], ans: 1 },
-            { q: "tan 45° का मान क्या है?", opts: ["0", "1/2", "1", "√3"], ans: 2 }
-          ],
-          short: ["1. यदि sin A = 3/5 है, तो cos A और tan A ज्ञात करें। (उत्तर: 4/5, 3/4)"],
-          long: ["1. 0°, 30°, 45°, 60°, 90° की त्रिकोणमितीय सारणी बनाकर उपयोग समझाएँ।"],
-          vvi: ["VVI: बोर्ड परीक्षा में त्रिकोणमिति से सबसे ज़्यादा 15–20 अंकों के प्रश्न आते हैं।"]
-        },
-        { t: "निर्देशांक ज्यामिति और क्षेत्रमिति", sub: "दूरी सूत्र, वृत्त, बेलन, शंकु, गोला",
-          summary: "दो बिंदुओं के बीच की दूरी, मध्य बिंदु, वृत्त का क्षेत्रफल (πr²) तथा ठोस आकृतियों का आयतन इस खंड के मुख्य स्कोरिंग टॉपिक हैं।",
-          defs: ["दूरी सूत्र = √[(x₂-x₁)² + (y₂-y₁)²]", "वृत्त की परिधि = 2πr", "बेलन का आयतन = πr²h"],
-          obj: [
-            { q: "मूल बिंदु (0,0) से (3,4) की दूरी कितनी होगी?", opts: ["3", "4", "5", "7"], ans: 2 }
-          ],
+        { t: "ज्यामिति, क्षेत्रमिति और प्रायिकता", sub: "दूरी सूत्र, वृत्त, बेलन, माध्य-बहुलक",
+          summary: "दूरी सूत्र, वृत्त का क्षेत्रफल (πr²), और प्रायिकता P(E) = अनुकूल परिणाम / कुल परिणाम सबसे स्कोरिंग टॉपिक हैं।",
+          defs: ["वृत्त की परिधि = 2πr", "निश्चित घटना की प्रायिकता = 1"],
+          obj: [{ q: "निश्चित घटना की प्रायिकता क्या होती है?", opts: ["0", "0.5", "1", "2"], ans: 2 }],
           short: ["1. 7 cm त्रिज्या वाले वृत्त की परिधि निकालें। (उत्तर: 44 cm)"],
           long: ["1. बेलन, शंकु और गोले के मुख्य सूत्र व एक-एक उदाहरण लिखें।"],
-          vvi: ["VVI: दूरी सूत्र और मध्य बिंदु सूत्र हर साल पूछे जाते हैं।"]
-        },
-        { t: "सांख्यिकी और प्रायिकता", sub: "माध्य, माध्यिका, बहुलक और संभावना",
-          summary: "आँकड़ों का औसत निकालने के लिए माध्य, बीच का मान जानने को माध्यिका, और सबसे ज़्यादा बार आने वाले मान को बहुलक कहते हैं।",
-          defs: ["प्रायिकता P(E) = अनुकूल परिणाम / कुल परिणाम", "किसी भी घटना की प्रायिकता 0 से 1 के बीच होती है।"],
-          obj: [
-            { q: "निश्चित घटना की प्रायिकता क्या होती है?", opts: ["0", "0.5", "1", "2"], ans: 2 },
-            { q: "2, 3, 5, 3, 7, 3 का बहुलक क्या है?", opts: ["2", "3", "5", "7"], ans: 1 }
-          ],
-          short: ["1. एक पासा फेंकने पर सम संख्या आने की प्रायिकता क्या है? (उत्तर: 1/2)"],
-          long: ["1. माध्य, माध्यिका और बहुलक में संबंध (3 माध्यिका = बहुलक + 2 माध्य) उदाहरण से समझाएँ।"],
           vvi: ["VVI: असंभव घटना की प्रायिकता 0 और निश्चित की 1 होती है।"]
         }
       ],
       science: [
-        { t: "रासायनिक अभिक्रियाएँ, अम्ल-क्षार और लवण", sub: "समीकरण संतुलन, pH मान और दैनिक जीवन",
-          summary: "जब दो या अधिक पदार्थ मिलकर नया पदार्थ बनाते हैं, तो उसे रासायनिक अभिक्रिया कहते हैं। pH 7 से कम अम्ल, 7 उदासीन और 7 से अधिक क्षार होता है।",
-          defs: ["संयोजन अभिक्रिया: दो पदार्थ मिलकर एक नया पदार्थ बनाते हैं।", "pH स्केल: किसी विलयन की अम्लीयता या क्षारीयता मापने का पैमाना (0–14)।", "शुद्ध जल का pH मान 7 होता है।"],
+        { t: "रासायनिक अभिक्रियाएँ, अम्ल-क्षार और धातु", sub: "समीकरण, pH मान और धातु-अधातु",
+          summary: "pH मान 7 से कम अम्ल, 7 उदासीन और 7 से अधिक क्षार होता है। धातुएँ चमकदार और विद्युत की सुचालक होती हैं।",
+          defs: ["शुद्ध जल का pH मान 7 होता है।", "पारा (Hg) कमरे के ताप पर द्रव धातु है।"],
           obj: [
             { q: "शुद्ध जल का pH मान कितना होता है?", opts: ["5", "6", "7", "8"], ans: 2 },
-            { q: "अम्ल नीले लिटमस पेपर को किस रंग में बदलता है?", opts: ["लाल", "हरा", "पीला", "सफेद"], ans: 0 }
+            { q: "कौन सी धातु कमरे के ताप पर द्रव रहती है?", opts: ["लोहा", "पारा", "तांबा", "सोना"], ans: 1 }
           ],
-          short: ["1. रासायनिक समीकरण को संतुलित करना क्यों ज़रूरी है?", "2. बेकिंग सोडा और धोने के सोडा का एक-एक उपयोग लिखें।"],
-          long: ["1. अम्ल और क्षार में 4 मुख्य अंतर उदाहरण सहित लिखें।"],
-          vvi: ["VVI: pH मान और उदासीनीकरण अभिक्रिया हर साल आती है।"]
+          short: ["1. धातु और अधातु में दो मुख्य अंतर लिखें।"],
+          long: ["1. अम्ल और क्षार में 4 अंतर उदाहरण सहित लिखें।"],
+          vvi: ["VVI: अम्ल नीले लिटमस को लाल करता है।"]
         },
-        { t: "धातु-अधातु और कार्बन यौगिक", sub: "विद्युत चालकता, मिश्रधातु और हाइड्रोकार्बन",
-          summary: "धातुएँ चमकदार और विद्युत की सुचालक होती हैं, जबकि अधातुएँ सामान्यतः कुचालक होती हैं। कार्बन अपने साथ लंबी श्रृंखला बनाकर लाखों यौगिक बनाता है।",
-          defs: ["मिश्रधातु: दो या अधिक धातुओं का समांगी मिश्रण (जैसे पीतल)।", "संतृप्त हाइड्रोकार्बन: जिनमें केवल एकल बंध हो (एल्केन)।"],
-          obj: [
-            { q: "कौन सी धातु कमरे के तापमान पर द्रव अवस्था में रहती है?", opts: ["लोहा", "पारा", "तांबा", "सोना"], ans: 1 },
-            { q: "कार्बन की संयोजकता कितनी होती है?", opts: ["2", "3", "4", "5"], ans: 2 }
-          ],
-          short: ["1. धातु और अधातु में दो भौतिक अंतर लिखें।"],
-          long: ["1. साबुन और अपमार्जक (डिटर्जेंट) में अंतर और सफाई की प्रक्रिया समझाएँ।"],
-          vvi: ["VVI: पारा (Hg) द्रव धातु और ब्रोमीन द्रव अधातु याद रखें।"]
+        { t: "जैव प्रक्रम, नियंत्रण और जनन", sub: "पोषण, श्वसन, हृदय, जाइलम-फ्लोएम",
+          summary: "पोषण, श्वसन, परिवहन और उत्सर्जन जैव प्रक्रम कहलाते हैं। मानव हृदय में 4 कोष्ठ होते हैं।",
+          defs: ["जाइलम: जल का परिवहन।", "फ्लोएम: भोजन का परिवहन।"],
+          obj: [{ q: "मानव हृदय में कितने कोष्ठ होते हैं?", opts: ["2", "3", "4", "5"], ans: 2 }],
+          short: ["1. जाइलम और फ्लोएम में दो अंतर लिखें।"],
+          long: ["1. मानव हृदय की कार्यविधि का सरल वर्णन करें।"],
+          vvi: ["VVI: जाइलम = जल, फ्लोएम = भोजन।"]
         },
-        { t: "जैव प्रक्रम, नियंत्रण और जनन", sub: "पोषण, श्वसन, हृदय, मस्तिष्क और पौधे",
-          summary: "शरीर को जीवित रखने वाली क्रियाएँ—पोषण, श्वसन, परिवहन और उत्सर्जन—जैव प्रक्रम कहलाती हैं। मानव हृदय में 4 कोष्ठ होते हैं।",
-          defs: ["प्रकाश संश्लेषण: पौधों द्वारा सूर्य के प्रकाश में भोजन बनाने की प्रक्रिया।", "नेफ्रॉन: वृक्क (किडनी) की कार्यात्मक इकाई।", "हॉर्मोन: शरीर की क्रियाओं को नियंत्रित करने वाले रासायनिक संदेशवाहक।"],
+        { t: "प्रकाश, मानव नेत्र और विद्युत", sub: "दर्पण-लेंस सूत्र, दृष्टि दोष, ओम का नियम",
+          summary: "निकट दृष्टि दोष में अवतल और दूर दृष्टि दोष में उत्तल लेंस लगता है। ओम का नियम V = IR होता है।",
+          defs: ["लेंस की क्षमता का मात्रक: डायोप्टर (D)", "विद्युत धारा का मात्रक: एम्पियर (A)"],
           obj: [
-            { q: "मानव हृदय में कितने कोष्ठ होते हैं?", opts: ["2", "3", "4", "5"], ans: 2 },
-            { q: "पौधों में भोजन का परिवहन किसके द्वारा होता है?", opts: ["जाइलम", "फ्लोएम", "रंध्र", "जड़"], ans: 1 }
+            { q: "निकट दृष्टि दोष के लिए किस लेंस का उपयोग होता है?", opts: ["उत्तल", "अवतल", "समतल", "कोई नहीं"], ans: 1 },
+            { q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पियर", "वाट"], ans: 2 }
           ],
-          short: ["1. जाइलम और फ्लोएम में दो अंतर लिखें।", "2. स्वपोषी और परपोषी पोषण में क्या अंतर है?"],
-          long: ["1. मानव पाचन तंत्र या हृदय की कार्यविधि का स्वच्छ वर्णन करें।"],
-          vvi: ["VVI: जाइलम = जल, फ्लोएम = भोजन। यह प्रश्न बार-बार पूछा जाता है।"]
-        },
-        { t: "प्रकाश (परावर्तन और अपवर्तन) एवं मानव नेत्र", sub: "दर्पण, लेंस सूत्र, निकट व दूर दृष्टि दोष",
-          summary: "चिकनी सतह से प्रकाश का लौटना परावर्तन और एक माध्यम से दूसरे में जाने पर मुड़ना अपवर्तन कहलाता है। निकट दृष्टि दोष में अवतल और दूर दृष्टि दोष में उत्तल लेंस लगता है।",
-          defs: ["दर्पण सूत्र: 1/v + 1/u = 1/f", "लेंस सूत्र: 1/v - 1/u = 1/f", "लेंस की क्षमता का मात्रक डायोप्टर (D) है।"],
-          obj: [
-            { q: "निकट दृष्टि दोष को ठीक करने के लिए किस लेंस का उपयोग होता है?", opts: ["उत्तल", "अवतल", "समतल", "कोई नहीं"], ans: 1 },
-            { q: "लेंस की क्षमता का SI मात्रक क्या है?", opts: ["मीटर", "वाट", "डायोप्टर", "जूल"], ans: 2 }
-          ],
-          short: ["1. अवतल और उत्तल दर्पण के दो-दो उपयोग लिखें।"],
-          long: ["1. मानव नेत्र के प्रमुख दोष और उनके निवारण का सरल वर्णन करें।"],
-          vvi: ["VVI: गाड़ी के साइड मिरर में हमेशा उत्तल दर्पण का उपयोग होता है।"]
-        },
-        { t: "विद्युत और चुंबकीय प्रभाव", sub: "ओम का नियम, प्रतिरोध, श्रेणी-समांतर क्रम",
-          summary: "विद्युत आवेश के प्रवाह को विद्युत धारा (I) कहते हैं। ओम के नियम के अनुसार V = IR होता है।",
-          defs: ["ओम का नियम: V = IR", "विद्युत धारा का SI मात्रक: एम्पियर (A)", "प्रतिरोध का SI मात्रक: ओम (Ω)"],
-          obj: [
-            { q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पियर", "वाट"], ans: 2 },
-            { q: "घरों में विद्युत उपकरण किस क्रम में जोड़े जाते हैं?", opts: ["श्रेणी क्रम", "समांतर क्रम", "मिश्रित", "कोई नहीं"], ans: 1 }
-          ],
-          short: ["1. ओम का नियम लिखें और इसका सूत्र बताएँ।", "2. विद्युत फ्यूज़ का क्या कार्य है?"],
-          long: ["1. श्रेणी क्रम और समांतर क्रम में प्रतिरोध के संयोजन का सूत्र व्युत्पन्न करें।"],
-          vvi: ["VVI: V = IR और P = VI से छोटे सवाल हर साल आते हैं।"]
+          short: ["1. ओम का नियम लिखें और सूत्र बताएँ।"],
+          long: ["1. मानव नेत्र के प्रमुख दोष और उनके निवारण लिखें।"],
+          vvi: ["VVI: गाड़ी के साइड मिरर में उत्तल दर्पण लगता है।"]
         }
       ],
       sst: [
-        { t: "इतिहास: राष्ट्रवाद और स्वतंत्रता आंदोलन", sub: "यूरोप, भारत में राष्ट्रवाद और प्रमुख वर्ष",
-          summary: "अपनी धरती और संस्कृति के प्रति गहरे लगाव की भावना को राष्ट्रवाद कहते हैं। भारत में महात्मा गांधी के नेतृत्व में चंपारण (1917), असहयोग (1920) और भारत छोड़ो (1942) आंदोलन चले।",
-          defs: ["1917: चंपारण सत्याग्रह (बिहार में किसानों के लिए पहला आंदोलन)।", "1920: असहयोग आंदोलन।", "1942: भारत छोड़ो आंदोलन ('करो या मरो')।"],
-          obj: [
-            { q: "चंपारण सत्याग्रह किस वर्ष हुआ था?", opts: ["1915", "1917", "1920", "1930"], ans: 1 },
-            { q: "भारत छोड़ो आंदोलन कब शुरू हुआ?", opts: ["1930", "1935", "1942", "1947"], ans: 2 }
-          ],
+        { t: "इतिहास: राष्ट्रवाद और आंदोलन", sub: "1857, चंपारण, असहयोग और भारत छोड़ो",
+          summary: "महात्मा गांधी के नेतृत्व में चंपारण (1917), असहयोग (1920) और भारत छोड़ो (1942) आंदोलन चले।",
+          defs: ["1917: चंपारण सत्याग्रह", "1942: भारत छोड़ो आंदोलन"],
+          obj: [{ q: "चंपारण सत्याग्रह किस वर्ष हुआ था?", opts: ["1915", "1917", "1920", "1930"], ans: 1 }],
           short: ["1. चंपारण सत्याग्रह के दो कारण लिखें।"],
-          long: ["1. भारतीय स्वतंत्रता संग्राम में महात्मा गांधी के योगदान का सरल वर्णन करें।"],
-          vvi: ["VVI: 1857, 1917, 1920, 1930 और 1942 की तिथियाँ पक्का याद रखें।"]
+          long: ["1. स्वतंत्रता आंदोलन में महात्मा गांधी का योगदान लिखें।"],
+          vvi: ["VVI: 1857, 1917, 1920, 1930 और 1942 याद रखें।"]
         },
-        { t: "भूगोल: संसाधन, कृषि और उद्योग", sub: "नवीकरणीय संसाधन, मिट्टियाँ और बिहार की खेती",
-          summary: "प्रकृति में पाई जाने वाली हर उपयोगी चीज़ संसाधन कहलाती है। जल, मिट्टी, वन और सौर ऊर्जा हमारे जीवन के आधार हैं।",
-          defs: ["नवीकरणीय संसाधन: जो बार-बार प्राप्त हो सकें (सौर ऊर्जा, पवन)।", "अनवीकरणीय संसाधन: जो सीमित हों (कोयला, पेट्रोलियम)।"],
-          obj: [
-            { q: "निम्न में से कौन नवीकरणीय संसाधन है?", opts: ["कोयला", "पेट्रोलियम", "सौर ऊर्जा", "गैस"], ans: 2 }
-          ],
-          short: ["1. नवीकरणीय और अनवीकरणीय संसाधन में अंतर बताएँ।"],
-          long: ["1. बिहार में कृषि के महत्व और प्रमुख फसलों का वर्णन करें।"],
-          vvi: ["VVI: जलोढ़ मिट्टी भारत और बिहार में सबसे अधिक उपजाऊ है।"]
-        },
-        { t: "राजनीति, अर्थशास्त्र और आपदा प्रबंधन", sub: "लोकतंत्र, पंचायत, मुद्रा और बाढ़-भूकंप सुरक्षा",
-          summary: "लोकतंत्र जनता का शासन है। स्थानीय स्तर पर ग्राम पंचायत काम करती है। बिहार में बाढ़ और भूकंप से बचाव के लिए जागरूकता सबसे ज़रूरी है।",
-          defs: ["लोकतंत्र: जनता के द्वारा चुनी गई सरकार।", "बाढ़ प्रबंधन: सुरक्षित ऊँचे स्थान, शुद्ध पानी और प्राथमिक उपचार।"],
-          obj: [
-            { q: "बिहार में पंचायती राज व्यवस्था में महिलाओं को कितना आरक्षण है?", opts: ["33%", "40%", "50%", "25%"], ans: 2 }
-          ],
-          short: ["1. ग्राम पंचायत के दो मुख्य कार्य लिखें।", "2. भूकंप आने पर क्या सावधानी बरतनी चाहिए?"],
-          long: ["1. भारतीय लोकतंत्र की प्रमुख चुनौतियाँ और उनके समाधान लिखें।"],
-          vvi: ["VVI: आपदा प्रबंधन से हर साल सरल और स्कोरिंग प्रश्न पूछे जाते हैं।"]
+        { t: "भूगोल, राजनीति और आपदा प्रबंधन", sub: "संसाधन, कृषि, पंचायत और बाढ़ सुरक्षा",
+          summary: "सौर ऊर्जा नवीकरणीय संसाधन है। बिहार में पंचायती राज में महिलाओं को 50% आरक्षण है।",
+          defs: ["नवीकरणीय संसाधन: सौर ऊर्जा, पवन ऊर्जा।", "जलोढ़ मिट्टी सबसे उपजाऊ होती है।"],
+          obj: [{ q: "बिहार पंचायत में महिलाओं को कितना आरक्षण है?", opts: ["33%", "40%", "50%", "25%"], ans: 2 }],
+          short: ["1. भूकंप आने पर दो मुख्य सावधानियाँ लिखें।"],
+          long: ["1. बिहार में कृषि का महत्व और मुख्य फसलें लिखें।"],
+          vvi: ["VVI: बाढ़ और भूकंप से बचाव वाले प्रश्न हर साल आते हैं।"]
         }
       ],
       hindi: [
-        { t: "गद्य खंड: पाठ और लेखक परिचय", sub: "कहानियों का आसान भावार्थ और मुख्य पात्र",
-          summary: "गद्य खंड में समाज, संस्कृति, शिक्षा और मानव मूल्यों से जुड़े पाठ होते हैं। परीक्षा में पाठ का नाम, लेखक का नाम और मुख्य संदेश ज़रूर पूछा जाता है।",
-          defs: ["सारांश: किसी पाठ की पूरी बात को छोटे और सरल शब्दों में लिखना।"],
-          obj: [
-            { q: "हिंदी परीक्षा में बेहतर अंक के लिए सबसे महत्वपूर्ण क्या है?", opts: ["साफ लिखावट", "लेखक परिचय", "मुख्य बिंदु", "ये सभी"], ans: 3 }
-          ],
-          short: ["1. किसी भी पाठ के लेखक और उनके मुख्य संदेश को लिखने का तरीका समझाएँ।"],
-          long: ["1. अपनी पसंद के गद्य पाठ का सारांश अपने शब्दों में लिखें।"],
-          vvi: ["VVI: सभी पाठों के लेखक का नाम और विधा (कहानी/निबंध) एक कॉपी में लिखकर याद करें।"]
-        },
-        { t: "व्याकरण: संधि, समास, कारक और निबंध", sub: "आसान नियम और बोर्ड पत्र-लेखन",
-          summary: "दो वर्णों के मेल को संधि और दो शब्दों के मेल को समास कहते हैं। बोर्ड में व्याकरण और निबंध से सीधे अच्छे अंक मिलते हैं।",
-          defs: ["संधि: दो वर्णों का मेल (विद्या + आलय = विद्यालय)।", "समास: शब्दों को छोटा करना (राजा का पुत्र = राजपुत्र)।"],
-          obj: [
-            { q: "'विद्यालय' का सही संधि-विच्छेद क्या है?", opts: ["विद्या + लय", "विद्या + आलय", "विद्य + आलय", "वि + द्यालय"], ans: 1 }
-          ],
+        { t: "गद्य-पद्य और व्याकरण", sub: "सारांश, संधि, समास और आवेदन पत्र",
+          summary: "दो वर्णों के मेल को संधि और दो शब्दों के मेल को समास कहते हैं। साफ लिखावट और आवेदन पत्र से अच्छे अंक मिलते हैं।",
+          defs: ["संधि: विद्या + आलय = विद्यालय", "समास: राजा का पुत्र = राजपुत्र"],
+          obj: [{ q: "'विद्यालय' का सही संधि-विच्छेद क्या है?", opts: ["विद्या + लय", "विद्या + आलय", "विद्य + आलय", "कोई नहीं"], ans: 1 }],
           short: ["1. संधि और समास में उदाहरण सहित अंतर लिखें।"],
-          long: ["1. अपने प्रधानाचार्य को छुट्टी के लिए एक साफ आवेदन पत्र लिखें।"],
-          vvi: ["VVI: आवेदन पत्र, संधि-विच्छेद और मुहावरे हर साल पूछे जाते हैं।"]
+          long: ["1. प्रधानाचार्य को छुट्टी के लिए एक साफ आवेदन पत्र लिखें।"],
+          vvi: ["VVI: सभी पाठों के लेखक का नाम ज़रूर याद करें।"]
         }
       ],
       english: [
-        { t: "Prose & Poetry (Easy Summary)", sub: "Central idea, theme and short answers",
-          summary: "Prose lessons share real-life values while poems express emotions and nature. Always read the central idea first to answer both objective and subjective questions easily.",
-          defs: ["Theme: The main message of a story or poem.", "Summary: A short retelling in simple English."],
-          obj: [
-            { q: "Which part helps you understand a poem quickly?", opts: ["Central Idea", "Index", "Cover", "Page number"], ans: 0 }
-          ],
-          short: ["1. Write 3–4 simple lines on the importance of hard work for students."],
-          long: ["1. Write a short paragraph on 'My School' or 'Value of Time' in simple English."],
-          vvi: ["VVI: Prepare 1 letter/application and 2 short essays clearly."]
-        },
-        { t: "Grammar: Tense, Voice & Narration", sub: "Simple rules for board exam MCQs",
-          summary: "Tense shows time (Present, Past, Future). Passive Voice gives importance to the object. Practice simple sentence conversions daily.",
-          defs: ["Present Simple: Subject + V1/V5 + Object", "Passive Voice: Object + is/am/are + V3 + by + Subject"],
-          obj: [
-            { q: "Choose the correct form: He ___ to school daily.", opts: ["go", "goes", "going", "gone"], ans: 1 }
-          ],
-          short: ["1. Change into Passive Voice: 'She writes a letter.' (Ans: A letter is written by her.)"],
-          long: ["1. Write three examples each of Present, Past and Future Tense."],
-          vvi: ["VVI: Subject-Verb Agreement and Prepositions appear every year."]
+        { t: "Prose, Poetry & Grammar", sub: "Summary, Tense, Voice and Letter",
+          summary: "Read the central idea of every lesson first. Practice Tense, Passive Voice and simple essays daily.",
+          defs: ["Passive: Object + is/am/are + V3 + by + Subject"],
+          obj: [{ q: "He ___ to school daily.", opts: ["go", "goes", "going", "gone"], ans: 1 }],
+          short: ["1. Change into Passive: She writes a letter."],
+          long: ["1. Write a short paragraph on 'My School'."],
+          vvi: ["VVI: Prepare 1 letter and 2 short essays clearly."]
         }
       ],
       urdu: [
-        { t: "نثر و نظم کا آسان خلاصہ", sub: "اہم اسباق، مصنفین اور مرکزی خیال",
-          summary: "امتحان میں ہر سبق کا مرکزی خیال اور مصنف کا نام بہت اہم ہوتا ہے۔ آسان اردو میں مختصر خلاصہ یاد کرنے سے معروضی اور انشائیہ دونوں سوال آسانی سے حل ہو جاتے ہیں۔",
-          defs: ["خلاصہ: پورے سبق کی بات کو مختصر اور آسان الفاظ میں بیان کرنا۔", "مرکزی خیال: نظم یا غزل کا اصل پیغام۔"],
-          obj: [
-            { q: "امتحان میں اچھے نمبر کے لیے کیا ضروری ہے؟", opts: ["خوشخطی", "صحیح املا", "مختصر جواب", "یہ سب"], ans: 3 }
-          ],
-          short: ["1. اپنے پسندیدہ سبق کا مرکزی خیال تین سطروں میں لکھیں۔"],
-          long: ["1. اپنے استاد کی عظمت پر ایک مختصر مضمون لکھیں۔"],
-          vvi: ["VVI: تمام اسباق کے مصنفین کے نام اور تاریخِ پیدائش یاد رکھیں۔"]
-        },
-        { t: "اردو قواعد اور درخواست نویسی", sub: "اسم، فعل، حرف اور مضمون نویسی",
-          summary: "قواعد سے زبان درست ہوتی ہے۔ امتحان میں واحد جمع، متضاد الفاظ اور ہیڈ ماسٹر کے نام درخواست لازمی آتی ہے۔",
-          defs: ["واحد: ایک چیز (جیسے کتاب)۔", "جمع: ایک سے زیادہ چیزیں (جیسے کتابیں)۔"],
-          obj: [
-            { q: "کتاب کی جمع کیا ہے؟", opts: ["کتابیں / کتب", "کتابچہ", "کتب خانہ", "ان میں سے کوئی نہیں"], ans: 0 }
-          ],
-          short: ["1. 'علم' اور 'دن' کے متضاد الفاظ لکھیں۔ (جواب: جہالت، رات)"],
-          long: ["1. اپنے پرنسپل کے نام دو دن کی چھٹی کے لیے درخواست لکھیں۔"],
-          vvi: ["VVI: واحد جمع، متضاد اور درخواست نویسی ہر سال آتے ہیں۔"]
+        { t: "نثر، نظم اور اردو قواعد", sub: "خلاصہ، واحد جمع، متضاد اور درخواست",
+          summary: "ہر سبق کا مرکزی خیال، مصنف کا نام اور آسان قواعد یاد رکھنے سے امتحان میں اچھے نمبر آتے ہیں۔",
+          defs: ["واحد: کتاب، جمع: کتابیں / کتب"],
+          obj: [{ q: "کتاب کی جمع کیا ہے؟", opts: ["کتابیں / کتب", "کتابچہ", "کتب خانہ", "کوئی نہیں"], ans: 0 }],
+          short: ["1. 'علم' اور 'دن' کے متضاد لکھیں۔ (جواب: جہالت، رات)"],
+          long: ["1. اپنے پرنسپل کے نام دو دن کی چھٹی کی درخواست لکھیں۔"],
+          vvi: ["VVI: واحد جمع اور متضاد ہر سال آتے ہیں۔"]
         }
       ],
       sanskrit: [
-        { t: "गद्य-पद्य पाठों का सरल हिंदी अर्थ", sub: "श्लोक भावार्थ और महत्वपूर्ण प्रश्न",
-          summary: "संस्कृत पाठों में दिए गए श्लोक और कहानियाँ ज्ञान, नीति, विद्या और भारत की संस्कृति सिखाती हैं। हर पाठ का मुख्य अर्थ सरल हिंदी में याद रखें।",
-          defs: ["श्लोक: छंदबद्ध संस्कृत पद्य।", "अनुवाद: संस्कृत वाक्य को सरल हिंदी में या हिंदी को संस्कृत में बदलना।"],
-          obj: [
-            { q: "'सत्यमेव जयते' का क्या अर्थ है?", opts: ["सत्य की ही जीत होती है", "असत्य की जीत", "मौन रहना", "कोई नहीं"], ans: 0 }
-          ],
-          short: ["1. विद्या का मानव जीवन में क्या महत्व है? हिंदी में लिखें।"],
-          long: ["1. संस्कृत में आवेदन पत्र या 'मम विद्यालयः' पर 5 सरल वाक्य लिखें।"],
-          vvi: ["VVI: 5–7 वाक्यों में सरल अनुच्छेद लेखन हर साल पूछा जाता है।"]
-        },
-        { t: "संस्कृत व्याकरण (संधि, समास व अनुवाद)", sub: "शब्द रूप, धातु रूप और सरल नियम",
-          summary: "सही विभक्ति और लकार याद रहने से संस्कृत से हिंदी तथा हिंदी से संस्कृत अनुवाद बहुत आसान हो जाता है।",
-          defs: ["लट् लकार: वर्तमान काल।", "लृट् लकार: भविष्य काल।"],
-          obj: [
-            { q: "'पठति' किस लकार का रूप है?", opts: ["लट् लकार", "लृट् लकार", "लङ् लकार", "कोई नहीं"], ans: 0 }
-          ],
-          short: ["1. 'वह पुस्तक पढ़ता है' का संस्कृत अनुवाद करें। (उत्तर: सः पुस्तकं पठति।)"],
-          long: ["1. बालक शब्द रूप की प्रमुख विभक्तियाँ और प्रयोग लिखें।"],
-          vvi: ["VVI: लट् लकार और सरल अनुवाद का रोज़ अभ्यास करें।"]
+        { t: "पाठ अर्थ, व्याकरण और अनुवाद", sub: "श्लोक, लकार और सरल अनुच्छेद",
+          summary: "विभक्ति और लकार याद रहने से संस्कृत अनुवाद बहुत आसान हो जाता है।",
+          defs: ["लट् लकार: वर्तमान काल", "लृट् लकार: भविष्य काल"],
+          obj: [{ q: "'पठति' किस लकार का रूप है?", opts: ["लट् लकार", "लृट् लकार", "लङ् लकार", "कोई नहीं"], ans: 0 }],
+          short: ["1. 'वह पुस्तक पढ़ता है' का अनुवाद करें। (सः पुस्तकं पठति।)"],
+          long: ["1. 'मम विद्यालयः' पर 5 सरल संस्कृत वाक्य लिखें।"],
+          vvi: ["VVI: 'सत्यमेव जयते' का अर्थ = सत्य की ही जीत होती है।"]
         }
       ]
     };
@@ -1062,10 +484,10 @@
       math: ["संख्या पद्धति और बीजगणित", "समीकरण और बहुपद", "ज्यामिति एवं त्रिकोणमिति", "सांख्यिकी और प्रायिकता"],
       science: ["प्रकाश और विद्युत", "रासायनिक अभिक्रियाएँ", "जैव प्रक्रम और पर्यावरण"],
       sst: ["इतिहास: प्रमुख घटनाएँ", "भूगोल: संसाधन और कृषि", "लोकतंत्र और अर्थव्यवस्था"],
-      physics: ["स्थिर वैद्युत और विद्युत धारा", "चुंबकीय प्रेरण", "प्रकाशिकी (Optics)", "आधुनिक भौतिकी"],
+      physics: ["स्थिर वैद्युत और विद्युत धारा", "चुंबकीय प्रेरण", "प्रकाशिकी", "आधुनिक भौतिकी"],
       chemistry: ["विलयन और ठोस अवस्था", "वैद्युत रसायन", "कार्बनिक रसायन", "जैव अणु"],
       biology: ["कोशिका एवं आनुवंशिकी", "जीवों में जनन", "जैव प्रौद्योगिकी", "पारिस्थितिकी"],
-      history: ["प्राचीन भारत का इतिहास", "मध्यकालीन भारत", "आधुनिक भारत एवं स्वतंत्रता आंदोलन"],
+      history: ["प्राचीन भारत का इतिहास", "मध्यकालीन भारत", "आधुनिक भारत एवं आंदोलन"],
       geography: ["भौतिक भूगोल", "मानव भूगोल", "भारत के संसाधन और उद्योग"],
       polsci: ["भारतीय संविधान", "लोकतंत्र और संसद", "समकालीन विश्व राजनीति"],
       economics: ["मांग और पूर्ति", "राष्ट्रीय आय और बैंकिंग", "भारत का आर्थिक विकास"],
@@ -1096,47 +518,36 @@
     ];
 
     const defaultState = {
-      name: "छात्र",
-      goal: "450/500 (90%)",
-      cls: 10,
-      faculty: "Science",
-      xp: 0,
-      quizzes: 0,
-      studied: 0,
-      theme: "light",
-      view: "home",
-      studyStep: 1,
-      selSub: null,
-      selChap: 0,
-      selTab: "summary",
+      name: "छात्र", goal: "450/500 (90%)", cls: 10, faculty: "Science",
+      xp: 0, quizzes: 0, studied: 0, theme: "light",
+      view: "home", studyStep: 1, selSub: null, selChap: 0, selTab: "summary",
       posts: [
-        { author: "राहुल कुमार • Class 10", text: "ओम का नियम (V = IR) के न्यूमेरिकल का आसान तरीका बताइए।", replies: ["Shakeel Sir: पहले V, I और R लिखें, फिर सही सूत्र लगाएँ।"] },
-        { author: "अलिना परवीन • Class 12 Arts", text: "इतिहास में 1857 की क्रांति के मुख्य कारणों के नोट्स चाहिए।", replies: [] }
+        { author: "राहुल कुमार • Class 10", text: "ओम का नियम (V = IR) के न्यूमेरिकल का आसान तरीका बताइए।", replies: ["Shakeel Sir: पहले V, I और R लिखें, फिर सही सूत्र लगाएँ।"] }
       ]
     };
 
     let st = loadState();
     let activeQuiz = [];
-    let qIdx = 0;
-    let qScore = 0;
-    let qAnswered = false;
-    let qTitle = "";
+    let qIdx = 0, qScore = 0, qAnswered = false, qTitle = "";
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return { ...defaultState, ...parsed };
       } catch (e) {
         return { ...defaultState };
       }
     }
 
     function saveState() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(st));
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
     }
 
     function toast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2200);
@@ -1168,96 +579,57 @@
       const chName = list[chapIdx] || list[0];
       return {
         chName,
-        summary: `इस अध्याय "${chName}" को बिहार बोर्ड (${classLabel(cls, fac)} • ${subObj.name}) के अनुसार सरल भाषा में समझें। पहले मुख्य बिंदु पढ़ें, फिर Objective और लघु/दीर्घ प्रश्नों का अभ्यास करें।`,
-        defs: [
-          `मुख्य परिभाषा 1: "${chName}" से जुड़ी मूल बात को सरल शब्दों में समझें।`,
-          `मुख्य परिभाषा 2: परीक्षा में पूछे जाने वाले मुख्य नियम और उदाहरण दोहराएँ।`
-        ],
-        obj: [
-          { q: `${subObj.name} में "${chName}" की सबसे अच्छी तैयारी कैसे होती है?`, opts: ["छोड़ देने से", "सरल नोट्स और अभ्यास टेस्ट से", "अधूरा पढ़ने से", "इनमें से कोई नहीं"], ans: 1 }
-        ],
-        short: [`1. "${chName}" की दो मुख्य विशेषताएँ या उद्देश्य लिखें।`],
-        long: [`1. "${chName}" का विस्तार से वर्णन सरल शब्दों में करें। (5 अंक)`],
-        vvi: [`VVI: "${chName}" के मुख्य बिंदु और उदाहरण ज़रूर दोहराएँ।`]
+        summary: `इस अध्याय "${chName}" को बिहार बोर्ड (${classLabel(cls, fac)} • ${subObj.name}) के अनुसार सरल भाषा में समझें।`,
+        defs: [`मुख्य बिंदु: "${chName}" से जुड़ी मूल परिभाषा और उदाहरण दोहराएँ।`],
+        obj: [{ q: `${subObj.name} में "${chName}" की अच्छी तैयारी कैसे होती है?`, opts: ["छोड़ देने से", "सरल नोट्स और टेस्ट से", "अधूरा पढ़ने से", "कोई नहीं"], ans: 1 }],
+        short: [`1. "${chName}" की दो मुख्य विशेषताएँ लिखें।`],
+        long: [`1. "${chName}" का सरल शब्दों में वर्णन करें।`],
+        vvi: [`VVI: "${chName}" के मुख्य बिंदु और उदाहरण याद करें।`]
       };
     }
 
     function syncChrome() {
       document.body.classList.toggle("dark", st.theme === "dark");
-      document.getElementById("themeBtn").textContent = st.theme === "dark" ? "☀️" : "🌙";
+      const tb = document.getElementById("themeBtn");
+      if (tb) tb.textContent = st.theme === "dark" ? "☀️" : "🌙";
       document.querySelectorAll(".nb").forEach(b => b.classList.remove("active"));
       const map = { home: "nav-home", study: "nav-study", test: "nav-test", daily: "nav-test", progress: "nav-progress" };
-      if (map[st.view]) document.getElementById(map[st.view]).classList.add("active");
+      const active = document.getElementById(map[st.view]);
+      if (active) active.classList.add("active");
     }
 
-    function toggleTheme() {
-      st.theme = st.theme === "dark" ? "light" : "dark";
-      saveState();
-      syncChrome();
-    }
-
-    function go(v) {
-      st.view = v;
-      saveState();
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openStudy() {
-      st.view = "study";
-      st.studyStep = 1;
-      saveState();
-      render();
-    }
+    function toggleTheme() { st.theme = st.theme === "dark" ? "light" : "dark"; saveState(); syncChrome(); }
+    function go(v) { st.view = v; saveState(); render(); window.scrollTo(0, 0); }
+    function openStudy() { st.view = "study"; st.studyStep = 1; saveState(); render(); }
 
     function openClassModal() {
-      document.getElementById("classModalGrid").innerHTML = CLASSES.map(c => `
-        <button class="menu-card" onclick="selectGlobalClass(${c})">
-          <div class="mc-title">Class ${c}</div>
-          <div class="mc-sub">${c >= 11 ? "Science & Arts" : (c === 10 ? "Matric • सभी 7 विषय" : "Bihar Board")}</div>
-        </button>
-      `).join("");
+      document.getElementById("classModalGrid").innerHTML = CLASSES.map(c =>
+        `<button class="menu-card" onclick="selectGlobalClass(${c})"><div class="mc-title">Class ${c}</div><div class="mc-sub">${c >= 11 ? "Science & Arts" : (c === 10 ? "Matric • सभी 7 विषय" : "Bihar Board")}</div></button>`
+      ).join("");
       document.getElementById("classModal").classList.add("open");
     }
 
     function selectGlobalClass(c) {
-      st.cls = c;
-      st.selSub = null;
-      closeModal("classModal");
-      saveState();
+      st.cls = c; st.selSub = null; closeModal("classModal"); saveState();
       if (c >= 11) {
         document.getElementById("facModalTitle").textContent = `Class ${c} - संकाय चुनें`;
         document.getElementById("facultyModal").classList.add("open");
       } else {
-        toast(`Class ${c} चुना गया`);
-        render();
+        toast(`Class ${c} चुना गया`); render();
       }
     }
 
-    function pickFaculty(f) {
-      st.faculty = f;
-      st.selSub = null;
-      closeModal("facultyModal");
-      saveState();
-      toast(`Class ${st.cls} • ${f}`);
-      render();
-    }
-
+    function pickFaculty(f) { st.faculty = f; st.selSub = null; closeModal("facultyModal"); saveState(); toast(`Class ${st.cls} • ${f}`); render(); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
     function openProfile() {
       document.getElementById("nameInput").value = st.name;
       document.getElementById("goalInput").value = st.goal;
       document.getElementById("profileModal").classList.add("open");
     }
-
     function saveProfile() {
       st.name = document.getElementById("nameInput").value.trim() || "छात्र";
       st.goal = document.getElementById("goalInput").value.trim() || "450/500 (90%)";
-      saveState();
-      closeModal("profileModal");
-      toast("प्रोफ़ाइल सेव हो गई");
-      render();
+      saveState(); closeModal("profileModal"); toast("प्रोफ़ाइल सेव हो गई"); render();
     }
 
     function daysLeft() {
@@ -1265,11 +637,7 @@
       return Math.max(0, Math.ceil((target - Date.now()) / 86400000));
     }
 
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
-
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
     async function triggerInstall() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
@@ -1277,48 +645,43 @@
         if (choice.outcome === "accepted") toast("ऐप इंस्टॉल हो रहा है");
         deferredPrompt = null;
       } else {
-        toast("ब्राउज़र मेन्यू (⋮) से 'Add to Home Screen' दबाएँ");
+        toast("ब्राउज़र मेन्यू (⋮) से Add to Home Screen दबाएँ");
       }
     }
 
     async function referApp() {
-      const url = "[https://shakeelanjum916-cloud.github.io/Shakeel-Sir-classes/](https://shakeelanjum916-cloud.github.io/Shakeel-Sir-classes/)";
-      const text = `Shakeel Sir Classes (Abadpur) - Bihar Board Class 6 से 12 (Science & Arts) की साफ़ और आसान तैयारी: ${url}`;
+      const url = "https://shakeelanjum916-cloud.github.io/Shakeel-Sir-classes/";
+      const text = `Shakeel Sir Classes (Abadpur) - Bihar Board Class 6 से 12 (Science & Arts): ${url}`;
       try {
-        if (navigator.share) {
-          await navigator.share({ title: "Shakeel Sir Classes", text, url });
-        } else {
-          await navigator.clipboard.writeText(text);
-          toast("लिंक कॉपी हो गया");
-        }
-      } catch (e) {
-        toast("लिंक शेयर करने के लिए दोबारा दबाएँ");
-      }
+        if (navigator.share) await navigator.share({ title: "Shakeel Sir Classes", text, url });
+        else { await navigator.clipboard.writeText(text); toast("लिंक कॉपी हो गया"); }
+      } catch (e) { toast("दोबारा दबाकर शेयर करें"); }
     }
 
     function render() {
-      syncChrome();
       const view = document.getElementById("view");
-      if (st.view === "home") view.innerHTML = renderHome();
-      else if (st.view === "study") view.innerHTML = renderStudy();
-      else if (st.view === "test") view.innerHTML = renderTestHub();
-      else if (st.view === "daily") view.innerHTML = renderDaily();
-      else if (st.view === "quizRun") view.innerHTML = renderQuizRun();
-      else if (st.view === "vvi") view.innerHTML = renderVVI();
-      else if (st.view === "pyp") view.innerHTML = renderPYP();
-      else if (st.view === "progress") view.innerHTML = renderProgress();
-      else if (st.view === "rank") view.innerHTML = renderRank();
-      else if (st.view === "community") view.innerHTML = renderCommunity();
+      try {
+        syncChrome();
+        if (st.view === "study") view.innerHTML = renderStudy();
+        else if (st.view === "test") view.innerHTML = renderTestHub();
+        else if (st.view === "daily") view.innerHTML = renderDaily();
+        else if (st.view === "quizRun") view.innerHTML = renderQuizRun();
+        else if (st.view === "vvi") view.innerHTML = renderVVI();
+        else if (st.view === "pyp") view.innerHTML = renderPYP();
+        else if (st.view === "progress") view.innerHTML = renderProgress();
+        else if (st.view === "rank") view.innerHTML = renderRank();
+        else if (st.view === "community") view.innerHTML = renderCommunity();
+        else { st.view = "home"; view.innerHTML = renderHome(); }
+      } catch (err) {
+        view.innerHTML = `<div class="card"><strong>कुछ गड़बड़ हुई</strong><p class="note-text">नीचे क्लिक करके ऐप रीसेट करें।</p><button class="btn full" style="margin-top:10px" onclick="localStorage.removeItem('${STORE_KEY}');location.reload()">रीसेट करें</button></div>`;
+      }
     }
 
     function renderHome() {
       return `
         <section class="hero">
           <div class="hero-top">
-            <div>
-              <div class="hero-hello">नमस्ते, स्वागत है</div>
-              <h1 class="hero-name">${st.name}</h1>
-            </div>
+            <div><div class="hero-hello">नमस्ते, स्वागत है</div><h1 class="hero-name">${st.name}</h1></div>
             <button class="hero-change" onclick="openClassModal()">कक्षा बदलें</button>
           </div>
           <div class="hero-meta">
@@ -1326,333 +689,109 @@
             <span>बोर्ड परीक्षा में <strong>${daysLeft()} दिन</strong> बाकी</span>
           </div>
         </section>
-
-        <div class="sec-row">
-          <div class="sec-title">आप क्या पढ़ना चाहते हैं?</div>
-        </div>
-
+        <div class="sec-row"><div class="sec-title">आप क्या पढ़ना चाहते हैं?</div></div>
         <div class="grid">
-          <button class="menu-card" onclick="openStudy()">
-            <div class="ico-box sky">📚</div>
-            <div class="mc-title">पढ़ाई शुरू करें</div>
-            <div class="mc-sub">Class 6–12 (Science & Arts)</div>
-          </button>
-          <button class="menu-card" onclick="go('test')">
-            <div class="ico-box red">📝</div>
-            <div class="mc-title">ऑनलाइन टेस्ट</div>
-            <div class="mc-sub">Chapter और Subject Test</div>
-          </button>
-          <button class="menu-card" onclick="go('daily')">
-            <div class="ico-box gold">🎯</div>
-            <div class="mc-title">Daily Quiz</div>
-            <div class="mc-sub">रोजाना अभ्यास क्विज़</div>
-          </button>
-          <button class="menu-card" onclick="go('vvi')">
-            <div class="ico-box gold">⭐</div>
-            <div class="mc-title">VVI Questions</div>
-            <div class="mc-sub">परीक्षा के महत्वपूर्ण प्रश्न</div>
-          </button>
-          <button class="menu-card" onclick="go('pyp')">
-            <div class="ico-box sky">📄</div>
-            <div class="mc-title">Previous Year Paper</div>
-            <div class="mc-sub">पुराने बोर्ड प्रश्नपत्र</div>
-          </button>
-          <button class="menu-card" onclick="go('progress')">
-            <div class="ico-box green">📊</div>
-            <div class="mc-title">मेरी तैयारी</div>
-            <div class="mc-sub">अपनी Progress देखें</div>
-          </button>
-          <button class="menu-card" onclick="go('rank')">
-            <div class="ico-box gold">🏆</div>
-            <div class="mc-title">Leaderboard</div>
-            <div class="mc-sub">विद्यार्थियों की Ranking</div>
-          </button>
-          <button class="menu-card" onclick="go('community')">
-            <div class="ico-box green">👥</div>
-            <div class="mc-title">Study Community</div>
-            <div class="mc-sub">पढ़ाई से जुड़ी चर्चा</div>
-          </button>
+          <button class="menu-card" onclick="openStudy()"><div class="ico-box sky">📚</div><div class="mc-title">पढ़ाई शुरू करें</div><div class="mc-sub">Class 6–12 (Science & Arts)</div></button>
+          <button class="menu-card" onclick="go('test')"><div class="ico-box red">📝</div><div class="mc-title">ऑनलाइन टेस्ट</div><div class="mc-sub">Chapter और Subject Test</div></button>
+          <button class="menu-card" onclick="go('daily')"><div class="ico-box gold">🎯</div><div class="mc-title">Daily Quiz</div><div class="mc-sub">रोजाना अभ्यास क्विज़</div></button>
+          <button class="menu-card" onclick="go('vvi')"><div class="ico-box gold">⭐</div><div class="mc-title">VVI Questions</div><div class="mc-sub">परीक्षा के महत्वपूर्ण प्रश्न</div></button>
+          <button class="menu-card" onclick="go('pyp')"><div class="ico-box sky">📄</div><div class="mc-title">Previous Year Paper</div><div class="mc-sub">पुराने बोर्ड प्रश्नपत्र</div></button>
+          <button class="menu-card" onclick="go('progress')"><div class="ico-box green">📊</div><div class="mc-title">मेरी तैयारी</div><div class="mc-sub">अपनी Progress देखें</div></button>
+          <button class="menu-card" onclick="go('rank')"><div class="ico-box gold">🏆</div><div class="mc-title">Leaderboard</div><div class="mc-sub">विद्यार्थियों की Ranking</div></button>
+          <button class="menu-card" onclick="go('community')"><div class="ico-box green">👥</div><div class="mc-title">Study Community</div><div class="mc-sub">पढ़ाई से जुड़ी चर्चा</div></button>
         </div>
-
         <div class="install-bar">
-          <div>
-            <strong>📲 मोबाइल ऐप इंस्टॉल करें</strong>
-            <span>होम स्क्रीन से सीधे एक क्लिक में खोलें</span>
-          </div>
+          <div><strong>📲 मोबाइल ऐप इंस्टॉल करें</strong><span>होम स्क्रीन से सीधे खोलें</span></div>
           <button class="btn sm" onclick="triggerInstall()">Install</button>
-        </div>
-      `;
+        </div>`;
     }
 
     function renderStudy() {
       if (st.studyStep === 1) {
-        return `
-          <div class="top-nav-row">
-            <button class="back" onclick="go('home')">← होम</button>
-            <div class="tag">Step 1 • कक्षा</div>
-          </div>
+        return `<div class="top-nav-row"><button class="back" onclick="go('home')">← होम</button><div class="tag">Step 1 • कक्षा</div></div>
           <div class="sec-title" style="margin-bottom:12px">अपनी कक्षा (Class) चुनें</div>
-          <div class="grid">
-            ${CLASSES.map(c => `
-              <button class="menu-card" onclick="studyPickClass(${c})">
-                <div class="ico-box ${c >= 11 ? "gold" : "sky"}">${c >= 11 ? "🎓" : "📘"}</div>
-                <div class="mc-title">Class ${c}</div>
-                <div class="mc-sub">${c >= 11 ? "Science और Arts" : (c === 10 ? "Matric • सभी 7 विषय" : "Bihar Board")}</div>
-              </button>
-            `).join("")}
-          </div>
-        `;
+          <div class="grid">${CLASSES.map(c => `<button class="menu-card" onclick="studyPickClass(${c})"><div class="ico-box ${c >= 11 ? "gold" : "sky"}">${c >= 11 ? "🎓" : "📘"}</div><div class="mc-title">Class ${c}</div><div class="mc-sub">${c >= 11 ? "Science और Arts" : (c === 10 ? "Matric • सभी 7 विषय" : "Bihar Board")}</div></button>`).join("")}</div>`;
       }
-
       if (st.studyStep === 2) {
-        return `
-          <div class="top-nav-row">
-            <button class="back" onclick="st.studyStep=1;render()">← वापस</button>
-            <div class="tag">Step 2 • संकाय</div>
-          </div>
+        return `<div class="top-nav-row"><button class="back" onclick="st.studyStep=1;render()">← वापस</button><div class="tag">Step 2 • संकाय</div></div>
           <div class="sec-title" style="margin-bottom:12px">Class ${st.cls} - अपना संकाय चुनें</div>
           <div class="grid">
-            <button class="menu-card" onclick="studyPickFaculty('Science')">
-              <div class="ico-box sky">🔬</div>
-              <div class="mc-title">Science (विज्ञान)</div>
-              <div class="mc-sub">भौतिकी, रसायन, जीव विज्ञान, गणित</div>
-            </button>
-            <button class="menu-card" onclick="studyPickFaculty('Arts')">
-              <div class="ico-box gold">🎨</div>
-              <div class="mc-title">Arts (कला)</div>
-              <div class="mc-sub">इतिहास, भूगोल, राजनीति, अर्थशास्त्र</div>
-            </button>
-          </div>
-        `;
+            <button class="menu-card" onclick="studyPickFaculty('Science')"><div class="ico-box sky">🔬</div><div class="mc-title">Science (विज्ञान)</div><div class="mc-sub">भौतिकी, रसायन, जीव विज्ञान, गणित</div></button>
+            <button class="menu-card" onclick="studyPickFaculty('Arts')"><div class="ico-box gold">🎨</div><div class="mc-title">Arts (कला)</div><div class="mc-sub">इतिहास, भूगोल, राजनीति, अर्थशास्त्र</div></button>
+          </div>`;
       }
-
       const subs = getSubjects(st.cls, st.faculty);
       if (st.studyStep === 3) {
         const backTo = st.cls >= 11 ? 2 : 1;
-        return `
-          <div class="top-nav-row">
-            <button class="back" onclick="st.studyStep=${backTo};render()">← वापस</button>
-            <div class="tag">${classLabel(st.cls, st.faculty)}</div>
-          </div>
-          ${st.cls >= 11 ? `
-            <div class="seg">
-              <button class="${st.faculty === "Science" ? "active" : ""}" onclick="studyPickFaculty('Science')">Science (विज्ञान)</button>
-              <button class="${st.faculty === "Arts" ? "active" : ""}" onclick="studyPickFaculty('Arts')">Arts (कला)</button>
-            </div>
-          ` : ""}
+        return `<div class="top-nav-row"><button class="back" onclick="st.studyStep=${backTo};render()">← वापस</button><div class="tag">${classLabel(st.cls, st.faculty)}</div></div>
+          ${st.cls >= 11 ? `<div class="seg"><button class="${st.faculty === "Science" ? "active" : ""}" onclick="studyPickFaculty('Science')">Science (विज्ञान)</button><button class="${st.faculty === "Arts" ? "active" : ""}" onclick="studyPickFaculty('Arts')">Arts (कला)</button></div>` : ""}
           <div class="sec-title" style="margin-bottom:12px">अपना विषय (Subject) चुनें</div>
-          <div class="grid">
-            ${subs.map(s => `
-              <button class="menu-card" onclick="studyPickSubject('${s.id}')">
-                <div class="ico-box ${s.tone}">${s.ico}</div>
-                <div class="mc-title">${s.name}</div>
-                <div class="mc-sub">${s.eng}</div>
-              </button>
-            `).join("")}
-          </div>
-        `;
+          <div class="grid">${subs.map(s => `<button class="menu-card" onclick="studyPickSubject('${s.id}')"><div class="ico-box ${s.tone}">${s.ico}</div><div class="mc-title">${s.name}</div><div class="mc-sub">${s.eng}</div></button>`).join("")}</div>`;
       }
-
       const subObj = subs.find(s => s.id === st.selSub) || subs[0];
       const chList = getChapterList(st.cls, subObj.id);
-
       if (st.studyStep === 4) {
-        return `
-          <div class="top-nav-row">
-            <button class="back" onclick="st.studyStep=3;render()">← वापस</button>
-            <div class="tag">${classLabel(st.cls, st.faculty)}</div>
-          </div>
+        return `<div class="top-nav-row"><button class="back" onclick="st.studyStep=3;render()">← वापस</button><div class="tag">${classLabel(st.cls, st.faculty)}</div></div>
           <div class="sec-title" style="margin-bottom:12px">${subObj.ico} ${subObj.name} - Chapters</div>
-          ${chList.map((ch, i) => `
-            <div class="list-row" onclick="studyPickChapter(${i})">
-              <div class="num">${i + 1}</div>
-              <div>
-                <div class="row-title">${ch.title}</div>
-                <div class="row-sub">${ch.sub}</div>
-              </div>
-            </div>
-          `).join("")}
-        `;
+          ${chList.map((ch, i) => `<div class="list-row" onclick="studyPickChapter(${i})"><div class="num">${i + 1}</div><div><div class="row-title">${ch.title}</div><div class="row-sub">${ch.sub}</div></div></div>`).join("")}`;
       }
-
       const d = getChapterData(st.cls, st.faculty, subObj, st.selChap);
       let html = "";
-      if (st.selTab === "summary") {
-        html = `<div class="card"><strong style="font-size:14.5px">सरल भाषा में पूरा Chapter</strong><p class="note-text">${d.summary}</p></div>`;
-      } else if (st.selTab === "defs") {
-        html = `<div class="card"><strong style="font-size:14.5px">महत्वपूर्ण परिभाषाएँ व सूत्र</strong><ul style="font-size:14px;line-height:1.7;padding-left:18px;margin:8px 0 0;color:var(--muted)">${d.defs.map(x => `<li style="margin-bottom:6px">${x}</li>`).join("")}</ul></div>`;
-      } else if (st.selTab === "obj") {
-        html = d.obj.map((o, i) => `
-          <div class="card">
-            <div style="font-size:14px;font-weight:700">Q${i + 1}. ${o.q}</div>
-            <div style="font-size:12.5px;color:var(--green);font-weight:700;margin-top:8px">सही उत्तर: ${o.opts[o.ans]}</div>
-          </div>
-        `).join("");
-      } else if (st.selTab === "short") {
-        html = d.short.map(x => `<div class="card" style="font-size:14px;line-height:1.65">${x}</div>`).join("");
-      } else if (st.selTab === "long") {
-        html = d.long.map(x => `<div class="card" style="font-size:14px;line-height:1.65">${x}</div>`).join("");
-      } else if (st.selTab === "vvi") {
-        html = d.vvi.map(x => `<div class="card" style="font-size:14px;line-height:1.65;border-left:4px solid var(--gold)">${x}</div>`).join("");
-      } else {
-        html = `
-          <div class="card" style="text-align:center;padding:22px 16px">
-            <div style="font-size:32px;margin-bottom:6px">📝</div>
-            <div style="font-size:16px;font-weight:800">${d.chName}</div>
-            <div style="font-size:12.5px;color:var(--muted);margin:6px 0 14px">इस अध्याय का लाइव ऑनलाइन टेस्ट दें</div>
-            <button class="btn red full" onclick="startChapterQuiz()">टेस्ट शुरू करें</button>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="st.studyStep=4;render()">← वापस</button>
-          <div class="tag">${subObj.name} • Ch ${st.selChap + 1}</div>
-        </div>
+      if (st.selTab === "summary") html = `<div class="card"><strong style="font-size:14.5px">सरल भाषा में पूरा Chapter</strong><p class="note-text">${d.summary}</p></div>`;
+      else if (st.selTab === "defs") html = `<div class="card"><strong style="font-size:14.5px">महत्वपूर्ण परिभाषाएँ व सूत्र</strong><ul style="font-size:14px;line-height:1.7;padding-left:18px;margin:8px 0 0;color:var(--muted)">${d.defs.map(x => `<li style="margin-bottom:6px">${x}</li>`).join("")}</ul></div>`;
+      else if (st.selTab === "obj") html = d.obj.map((o, i) => `<div class="card"><div style="font-size:14px;font-weight:700">Q${i + 1}. ${o.q}</div><div style="font-size:12.5px;color:var(--green);font-weight:700;margin-top:8px">सही उत्तर: ${o.opts[o.ans]}</div></div>`).join("");
+      else if (st.selTab === "short") html = d.short.map(x => `<div class="card" style="font-size:14px;line-height:1.65">${x}</div>`).join("");
+      else if (st.selTab === "long") html = d.long.map(x => `<div class="card" style="font-size:14px;line-height:1.65">${x}</div>`).join("");
+      else if (st.selTab === "vvi") html = d.vvi.map(x => `<div class="card" style="font-size:14px;line-height:1.65;border-left:4px solid var(--gold)">${x}</div>`).join("");
+      else html = `<div class="card" style="text-align:center;padding:22px 16px"><div style="font-size:32px;margin-bottom:6px">📝</div><div style="font-size:16px;font-weight:800">${d.chName}</div><div style="font-size:12.5px;color:var(--muted);margin:6px 0 14px">इस अध्याय का लाइव ऑनलाइन टेस्ट दें</div><button class="btn red full" onclick="startChapterQuiz()">टेस्ट शुरू करें</button></div>`;
+      return `<div class="top-nav-row"><button class="back" onclick="st.studyStep=4;render()">← वापस</button><div class="tag">${subObj.name} • Ch ${st.selChap + 1}</div></div>
         <div style="font-size:16px;font-weight:800;margin-bottom:10px">${d.chName}</div>
-        <div class="tabs">
-          ${CHAPTER_TABS.map(t => `<button class="tab ${st.selTab === t.id ? "active" : ""}" onclick="st.selTab='${t.id}';render()">${t.label}</button>`).join("")}
-        </div>
-        ${html}
-      `;
+        <div class="tabs">${CHAPTER_TABS.map(t => `<button class="tab ${st.selTab === t.id ? "active" : ""}" onclick="st.selTab='${t.id}';render()">${t.label}</button>`).join("")}</div>${html}`;
     }
 
-    function studyPickClass(c) {
-      st.cls = c;
-      st.selSub = null;
-      st.studyStep = c >= 11 ? 2 : 3;
-      saveState();
-      render();
-    }
-
-    function studyPickFaculty(f) {
-      st.faculty = f;
-      st.selSub = null;
-      st.studyStep = 3;
-      saveState();
-      render();
-    }
-
-    function studyPickSubject(id) {
-      st.selSub = id;
-      st.studyStep = 4;
-      saveState();
-      render();
-    }
-
-    function studyPickChapter(idx) {
-      st.selChap = idx;
-      st.selTab = "summary";
-      st.studied += 1;
-      st.xp += 10;
-      st.studyStep = 5;
-      saveState();
-      render();
-    }
+    function studyPickClass(c) { st.cls = c; st.selSub = null; st.studyStep = c >= 11 ? 2 : 3; saveState(); render(); }
+    function studyPickFaculty(f) { st.faculty = f; st.selSub = null; st.studyStep = 3; saveState(); render(); }
+    function studyPickSubject(id) { st.selSub = id; st.studyStep = 4; saveState(); render(); }
+    function studyPickChapter(idx) { st.selChap = idx; st.selTab = "summary"; st.studied += 1; st.xp += 10; st.studyStep = 5; saveState(); render(); }
 
     function startChapterQuiz() {
       const subs = getSubjects(st.cls, st.faculty);
       const subObj = subs.find(s => s.id === st.selSub) || subs[0];
       const d = getChapterData(st.cls, st.faculty, subObj, st.selChap);
-      activeQuiz = d.obj;
-      qTitle = `${subObj.name} • ${d.chName}`;
-      qIdx = 0; qScore = 0; qAnswered = false;
-      st.view = "quizRun";
-      render();
+      activeQuiz = d.obj; qTitle = `${subObj.name} • ${d.chName}`; qIdx = 0; qScore = 0; qAnswered = false; st.view = "quizRun"; render();
     }
 
     function renderTestHub() {
       const subs = getSubjects(st.cls, st.faculty);
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="go('home')">← होम</button>
-          <div class="tag">${classLabel(st.cls, st.faculty)}</div>
-        </div>
-        ${st.cls >= 11 ? `
-          <div class="seg">
-            <button class="${st.faculty === "Science" ? "active" : ""}" onclick="st.faculty='Science';saveState();render()">Science (विज्ञान)</button>
-            <button class="${st.faculty === "Arts" ? "active" : ""}" onclick="st.faculty='Arts';saveState();render()">Arts (कला)</button>
-          </div>
-        ` : ""}
+      return `<div class="top-nav-row"><button class="back" onclick="go('home')">← होम</button><div class="tag">${classLabel(st.cls, st.faculty)}</div></div>
+        ${st.cls >= 11 ? `<div class="seg"><button class="${st.faculty === "Science" ? "active" : ""}" onclick="st.faculty='Science';saveState();render()">Science (विज्ञान)</button><button class="${st.faculty === "Arts" ? "active" : ""}" onclick="st.faculty='Arts';saveState();render()">Arts (कला)</button></div>` : ""}
         <div class="sec-title" style="margin-bottom:12px">विषय चुनकर ऑनलाइन टेस्ट दें</div>
-        <div class="grid">
-          ${subs.map(s => `
-            <button class="menu-card" onclick="st.selSub='${s.id}';st.selChap=0;startChapterQuiz()">
-              <div class="ico-box ${s.tone}">${s.ico}</div>
-              <div class="mc-title">${s.name}</div>
-              <div class="mc-sub">लाइव MCQ टेस्ट</div>
-            </button>
-          `).join("")}
-        </div>
-      `;
+        <div class="grid">${subs.map(s => `<button class="menu-card" onclick="st.selSub='${s.id}';st.selChap=0;startChapterQuiz()"><div class="ico-box ${s.tone}">${s.ico}</div><div class="mc-title">${s.name}</div><div class="mc-sub">लाइव MCQ टेस्ट</div></button>`).join("")}</div>`;
     }
 
     function renderDaily() {
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="go('home')">← होम</button>
-          <div class="tag">Daily Quiz</div>
-        </div>
-        <div class="card" style="text-align:center;padding:28px 16px">
-          <div style="font-size:40px;margin-bottom:8px">🎯</div>
-          <div style="font-size:18px;font-weight:800">आज का Daily Quiz</div>
-          <div style="font-size:13px;color:var(--muted);margin:6px 0 18px">5 महत्वपूर्ण बहुविकल्पीय प्रश्न</div>
-          <button class="btn red full" onclick="startDaily()">Quiz शुरू करें</button>
-        </div>
-      `;
+      return `<div class="top-nav-row"><button class="back" onclick="go('home')">← होम</button><div class="tag">Daily Quiz</div></div>
+        <div class="card" style="text-align:center;padding:28px 16px"><div style="font-size:40px;margin-bottom:8px">🎯</div><div style="font-size:18px;font-weight:800">आज का Daily Quiz</div><div style="font-size:13px;color:var(--muted);margin:6px 0 18px">5 महत्वपूर्ण प्रश्न</div><button class="btn red full" onclick="startDaily()">Quiz शुरू करें</button></div>`;
     }
 
-    function startDaily() {
-      activeQuiz = DAILY_QUIZ;
-      qTitle = "Daily Quiz (Bihar Board)";
-      qIdx = 0; qScore = 0; qAnswered = false;
-      st.view = "quizRun";
-      render();
-    }
+    function startDaily() { activeQuiz = DAILY_QUIZ; qTitle = "Daily Quiz (Bihar Board)"; qIdx = 0; qScore = 0; qAnswered = false; st.view = "quizRun"; render(); }
 
     function renderQuizRun() {
       if (qIdx >= activeQuiz.length) {
-        return `
-          <div class="card" style="text-align:center;padding:26px 16px">
-            <div style="font-size:40px;margin-bottom:8px">🏆</div>
-            <div style="font-size:19px;font-weight:800">टेस्ट पूरा हुआ!</div>
-            <div style="font-size:15px;margin:10px 0 18px;color:var(--muted)">आपका स्कोर: <strong style="color:var(--text)">${qScore} / ${activeQuiz.length}</strong></div>
-            <button class="btn full" onclick="go('home')">होम पर जाएँ</button>
-          </div>
-        `;
+        return `<div class="card" style="text-align:center;padding:26px 16px"><div style="font-size:40px;margin-bottom:8px">🏆</div><div style="font-size:19px;font-weight:800">टेस्ट पूरा हुआ!</div><div style="font-size:15px;margin:10px 0 18px;color:var(--muted)">आपका स्कोर: <strong style="color:var(--text)">${qScore} / ${activeQuiz.length}</strong></div><button class="btn full" onclick="go('home')">होम पर जाएँ</button></div>`;
       }
       const item = activeQuiz[qIdx];
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="go('home')">← बंद करें</button>
-          <div class="tag">${qIdx + 1} / ${activeQuiz.length}</div>
-        </div>
-        <div class="card">
-          <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px">${qTitle}</div>
-          <div style="font-size:15.5px;font-weight:800;line-height:1.45">${item.q}</div>
-          <div style="margin-top:10px">
-            ${item.opts.map((o, i) => `<button class="q-opt" id="opt-${i}" onclick="answerQuiz(${i})">${o}</button>`).join("")}
-          </div>
-        </div>
-        <button class="btn full" id="nextBtn" style="display:none" onclick="qIdx++;qAnswered=false;render()">अगला प्रश्न →</button>
-      `;
+      return `<div class="top-nav-row"><button class="back" onclick="go('home')">← बंद करें</button><div class="tag">${qIdx + 1} / ${activeQuiz.length}</div></div>
+        <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px">${qTitle}</div><div style="font-size:15.5px;font-weight:800;line-height:1.45">${item.q}</div><div style="margin-top:10px">${item.opts.map((o, i) => `<button class="q-opt" id="opt-${i}" onclick="answerQuiz(${i})">${o}</button>`).join("")}</div></div>
+        <button class="btn full" id="nextBtn" style="display:none" onclick="qIdx++;qAnswered=false;render()">अगला प्रश्न →</button>`;
     }
 
     function answerQuiz(i) {
       if (qAnswered) return;
       qAnswered = true;
       const item = activeQuiz[qIdx];
-      if (i === item.ans) {
-        document.getElementById(`opt-${i}`).classList.add("correct");
-        qScore++;
-        st.xp += 15;
-        toast("सही उत्तर!");
-      } else {
-        document.getElementById(`opt-${i}`).classList.add("wrong");
-        document.getElementById(`opt-${item.ans}`).classList.add("correct");
-        toast("गलत उत्तर");
-      }
+      if (i === item.ans) { document.getElementById("opt-" + i).classList.add("correct"); qScore++; st.xp += 15; toast("सही उत्तर!"); }
+      else { document.getElementById("opt-" + i).classList.add("wrong"); document.getElementById("opt-" + item.ans).classList.add("correct"); toast("गलत उत्तर"); }
       if (qIdx === activeQuiz.length - 1) st.quizzes += 1;
       saveState();
       document.getElementById("nextBtn").style.display = "inline-flex";
@@ -1660,70 +799,25 @@
 
     function renderVVI() {
       const subs = getSubjects(st.cls, st.faculty);
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="go('home')">← होम</button>
-          <div class="tag">${classLabel(st.cls, st.faculty)}</div>
-        </div>
-        ${st.cls >= 11 ? `
-          <div class="seg">
-            <button class="${st.faculty === "Science" ? "active" : ""}" onclick="st.faculty='Science';saveState();render()">Science (विज्ञान)</button>
-            <button class="${st.faculty === "Arts" ? "active" : ""}" onclick="st.faculty='Arts';saveState();render()">Arts (कला)</button>
-          </div>
-        ` : ""}
+      return `<div class="top-nav-row"><button class="back" onclick="go('home')">← होम</button><div class="tag">${classLabel(st.cls, st.faculty)}</div></div>
         <div class="sec-title" style="margin-bottom:12px">महत्वपूर्ण VVI प्रश्न</div>
-        ${subs.map(s => `
-          <div class="list-row" onclick="st.view='study';st.selSub='${s.id}';st.selChap=0;st.selTab='vvi';st.studyStep=5;render()">
-            <div class="ico-box ${s.tone}">${s.ico}</div>
-            <div>
-              <div class="row-title">${s.name} - VVI Questions</div>
-              <div class="row-sub">बोर्ड परीक्षा के लिए महत्वपूर्ण प्रश्न देखें</div>
-            </div>
-          </div>
-        `).join("")}
-      `;
+        ${subs.map(s => `<div class="list-row" onclick="st.view='study';st.selSub='${s.id}';st.selChap=0;st.selTab='vvi';st.studyStep=5;render()"><div class="ico-box ${s.tone}">${s.ico}</div><div><div class="row-title">${s.name} - VVI Questions</div><div class="row-sub">महत्वपूर्ण प्रश्न देखें</div></div></div>`).join("")}`;
     }
 
     function renderPYP() {
       const years = [2025, 2024, 2023, 2022, 2021];
       const fq = st.cls >= 11 ? `+${st.faculty}` : "";
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="go('home')">← होम</button>
-          <div class="tag">${classLabel(st.cls, st.faculty)}</div>
-        </div>
+      return `<div class="top-nav-row"><button class="back" onclick="go('home')">← होम</button><div class="tag">${classLabel(st.cls, st.faculty)}</div></div>
         <div class="sec-title" style="margin-bottom:12px">पुराने बोर्ड प्रश्नपत्र</div>
-        ${years.map(y => `
-          <a class="pyp-row" href="[https://www.google.com/search?q=Bihar+Board+Class+$](https://www.google.com/search?q=Bihar+Board+Class+$){st.cls}${fq}+Question+Paper+${y}+PDF" target="_blank" rel="noopener">
-            <span>Class ${st.cls}${st.cls >= 11 ? " " + st.faculty : ""} - ${y} पेपर</span>
-            <span style="color:var(--royal)">खोलें →</span>
-          </a>
-        `).join("")}
-      `;
+        ${years.map(y => `<a class="pyp-row" href="https://www.google.com/search?q=Bihar+Board+Class+${st.cls}${fq}+Question+Paper+${y}+PDF" target="_blank" rel="noopener"><span>Class ${st.cls}${st.cls >= 11 ? " " + st.faculty : ""} - ${y} पेपर</span><span style="color:var(--royal)">खोलें →</span></a>`).join("")}`;
     }
 
     function renderProgress() {
       const pct = Math.min(100, st.studied * 10 + st.quizzes * 15);
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="go('home')">← होम</button>
-          <div class="tag">मेरी तैयारी</div>
-        </div>
-        <div class="card">
-          <div style="font-size:16px;font-weight:800">${st.name}</div>
-          <div style="font-size:12.5px;color:var(--muted);margin-top:2px">${classLabel(st.cls, st.faculty)} • लक्ष्य: ${st.goal}</div>
-          <div style="font-size:12.5px;font-weight:700;margin-top:14px">तैयारी प्रगति: ${pct}%</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-        </div>
-        <div class="grid" style="margin-bottom:12px">
-          <div class="card" style="text-align:center;margin:0"><div style="font-size:24px;font-weight:800;color:var(--royal)">${st.studied}</div><div style="font-size:12px;color:var(--muted)">चैप्टर पढ़े</div></div>
-          <div class="card" style="text-align:center;margin:0"><div style="font-size:24px;font-weight:800;color:var(--green)">${st.quizzes}</div><div style="font-size:12px;color:var(--muted)">टेस्ट पूरे किए</div></div>
-        </div>
-        <div class="card">
-          <button class="btn full" style="margin-bottom:8px" onclick="triggerInstall()">📲 ऐप मोबाइल में इंस्टॉल करें</button>
-          <button class="btn soft full" onclick="referApp()">🔗 दोस्तों के साथ शेयर करें</button>
-        </div>
-      `;
+      return `<div class="top-nav-row"><button class="back" onclick="go('home')">← होम</button><div class="tag">मेरी तैयारी</div></div>
+        <div class="card"><div style="font-size:16px;font-weight:800">${st.name}</div><div style="font-size:12.5px;color:var(--muted);margin-top:2px">${classLabel(st.cls, st.faculty)} • लक्ष्य: ${st.goal}</div><div style="font-size:12.5px;font-weight:700;margin-top:14px">तैयारी प्रगति: ${pct}%</div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>
+        <div class="grid" style="margin-bottom:12px"><div class="card" style="text-align:center;margin:0"><div style="font-size:24px;font-weight:800;color:var(--royal)">${st.studied}</div><div style="font-size:12px;color:var(--muted)">चैप्टर पढ़े</div></div><div class="card" style="text-align:center;margin:0"><div style="font-size:24px;font-weight:800;color:var(--green)">${st.quizzes}</div><div style="font-size:12px;color:var(--muted)">टेस्ट पूरे किए</div></div></div>
+        <div class="card"><button class="btn full" style="margin-bottom:8px" onclick="triggerInstall()">📲 ऐप इंस्टॉल करें</button><button class="btn soft full" onclick="referApp()">🔗 दोस्तों से शेयर करें</button></div>`;
     }
 
     function renderRank() {
@@ -1733,49 +827,22 @@
         { name: "सोनू यादव • Class 12 Arts", xp: 1180 },
         { name: `${st.name} (आप)`, xp: st.xp, me: true }
       ].sort((a, b) => b.xp - a.xp);
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="go('home')">← होम</button>
-          <div class="tag">Leaderboard</div>
-        </div>
+      return `<div class="top-nav-row"><button class="back" onclick="go('home')">← होम</button><div class="tag">Leaderboard</div></div>
         <div class="sec-title" style="margin-bottom:12px">विद्यार्थियों की रैंकिंग</div>
-        ${rows.map((r, i) => `
-          <div class="rank-row ${r.me ? "me" : ""}">
-            <span>#${i + 1} &nbsp;${r.name}</span>
-            <span style="color:var(--royal)">${r.xp} अंक</span>
-          </div>
-        `).join("")}
-      `;
+        ${rows.map((r, i) => `<div class="rank-row ${r.me ? "me" : ""}"><span>#${i + 1} &nbsp;${r.name}</span><span style="color:var(--royal)">${r.xp} अंक</span></div>`).join("")}`;
     }
 
     function renderCommunity() {
-      return `
-        <div class="top-nav-row">
-          <button class="back" onclick="go('home')">← होम</button>
-          <div class="tag">Community</div>
-        </div>
-        <div class="card">
-          <strong style="font-size:14px">अपना सवाल पूछें</strong>
-          <textarea id="doubtTxt" rows="2" placeholder="पढ़ाई से जुड़ा अपना सवाल लिखें..."></textarea>
-          <button class="btn full" style="margin-top:10px" onclick="addPost()">पोस्ट करें</button>
-        </div>
-        ${st.posts.map(p => `
-          <div class="card">
-            <div style="font-size:12px;color:var(--royal);font-weight:700">${p.author}</div>
-            <div style="font-size:14px;margin-top:4px;line-height:1.5">${p.text}</div>
-            ${p.replies.map(r => `<div class="ans-box">${r}</div>`).join("")}
-          </div>
-        `).join("")}
-      `;
+      return `<div class="top-nav-row"><button class="back" onclick="go('home')">← होम</button><div class="tag">Community</div></div>
+        <div class="card"><strong style="font-size:14px">अपना सवाल पूछें</strong><textarea id="doubtTxt" rows="2" placeholder="पढ़ाई से जुड़ा सवाल लिखें..."></textarea><button class="btn full" style="margin-top:10px" onclick="addPost()">पोस्ट करें</button></div>
+        ${st.posts.map(p => `<div class="card"><div style="font-size:12px;color:var(--royal);font-weight:700">${p.author}</div><div style="font-size:14px;margin-top:4px;line-height:1.5">${p.text}</div>${p.replies.map(r => `<div class="ans-box">${r}</div>`).join("")}</div>`).join("")}`;
     }
 
     function addPost() {
       const txt = document.getElementById("doubtTxt").value.trim();
       if (!txt) return toast("पहले अपना सवाल लिखें");
       st.posts.unshift({ author: `${st.name} • ${classLabel(st.cls, st.faculty)}`, text: txt, replies: [] });
-      saveState();
-      toast("आपका सवाल पोस्ट हो गया");
-      render();
+      saveState(); toast("आपका सवाल पोस्ट हो गया"); render();
     }
 
     if ("serviceWorker" in navigator) {
