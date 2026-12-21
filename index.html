@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Shakeel Sir Classes — Abadpur (BSEB 6–12)</title>
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1e">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
   :root {
@@ -63,7 +66,8 @@
         <div id="hdrSub" class="text-[11px] font-medium" style="color:var(--muted)">Class 10 • Bihar Board (Abadpur)</div>
       </div>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5">
+      <button onclick="installSSCApp()" title="App Install करें" class="flex h-9 w-9 items-center justify-center rounded-full border border-yellow-400/60 bg-yellow-400/15 text-sm shadow">📲</button>
       <button onclick="location.reload()" title="Refresh" class="flex h-9 w-9 items-center justify-center rounded-full border text-sm font-bold" style="background:var(--card);border-color:var(--border)">↻</button>
       <button onclick="openModal('profileModal')" title="Profile" class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-blue-400 bg-indigo-100 text-lg shadow">👨‍🎓</button>
     </div>
@@ -131,6 +135,9 @@
     </button>
     <button onclick="openModal('perfModal')" class="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-400/40 bg-gradient-to-r from-emerald-900 to-teal-800 py-3.5 text-sm font-extrabold text-white shadow-lg">
       📊 My Performance
+    </button>
+    <button id="installAppBtn" onclick="installSSCApp()" class="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-yellow-300 bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-500 py-3.5 text-sm font-extrabold text-blue-950 shadow-xl active:scale-95 transition">
+      📲 App Install करें (Shakeel Sir Classes)
     </button>
   </main>
 
@@ -246,14 +253,14 @@
 </div>
 
 <script>
-const KEY = 'ssc_focus_v2';
+const KEY = 'ssc_focus_v3';
 let st = {
   name:'Student', cls:'10', goal:450, xp:200, coins:0, streak:1, quizzes:0, mathBest:0,
   light:false, saved:[], doubts:[{q:'ओम का नियम क्या होता है?',a:'Shakeel Sir: नियत ताप पर V = I × R होता है।'}]
 };
 try { const r=localStorage.getItem(KEY); if(r) st=Object.assign(st,JSON.parse(r)); } catch(e){}
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} renderUI(); }
-function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.add('hidden'),2400); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.add('hidden'),2600); }
 
 function renderClassModal(){
   const opts = [
@@ -287,33 +294,26 @@ const SUBJECTS = [
 ];
 
 const NOTES = [
-  // Class 6
   {id:'n6m',c:'6',s:'Math',t:'संख्या पद्धति व भिन्न (Basic)',b:'सबसे छोटी अभाज्य संख्या = 2\nआयत परिमाप = 2(ल.+चौ.) | वर्ग क्षेत्रफल = भुजा²'},
   {id:'n6s',c:'6',s:'Science',t:'भोजन के घटक व प्रकाश संश्लेषण',b:'पोषक तत्व: कार्बोहाइड्रेट, प्रोटीन, वसा, विटामिन, खनिज।\nपौधे सूर्य के प्रकाश में भोजन बनाते हैं।'},
   {id:'n6h',c:'6',s:'History',t:'बिहार सामान्य परिचय',b:'राजधानी: पटना | बिहार दिवस: 22 मार्च\nराजकीय पक्षी: गौरैया | नदियाँ: गंगा, सोन, कोसी'},
-  // Class 7
   {id:'n7m',c:'7',s:'Math',t:'त्रिभुज, कोण व साधारण ब्याज',b:'त्रिभुज के कोणों का योग = 180°\nसाधारण ब्याज = (P × R × T) / 100'},
   {id:'n7s',c:'7',s:'Science',t:'ऊष्मा व तापमान',b:'मानव शरीर का सामान्य तापमान = 37°C (98.6°F)\nसंचरण: चालन, संवहन, विकिरण।'},
   {id:'n7g',c:'7',s:'Geography',t:'वायुमंडल की गैसें',b:'नाइट्रोजन: 78% | ऑक्सीजन: 21% | CO₂: 0.03%'},
-  // Class 8
   {id:'n8m',c:'8',s:'Math',t:'वर्ग व बीजगणित सूत्र',b:'(a+b)² = a² + 2ab + b² | (a-b)² = a² - 2ab + b²\n25² = 625 | A = P(1 + R/100)ⁿ'},
   {id:'n8s',c:'8',s:'Science',t:'कोशिका व दाब',b:'कोशिका की खोज: रॉबर्ट हुक (1665)\nदाब = बल / क्षेत्रफल (मात्रक: पास्कल)'},
   {id:'n8h',c:'8',s:'History',t:'1857 की क्रांति और बिहार',b:'जगदीशपुर के बाबू वीर कुंवर सिंह ने बिहार में 1857 के संग्राम का नेतृत्व किया।'},
-  // Class 9
   {id:'n9m',c:'9',s:'Math',t:'हीरोन का सूत्र व अपरिमेय संख्या',b:'√2, √3, π अपरिमेय संख्याएँ हैं।\nअर्धपरिमाप s = (a+b+c)/2'},
   {id:'n9s',c:'9',s:'Science',t:'गति के तीनों समीकरण',b:'v = u + at | s = ut + ½at²\nv² = u² + 2as | बल F = m × a'},
   {id:'n9h',c:'9',s:'Hindi',t:'उपसर्ग व प्रत्यय',b:'उपसर्ग पहले जुड़ता है (प्र+हार = प्रहार)\nप्रत्यय अंत में जुड़ता है (पढ़+आई = पढ़ाई)'},
-  // Class 10
   {id:'n10m',c:'10',s:'Math',t:'त्रिकोणमिति के सभी सूत्र',b:'sin²θ + cos²θ = 1 | sec²θ - tan²θ = 1\nsin 30°=1/2 | sin 45°=1/√2 | sin 60°=√3/2'},
   {id:'n10s',c:'10',s:'Science',t:'ओम का नियम व विद्युत धारा',b:'V = I × R (प्रतिरोध मात्रक: ओम Ω)\nP = V × I = I²R | श्रेणीक्रम: R = R₁+R₂'},
   {id:'n10h',c:'10',s:'History',t:'इतिहास के मुख्य वर्ष (BSEB)',b:'1857: प्रथम क्रांति | 1917: चंपारण सत्याग्रह\n1920: असहयोग आंदोलन | 1942: भारत छोड़ो'},
   {id:'n10g',c:'10',s:'Geography',t:'भारत के प्रमुख संसाधन',b:'काली मिट्टी: कपास के लिए सर्वोत्तम\nजलोढ़ मिट्टी: सबसे अधिक उपजाऊ (बिहार)'},
   {id:'n10hi',c:'10',s:'Hindi',t:'समास के 6 भेद',b:'अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु (संख्या), द्वंद्व (और), बहुव्रीहि।'},
   {id:'n10e',c:'10',s:'English',t:'Basic Tenses Chart',b:'Present Indefinite: S + V1(s/es) + O\nPast Indefinite: S + V2 + O | Future: will/shall + V1'},
-  // Class 11
   {id:'n11s',c:'11',s:'Science',t:'गुरुत्वाकर्षण व मोल अवधारणा',b:'F = Gm₁m₂/r² | G मात्रक: N·m²/kg²\nआवोगाद्रो संख्या = 6.022 × 10²³'},
   {id:'n11m',c:'11',s:'Math',t:'अवकलन (Class 11 Basics)',b:'d/dx(xⁿ) = n·xⁿ⁻¹ | d/dx(sin x) = cos x'},
-  // Class 12
   {id:'n12s',c:'12',s:'Science',t:'स्थिरवैद्युतिकी (Class 12)',b:'Q = ±ne | कूलॉम बल: F = k·q₁q₂/r²\nविभव V = W/q | धारिता C = Q/V'},
   {id:'n12m',c:'12',s:'Math',t:'अवकलन व समाकलन सूत्र',b:'d/dx(cos x) = -sin x | ∫ cos x dx = sin x + C\n∫ xⁿ dx = xⁿ⁺¹/(n+1) + C'},
   {id:'n12h',c:'12',s:'Hindi',t:'प्रमुख रचनाएँ (12th Hindi)',b:'"उसने कहा था" — चंद्रधर शर्मा गुलेरी\n"सिपाही की माँ" — मोहन राकेश'}
@@ -524,6 +524,31 @@ function updateCountdown(){
 setInterval(updateCountdown, 1000);
 updateCountdown();
 renderUI();
+
+// ==================== PWA INSTALL SUPPORT ====================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function installSSCApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choice) => {
+      if (choice.outcome === 'accepted') toast('Shakeel Sir Classes Install हो रहा है!');
+      deferredPrompt = null;
+    });
+  } else {
+    toast('Chrome मेन्यू (⋮) → Install app / Add to Home screen दबाएं');
+  }
+}
 </script>
 </body>
 </html>
